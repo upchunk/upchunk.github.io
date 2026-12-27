@@ -267,9 +267,9 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
     <div class="wrap">
       <a href="#top" class="me"><img src="avatar.jpg" alt="" width="40" height="40" /><b><span class="full">Habibul Rahman Qalbi</span><span class="short">Habibul R. Qalbi</span></b><span>AI + Backend Engineer</span></a>
       <nav class="nav" id="navLinks" aria-label="Main">
-        <a href="#projects">Work</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
+        <a href="#projects">Work</a>
         <a href="#work-with-me">Work with me</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -315,6 +315,85 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
             </tbody>
           </table>
           <p class="aside">I measured these in tests and benchmarks, so results in production can differ. The lead cost comes from one test case, with three runs after the change and one before. Prices are confidential.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="wrap">
+        <h2>Experience</h2>
+        <ol class="xp">
+          <li>
+            <p class="when">Nov 2023 – Present</p>
+            <div>
+              <h3>AI Engineer</h3>
+              <p class="org">Airconcur (Growise), Taipei, Taiwan, remote</p>
+              <p>I joined as a freelance AI Module Developer and was hired full-time in May 2024. I work directly with company leaders.</p>
+              <p>Besides <a class="link" href="#tam">TAM AI</a> and <a class="link" href="#workflow">AI Workflow</a>, I build <a class="link" href="#cs-rag">RAG modules</a> and <a class="link" href="#cs-applied">AI services</a> for enterprise customers. More than 700 of my pull requests have been merged.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">May 2023 – May 2024</p>
+            <div>
+              <h3>Full Stack Developer / Software Engineer</h3>
+              <p class="org">PT Mandiri International Technology, South Jakarta</p>
+              <p>I gathered requirements with the project director, then built and deployed the <a class="link" href="#cs-iot">IoT platform and site monitoring</a>, customer websites and a cross-platform mobile app.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">Aug 2022 – Mar 2023</p>
+            <div>
+              <h3>Full Stack &amp; Backend Developer (Healthcare AI)</h3>
+              <p class="org">Institut Teknologi Sepuluh Nopember (ITS), Surabaya, freelance</p>
+              <p>I worked on <a class="link" href="#cs-3dvt">ultrasound vein segmentation</a> with a research team. On another platform, iBrain2U, I replaced the old login system with JWT and refactored the API viewsets.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">Apr 2022 – Apr 2023</p>
+            <div>
+              <h3>Full Stack Web Developer</h3>
+              <p class="org">LnData Inc., Surabaya</p>
+              <p>I worked in multinational teams on <a class="link" href="#cs-lndata">social-media data products</a>, managed the deployment servers and fixed security issues.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">2017 – 2021</p>
+            <div>
+              <h3>B.Eng. Computer Engineering</h3>
+              <p class="org">Institut Teknologi Sepuluh Nopember (ITS), Surabaya</p>
+              <p>I focused on artificial intelligence, microprocessors and microcontrollers. My <a class="link" href="#cs-thesis">thesis</a> was published in Jurnal Teknik ITS.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="wrap">
+        <h2>Skills</h2>
+        <table class="tbl rows">
+          <tbody>
+            <tr><th scope="row">AI agents and LLMs</th><td>Tool calling, structured outputs, context engineering, prompt caching, RAG, reranking, and evaluation of LLMs and agents. I use LlamaIndex, Pydantic AI, LangChain, OpenAI, Anthropic, Google Gemini and Voyage AI.</td></tr>
+            <tr><th scope="row">Data</th><td>Data pipelines, entity resolution, de-duplication and web scraping, with Apache Airflow, MongoDB, PostgreSQL, Redis, Pinecone, ChromaDB, Polars and Playwright.</td></tr>
+            <tr><th scope="row">Backend</th><td>REST and WebSocket APIs, async Python, queues, background jobs and auth, with FastAPI, Django, Celery and RabbitMQ.</td></tr>
+            <tr><th scope="row">Cloud and operations</th><td>Docker, CI/CD and virtual machines on AWS, GCP, Azure and OCI. GitHub Actions, OpenTelemetry and Logfire.</td></tr>
+            <tr><th scope="row">Frontend</th><td>React, Next.js, JavaScript, TypeScript, Redux Toolkit, Tailwind CSS, Material UI and Three.js.</td></tr>
+            <tr><th scope="row">Machine learning and devices</th><td>TensorFlow and computer vision, PyTorch from university and ITS projects, C++, MQTT, ESP32 and Arduino.</td></tr>
+          </tbody>
+        </table>
+        <div class="pair">
+          <div>
+            <h3>System design</h3>
+            <p>If TAM AI's chat agent reaches its step limit, it still answers from what it has found. The chat tests run the same code as production, and a benchmark replays 615 recorded searches.</p>
+            <p>I have also built systems without AI, such as the IoT backend at <a class="link" href="#cs-iot">PT Mandiri</a> and the data pipelines at <a class="link" href="#cs-lndata">LnData</a>.</p>
+          </div>
+          <div>
+            <h3>Working with a team</h3>
+            <p>In 2026 I wrote more than 90 tasks for backend and frontend teammates, and about two thirds are closed. I documented all 26 endpoints of the TAM AI service so other teams can build on it, and wrote the QA test plan for a release of 99 commits.</p>
+            <p>Before we changed the model that writes emails, the team compared five models in a blind vote. When I found that 99% of one paid lookup type ran without an agent asking for it, I took the numbers and the trade-offs to the company owner. We agreed to remove the automatic calls behind about 73% of it.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -468,7 +547,7 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
                     <li>Long chats are summarized, and web pages are stripped down before the model reads them, so both use fewer tokens.</li>
                     <li>I added PII scrubbing, protection against prompt injection, and moderation.</li>
                     <li>PDF, Word and PowerPoint files are parsed on AWS Lambda. Image search uses Google Cloud Vision, and an LLM ranks what it finds.</li>
-                    <li>I reworked CI/CD, and builds now take half the time.</li>
+                    <li>I sped up CI/CD by moving packages to uv and dropping a build for a platform nobody used.</li>
                   </ul>
                   <p class="built">Built with Python, FastAPI, OpenAI, Anthropic, Google GenAI and Voyage AI.</p>
                 </div>
@@ -476,19 +555,18 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
             </details>
 
             <details class="row" id="cs-iot">
-              <summary><div><h4>IoT Platform &amp; Site Monitoring</h4><p>Web apps, a mobile app and the Django backend behind connected devices. 50% higher pipeline performance and 70% less device bandwidth.</p></div><span class="when">PT Mandiri International Technology, 2023 – 2024</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <summary><div><h4>IoT Platform &amp; Site Monitoring</h4><p>Web apps, a mobile app and the Django backend behind connected devices. Alerts reach people by email and Telegram, with a snapshot and a video.</p></div><span class="when">PT Mandiri International Technology, 2023 – 2024</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
               <div class="case-body">
                 <div>
                   <h4>How it works</h4>
                   <p>ESP32, Arduino and Orange Pi devices talk to a Django REST backend over HTTP and MQTT. Celery workers and a scheduler handle background jobs, RabbitMQ is the queue, and the data sits in PostgreSQL, MongoDB and Redis. I wrote every commit of the backend and the web app.</p>
                 </div>
                 <div>
-                  <h4>What changed</h4>
+                  <h4>What I added</h4>
                   <ul class="did">
-                    <li>The 50% is measured against a standard MQTT pipeline, and comes from reading input streams in parallel.</li>
-                    <li>Devices use less bandwidth because connections for several devices are routed together.</li>
+                    <li>When a device sends nothing for 30 minutes, the system marks it offline and opens a ticket.</li>
                     <li>Site-monitoring devices now log in before they report. Before that, they sent data straight to the server without any authentication.</li>
-                    <li>The server handled more than 100 concurrent requests after I tuned the ORM and queries.</li>
+                    <li>I tuned the ORM queries and load-tested the API with a script that sends alerts and health checks in parallel.</li>
                   </ul>
                   <p class="built">Built with Django, DRF, Celery, React, Next.js, RTK Query, MQTT and C++.</p>
                 </div>
@@ -534,7 +612,7 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
                     <li>I developed and maintained the CrawlerHub Web API in React and Django.</li>
                     <li>I was the main developer of the Apache Airflow pipelines for IMP6, from crawling to language analysis, with 219 of 245 commits.</li>
                     <li>I worked on the Django and Celery backend of Social Risk.</li>
-                    <li>I doubled the capabilities of a data-visualization tool and improved its UX and performance.</li>
+                    <li>I extended a data-visualization tool and improved its UX and performance.</li>
                   </ul>
                   <p class="built">Built with React, Django, Celery, Apache Airflow, Redis and SQL.</p>
                 </div>
@@ -542,7 +620,7 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
             </details>
 
             <details class="row" id="cs-thesis">
-              <summary><div><h4>Handwashing Motion Classification (published paper)</h4><p>My thesis: a CNN that recognizes handwashing steps from a camera feed. It recognized all 12 steps in testing. Has a video demo.</p></div><span class="when">Jurnal Teknik ITS, 2021</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <summary><div><h4>Handwashing Motion Classification (published paper)</h4><p>My thesis: a CNN that recognizes handwashing steps from a camera feed. It recognized all 12 steps in testing, 2 of them inconsistently. Has a video demo.</p></div><span class="when">Jurnal Teknik ITS, 2021</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
               <div class="case-body">
                 <div>
                   <h4>Background</h4>
@@ -566,7 +644,6 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
                   <h4>How well it worked</h4>
                   <ul class="did">
                     <li>Accuracy was 99% in training and above 90% in evaluation, in under 20 epochs.</li>
-                    <li>Predictions for 2 of the 12 steps were inconsistent.</li>
                     <li>Accuracy dropped at a 30° camera angle and on backgrounds the model had not seen, so it needs a more varied dataset and careful camera placement.</li>
                   </ul>
                   <p class="built">Built with Python and TensorFlow.</p>
@@ -574,85 +651,6 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
                 <p class="cite wide">Habibul Rahman Qalbi, Eko Mulyanto Yuniarno, Reza Fuad Rachmadi. <em>Klasifikasi Gerakan Cuci Tangan Berbasis Convolutional Neural Network (CNN)</em>. Jurnal Teknik ITS, 10(2), 2021. <a class="link" href="https://www.neliti.com/publications/501150/klasifikasi-gerakan-cuci-tangan-berbasis-convolutional-neural-network-cnn" target="_blank" rel="noopener">Neliti <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>, <a class="link" href="https://doi.org/10.12962/j23373539.v10i2.75377" target="_blank" rel="noopener">DOI <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a></p>
               </div>
             </details>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section">
-      <div class="wrap">
-        <h2>Experience</h2>
-        <ol class="xp">
-          <li>
-            <p class="when">Nov 2023 – Present</p>
-            <div>
-              <h3>AI Engineer</h3>
-              <p class="org">Airconcur (Growise), Taipei, Taiwan, remote</p>
-              <p>I joined as a freelance AI Module Developer and was hired full-time in May 2024. I work directly with company leaders.</p>
-              <p>Besides <a class="link" href="#tam">TAM AI</a> and <a class="link" href="#workflow">AI Workflow</a>, I build <a class="link" href="#cs-rag">RAG modules</a> and <a class="link" href="#cs-applied">AI services</a> for enterprise customers. More than 700 of my pull requests have been merged.</p>
-            </div>
-          </li>
-          <li>
-            <p class="when">May 2023 – May 2024</p>
-            <div>
-              <h3>Full Stack Developer / Software Engineer</h3>
-              <p class="org">PT Mandiri International Technology, South Jakarta</p>
-              <p>I gathered requirements with the project director, then built and deployed the <a class="link" href="#cs-iot">IoT platform and site monitoring</a>, customer websites and a cross-platform mobile app.</p>
-            </div>
-          </li>
-          <li>
-            <p class="when">Aug 2022 – Mar 2023</p>
-            <div>
-              <h3>Full Stack &amp; Backend Developer (Healthcare AI)</h3>
-              <p class="org">Institut Teknologi Sepuluh Nopember (ITS), Surabaya, freelance</p>
-              <p>I worked on <a class="link" href="#cs-3dvt">ultrasound vein segmentation</a> with a research team. On another platform, iBrain2U, I replaced the old login system with JWT and refactored the API viewsets.</p>
-            </div>
-          </li>
-          <li>
-            <p class="when">Apr 2022 – Apr 2023</p>
-            <div>
-              <h3>Full Stack Web Developer</h3>
-              <p class="org">LnData Inc., Surabaya</p>
-              <p>This was my first job as a software engineer. I worked in multinational teams on <a class="link" href="#cs-lndata">social-media data products</a>, managed the deployment servers and fixed security issues.</p>
-            </div>
-          </li>
-          <li>
-            <p class="when">2017 – 2021</p>
-            <div>
-              <h3>B.Eng. Computer Engineering</h3>
-              <p class="org">Institut Teknologi Sepuluh Nopember (ITS), Surabaya</p>
-              <p>I focused on artificial intelligence, microprocessors and microcontrollers. My <a class="link" href="#cs-thesis">thesis</a> was published in Jurnal Teknik ITS.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills" class="section">
-      <div class="wrap">
-        <h2>Skills</h2>
-        <table class="tbl rows">
-          <tbody>
-            <tr><th scope="row">AI agents and LLMs</th><td>Tool calling, structured outputs, context engineering, prompt caching, RAG, reranking, and evaluation of LLMs and agents. I use LlamaIndex, Pydantic AI, LangChain, OpenAI, Anthropic, Google Gemini and Voyage AI.</td></tr>
-            <tr><th scope="row">Data</th><td>Data pipelines, entity resolution, de-duplication and web scraping, with Apache Airflow, MongoDB, PostgreSQL, Redis, Pinecone, ChromaDB, Polars and Playwright.</td></tr>
-            <tr><th scope="row">Backend</th><td>REST and WebSocket APIs, async Python, queues, background jobs and auth, with FastAPI, Django, Celery and RabbitMQ.</td></tr>
-            <tr><th scope="row">Cloud and operations</th><td>Docker, CI/CD and virtual machines on AWS, GCP, Azure and OCI. GitHub Actions, OpenTelemetry and Logfire.</td></tr>
-            <tr><th scope="row">Frontend</th><td>React, Next.js, JavaScript, TypeScript, Redux Toolkit, Tailwind CSS, Material UI and Three.js.</td></tr>
-            <tr><th scope="row">Machine learning and devices</th><td>TensorFlow and computer vision, PyTorch from university and ITS projects, C++, MQTT, ESP32 and Arduino.</td></tr>
-          </tbody>
-        </table>
-        <div class="pair">
-          <div>
-            <h3>System design</h3>
-            <p>If TAM AI's chat agent reaches its step limit, it still answers from what it has found. The chat tests run the same code as production, and a benchmark replays 615 recorded searches.</p>
-            <p>I have also built systems without AI, such as the IoT backend at <a class="link" href="#cs-iot">PT Mandiri</a> and the data pipelines at <a class="link" href="#cs-lndata">LnData</a>.</p>
-          </div>
-          <div>
-            <h3>Working with a team</h3>
-            <p>In 2026 I wrote more than 90 tasks for backend and frontend teammates, and about two thirds are closed. I documented all 26 endpoints of the TAM AI service so other teams can build on it, and wrote the QA test plan for a release of 99 commits.</p>
-            <p>Before we changed the model that writes emails, the team compared five models in a blind vote. When I found that 99% of one paid lookup type ran without an agent asking for it, I took the numbers and the trade-offs to the company owner. We agreed to remove the automatic calls behind about 73% of it.</p>
           </div>
         </div>
       </div>
