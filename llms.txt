@@ -3,7 +3,7 @@
 > AI Engineer and Python Backend Engineer in Surabaya, Indonesia (UTC+7), with 4+ years of experience. Builds AI agents, RAG services and data pipelines. Main engineer of the AI service behind TAM AI, a go-to-market platform that finds B2B buyers, in the Growise product suite of Airconcur (Taipei, remote).
 
 - Goes by: Habi; GitHub and LinkedIn username `upchunk`
-- Looking for: full-time or contract roles as AI Engineer, Backend Engineer or Full Stack Developer; freelance projects; co-building AI products
+- Looking for: full-time or contract roles as AI Engineer, Backend Engineer or Full Stack Developer; freelance projects (side work is allowed by the current employer); co-building AI products
 - Work mode: remote worldwide (UTC+7, flexible hours); hybrid or on-site in Indonesia; open to relocate to Germany, the United Arab Emirates, New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the United States, with visa sponsorship
 - Notice period: one month
 - Languages: English (used every day at work, including meetings with the CEO and PM), Indonesian
@@ -44,6 +44,8 @@ Except for the customer stories, figures are Habi's own measurements from evals,
 
 - TAM AI: designed the AI service as one chat agent plus separate agents for discovery, enrichment, monitoring and email; wrote 99% of its commits. Company and person records from several data providers are matched and stored once
 - Evaluation: prompt changes are compared with the current version on an eval suite before they ship
+- Team: only AI engineer in a team of seven (full stack, backend, frontend, QA, PM, CEO); changes are checked with automated tests and evals, then with integration tests by the QA engineer
+- Frontend work in 2026: TAM AI chat replies continue after a page reload or a lost connection (React)
 - Coordination: wrote 90+ task tickets for teammates in 2026
 - Communication: takes cost figures to the company owner and agrees on what to cut; documented the full TAM AI API; wrote the test plan for a production release
 
