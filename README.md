@@ -10,7 +10,7 @@ Plain HTML, CSS and vanilla JavaScript. No build step, so GitHub Pages serves it
 
 ```
 index.html        # content + inlined CSS (light/dark theme, layout)
-main.js           # inline case-study deep links, theme toggle, copy email
+main.js           # theme toggle, menu, copy email, video, agent demo
 og.png            # social preview image (LinkedIn, WhatsApp, X)
 fonts/            # self-hosted Schibsted Grotesk (OFL)
 robots.txt, sitemap.xml  # search engine indexing

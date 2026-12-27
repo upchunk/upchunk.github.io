@@ -60,4 +60,4 @@ Figures are Habi's own measurements from evals, benchmarks and production traces
 - [GitHub](https://github.com/upchunk): code and contributions
 - [Merged LlamaIndex pull requests](https://github.com/search?q=org%3Arun-llama+author%3Aupchunk+is%3Amerged&type=pullrequests): public record
 - [word-counter-upchunk](https://pypi.org/project/word-counter-upchunk/): Python package published on PyPI
-- [Published paper](https://doi.org/10.12962/j23373539.v10i2.75377): CNN-based handwashing motion classification, Jurnal Teknik ITS, 2021
+- [Published paper](https://www.neliti.com/publications/501150/klasifikasi-gerakan-cuci-tangan-berbasis-convolutional-neural-network-cnn): CNN-based handwashing motion classification, Jurnal Teknik ITS, 2021

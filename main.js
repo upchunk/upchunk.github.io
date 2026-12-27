@@ -11,33 +11,63 @@
   if (now.getMonth() < CAREER_START.getMonth()) yrs -= 1;
   document.querySelectorAll('.yrs').forEach((n) => { n.textContent = yrs; });
 
-  // Case studies are inline <details>; old #cs-* links open and scroll to them
-  const openCase = (id) => {
-    const d = document.getElementById(id);
-    if (!d || d.tagName !== 'DETAILS') return;
-    d.open = true;
-    d.scrollIntoView({ block: 'start', behavior: 'instant' });
-  };
-  if (location.hash.startsWith('#cs-')) openCase(location.hash.slice(1));
-  addEventListener('hashchange', () => { if (location.hash.startsWith('#cs-')) openCase(location.hash.slice(1)); });
-  document.querySelectorAll('details[id^="cs-"]').forEach((d) => d.addEventListener('toggle', () => {
-    if (d.open) history.replaceState(null, '', '#' + d.id);
-  }));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // YouTube facade: load the player only when clicked, stop it when its case study closes
+  // Each "after" bar starts as long as its "before" bar and moves to its own length once it scrolls into view
+  if (!calm) {
+    const barIO = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      barIO.unobserve(target);
+      const style = getComputedStyle(target);
+      target.animate(
+        { transform: [`scaleX(${style.getPropertyValue('--from')})`, 'none'], backgroundColor: [style.getPropertyValue('--before'), style.getPropertyValue('--green')] },
+        { duration: 1200, delay: 250, fill: 'backwards', easing: 'cubic-bezier(.16,1,.3,1)', pseudoElement: '::after' },
+      );
+    }));
+    document.querySelectorAll('.result .after').forEach((bar) => barIO.observe(bar));
+  }
+
+  // Demo: plays once when it scrolls into view. A click on a step stops it there.
+  const demo = document.getElementById('demo');
+  const steps = [...demo.querySelectorAll('.steps button')];
+  const parts = [...demo.querySelectorAll('[data-s]')];
+  const play = demo.querySelector('.play');
+  let step = steps.length;
+  let timer;
+  const show = (n) => {
+    step = n;
+    parts.forEach((el) => el.toggleAttribute('data-wait', el.dataset.s > n));
+    steps.forEach((b, i) => (i === n - 1 ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+  };
+  const stop = () => { clearInterval(timer); timer = 0; play.textContent = 'Play'; };
+  const start = () => {
+    if (step === steps.length) show(1);
+    timer = setInterval(() => { show(step + 1); if (step === steps.length) stop(); }, 1500);
+    play.textContent = 'Pause';
+  };
+  steps.forEach((b, i) => b.addEventListener('click', () => { stop(); show(i + 1); }));
+  play.addEventListener('click', () => (timer ? stop() : start()));
+  stop();
+  play.hidden = false;
+  show(calm ? steps.length : 1);
+  if (!calm) {
+    new IntersectionObserver(([entry], io) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      if (step === 1 && !timer) start();
+    }, { threshold: 1 }).observe(demo.querySelector('.steps'));
+  }
+
+  // YouTube facade: load the player only when clicked
   document.querySelectorAll('.yt').forEach((box) => {
-    const facade = box.innerHTML;
-    const bind = () => box.querySelector('.yt-play').addEventListener('click', () => {
+    box.querySelector('.yt-play').addEventListener('click', () => {
       const f = document.createElement('iframe');
       f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;
-      f.title = box.dataset.title || 'YouTube video';
+      f.title = box.dataset.title;
       f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       f.allowFullscreen = true;
       box.replaceChildren(f);
     });
-    bind();
-    const d = box.closest('details');
-    if (d) d.addEventListener('toggle', () => { if (!d.open && box.querySelector('iframe')) { box.innerHTML = facade; bind(); } });
   });
 
   // Theme toggle
@@ -57,7 +87,11 @@
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   };
-  menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  menuBtn.addEventListener('click', () => {
+    const open = !navLinks.classList.contains('open');
+    setMenu(open);
+    if (open) navLinks.querySelector('a').focus();
+  });
   navLinks.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
   // Copy email with toast feedback
@@ -86,16 +120,17 @@
     if (ok && label) { const prev = label.textContent; label.textContent = 'Copied!'; setTimeout(() => { label.textContent = prev; }, 1800); }
   }));
 
-  // Active nav link via IntersectionObserver (no layout reads on scroll)
-  const links = [...navLinks.querySelectorAll('a')];
-  const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
-  const secIO = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      links.forEach((a) => a.classList.remove('active'));
-      const a = byId.get(e.target.id);
-      if (a) a.classList.add('active');
-    });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  byId.forEach((_, id) => { const s = document.getElementById(id); if (s) secIO.observe(s); });
+  // Active nav link: the last section whose top has passed 40% of the screen.
+  // The last section is too short to get there, so it wins at the bottom of the page.
+  const links = [...navLinks.querySelectorAll('a')].filter((a) => a.hash && document.getElementById(a.hash.slice(1)));
+  const markActive = () => {
+    const root = document.documentElement;
+    const atEnd = window.innerHeight + window.scrollY >= root.scrollHeight - 2;
+    const current = atEnd ? links.at(-1)
+      : links.findLast((a) => document.getElementById(a.hash.slice(1)).getBoundingClientRect().top <= window.innerHeight * 0.4);
+    links.forEach((a) => a.classList.toggle('active', a === current));
+  };
+  window.addEventListener('scroll', markActive, { passive: true });
+  window.addEventListener('resize', markActive);
+  markActive();
 })();
