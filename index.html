@@ -47,7 +47,7 @@
         "address": { "@type": "PostalAddress", "addressLocality": "Surabaya", "addressRegion": "East Java", "addressCountry": "ID" },
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "Institut Teknologi Sepuluh Nopember (ITS)" },
         "knowsLanguage": ["English", "Indonesian"],
-        "knowsAbout": ["Artificial Intelligence", "Large Language Models", "Retrieval-Augmented Generation", "AI Agents", "Context Engineering", "LLM Cost Optimization", "LLM Evaluation", "Data Engineering", "Entity Resolution", "Backend Development", "Full Stack Development", "Python", "FastAPI", "Django", "React", "Next.js", "TypeScript", "PostgreSQL", "MongoDB", "Redis", "Docker"],
+        "knowsAbout": ["Artificial Intelligence", "Large Language Models", "Retrieval-Augmented Generation", "AI Agents", "AI Agent Architecture", "Data Pipeline Design", "Context Engineering", "LLM Cost Optimization", "LLM Evaluation", "Data Engineering", "Entity Resolution", "Backend Development", "Full Stack Development", "Python", "FastAPI", "Django", "React", "Next.js", "TypeScript", "PostgreSQL", "MongoDB", "Redis", "Docker"],
         "sameAs": ["https://www.linkedin.com/in/upchunk", "https://github.com/upchunk"]
       },
       {
@@ -249,6 +249,7 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
 
 /* Skills */
 .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:44px}
+.skills.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .skill{border-top:2px solid var(--ink);padding-top:20px}
 .skill h3{font-size:1.25rem;font-weight:720}
 .also{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:44px;padding-top:24px;border-top:1px solid var(--rule)}
@@ -293,7 +294,7 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
   .tools .cv{display:none}
   .hero .wrap:first-child,.chapter,.contact .wrap{grid-template-columns:1fr}
   .proof{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .skills{grid-template-columns:1fr}
+  .skills,.skills.two{grid-template-columns:1fr}
   .also{grid-template-columns:1fr}
   .xp>li{grid-template-columns:1fr}
 }
@@ -837,7 +838,7 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
     <!-- SKILLS -->
     <section id="skills" class="section">
       <div class="wrap">
-        <h2>Skills &amp; stack</h2>
+        <h2>Skills, with evidence</h2>
         <div class="skills">
           <article class="skill">
             <h3>AI &amp; context engineering</h3>
@@ -870,6 +871,27 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
             <div class="tags"><span>Python</span><span>FastAPI</span><span>Django</span><span>Celery</span><span>RabbitMQ</span><span>Docker</span><span>GitHub Actions</span><span>Logfire</span></div>
           </article>
         </div>
+        <div class="skills two">
+          <article class="skill">
+            <h3>System design</h3>
+            <ul class="did">
+              <li><strong>AI agent architecture:</strong> designed TAM AI's AI service as one chat agent plus separate agents for discovery, enrichment, monitoring and email. At its step limit, the chat agent still answers from what it found.</li>
+              <li><strong>Data pipelines:</strong> main developer of LnData's Airflow pipelines, from crawling to language analysis. At TAM AI, records from many providers become one company or person.</li>
+              <li><strong>Evaluation:</strong> chat evals run the same code as production, and a benchmark replays 615 recorded searches. A blind team vote compared five models before I changed the email writer.</li>
+              <li><strong>Backend systems:</strong> built an IoT platform's backend alone: API, workers, scheduler, message queue, file storage and device messaging.</li>
+            </ul>
+          </article>
+          <article class="skill">
+            <h3>Communication, teamwork &amp; leadership</h3>
+            <ul class="did">
+              <li><strong>Coordination:</strong> wrote 90+ tasks for backend and frontend teammates in 2026, and about two thirds are already closed.</li>
+              <li><strong>Decisions with leaders:</strong> showed the company owner that 99% of one paid lookup type was automatic, explained the trade-offs, and agreed on removing it.</li>
+              <li><strong>Release planning:</strong> wrote the QA test plan for a 99-commit production release.</li>
+              <li><strong>Technical writing:</strong> documented all 26 TAM AI endpoints with requests, responses and errors, so other teams can build on them.</li>
+              <li><strong>Requirements:</strong> gathered them with the project director at PT Mandiri, and worked with multinational teams at LnData.</li>
+            </ul>
+          </article>
+        </div>
         <div class="also">
           <div><h3>Full stack and more</h3><p>React, Next.js, JavaScript, TypeScript, Redux Toolkit, Tailwind CSS, Material UI, Three.js, TensorFlow, computer vision, MinIO, MQTT, C++, ESP32 / Arduino.</p></div>
           <div><h3>Open to new stacks</h3><p>I've moved between Django, FastAPI, React, IoT hardware and LLM tooling as projects needed, and I'm happy to pick up what your team runs on.</p></div>
@@ -888,7 +910,7 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
             <tr><th scope="row">AI costs that keep growing</th><td>Cut cost per verified lead by over 50% in controlled evals, and halved the prompt in long chats</td></tr>
             <tr><th scope="row">Slow or unreliable agents</th><td>42% less run time while correct runs rose from 16 to 18 of 18</td></tr>
             <tr><th scope="row">Messy data from many sources</th><td>Built entity resolution and retrieval that finds 98% of the right companies on a labelled benchmark</td></tr>
-            <tr><th scope="row">Hiring someone remote</th><td>Main AI engineer for a Taipei company, working from Surabaya since 2023</td></tr>
+            <tr><th scope="row">Hiring someone remote</th><td>Main AI engineer for a Taipei company from Surabaya since 2023, coordinating work with backend, frontend and QA</td></tr>
           </tbody>
         </table>
         <div class="ways">

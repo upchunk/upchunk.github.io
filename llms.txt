@@ -27,8 +27,19 @@ Figures are Habi's own measurements from evals, benchmarks and production traces
 - RAG and search: embeddings, vector search, reranking, decision models, Pinecone, ChromaDB, Voyage AI
 - Backend: Python, FastAPI, Django, REST APIs, WebSockets, microservices, Celery, RabbitMQ
 - Data engineering: data pipelines, entity resolution, de-duplication, web scraping (Playwright), Apache Airflow, SQL, PostgreSQL, MongoDB, Redis
+- System design: AI agent architecture, data pipeline design, API design, message queues, evaluation design
+- Leadership and communication: technical ownership, task planning, cross-team collaboration, stakeholder communication, requirement gathering, technical writing
 - Cloud and DevOps: AWS, GCP, Azure, OCI, Docker, virtual machines, CI/CD, GitHub Actions, OpenTelemetry, Logfire
 - Frontend and ML: React, Next.js, JavaScript, TypeScript, Tailwind CSS, TensorFlow, computer vision
+
+## Evidence for design and people skills
+
+- AI agent architecture: designed TAM AI's AI service as one chat agent plus separate agents for discovery, enrichment, monitoring and email; wrote 99% of its commits
+- Data pipelines: main developer of LnData's Apache Airflow pipelines; built entity resolution across data providers at TAM AI
+- Backend systems: designed and built alone an IoT platform's Django backend with workers, scheduler, message queue, file storage and device messaging
+- Evaluation: chat evals run the same code as production, a benchmark replays 615 recorded searches, and a blind team vote compared five models before the email writer changed
+- Coordination: wrote 90+ tasks for backend and frontend teammates in 2026; about two thirds are already closed
+- Communication: agreed cost trade-offs with the company owner using production data; documented all 26 TAM AI endpoints; wrote the QA test plan for a 99-commit production release
 
 ## Experience
 
