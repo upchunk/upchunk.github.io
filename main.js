@@ -40,16 +40,6 @@
     if (d) d.addEventListener('toggle', () => { if (!d.open && box.querySelector('iframe')) { box.innerHTML = facade; bind(); } });
   });
 
-  // Figures: result bars grow from zero once the figure is on screen
-  const figIO = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('drawn');
-      figIO.unobserve(e.target);
-    });
-  }, { rootMargin: '0px 0px -20% 0px' }); // any visible part above the bottom fifth counts, so tall figures on phones still draw
-  document.querySelectorAll('.fig.draw').forEach((f) => figIO.observe(f));
-
   // Theme toggle
   const isDark = () =>
     root.dataset.theme ? root.dataset.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;

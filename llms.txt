@@ -1,10 +1,10 @@
 # Habibul Rahman Qalbi
 
-> AI Engineer and Python Backend Engineer in Surabaya, Indonesia (UTC+7), with 4+ years of experience. Builds AI agents, RAG services and data pipelines, and makes them cheaper, faster and more accurate. Main engineer of the AI service behind TAM AI, a go-to-market platform by Growise (Taipei, remote).
+> AI Engineer and Python Backend Engineer in Surabaya, Indonesia (UTC+7), with 4+ years of experience. Builds AI agents, RAG services and data pipelines. Main engineer of the AI service behind TAM AI, a go-to-market platform by Growise (Taipei, remote).
 
 - Goes by: Habi; GitHub and LinkedIn username `upchunk`
 - Looking for: full-time or contract roles as AI Engineer, Backend Engineer or Full Stack Developer; freelance projects; co-building AI products
-- Work mode: remote worldwide; hybrid or on-site in Indonesia; open to relocate to New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the United States
+- Work mode: remote worldwide; hybrid or on-site in Indonesia; open to relocate to Germany, the United Arab Emirates, New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the United States
 - Languages: English, Indonesian
 - Contact: [contact section of the portfolio](https://upchunk.github.io/#contact)
 
@@ -26,37 +26,35 @@ Figures are Habi's own measurements from evals, benchmarks and production traces
 - AI agents and LLMs: tool calling, structured outputs, context engineering, prompt caching, LLM and agent evaluation, prompt-injection defenses, LlamaIndex, Pydantic AI, LangChain, OpenAI, Anthropic Claude, Google Gemini, DeepSeek
 - RAG and search: embeddings, vector search, reranking, decision models, Pinecone, ChromaDB, Voyage AI
 - Backend: Python, FastAPI, Django, REST APIs, WebSockets, microservices, Celery, RabbitMQ
-- Data engineering: data pipelines, entity resolution, de-duplication, web scraping (Playwright), Apache Airflow, SQL, PostgreSQL, MongoDB, Redis
-- System design: AI agent architecture, data pipeline design, API design, message queues, evaluation design
-- Leadership and communication: technical ownership, task planning, cross-team collaboration, stakeholder communication, requirement gathering, technical writing
+- Data engineering: entity resolution, de-duplication, web scraping (Playwright), Apache Airflow, SQL, PostgreSQL, MongoDB, Redis
+- System design: AI agent architecture, data pipelines, API design, message queues
+- Teamwork and communication: task planning, requirement gathering, technical writing, stakeholder communication
 - Cloud and DevOps: AWS, GCP, Azure, OCI, Docker, virtual machines, CI/CD, GitHub Actions, OpenTelemetry, Logfire
 - Frontend and ML: React, Next.js, JavaScript, TypeScript, Tailwind CSS, TensorFlow, PyTorch (university and ITS projects), computer vision
 
-## Evidence for design and people skills
+## System design and teamwork
 
-- AI agent architecture: designed TAM AI's AI service as one chat agent plus separate agents for discovery, enrichment, monitoring and email; wrote 99% of its commits
-- Data pipelines: main developer of LnData's Apache Airflow pipelines; built entity resolution across data providers at TAM AI
-- Backend systems: designed and built alone an IoT platform's Django backend with workers, scheduler, message queue, file storage and device messaging
+- TAM AI: designed the AI service as one chat agent plus separate agents for discovery, enrichment, monitoring and email; wrote 99% of its commits. Company and person records from several data providers are matched and stored once
 - Evaluation: chat evals run the same code as production, a benchmark replays 615 recorded searches, and a blind team vote compared five models before the email writer changed
 - Coordination: wrote 90+ tasks for backend and frontend teammates in 2026; about two thirds are already closed
-- Communication: agreed cost trade-offs with the company owner using production data; documented all 26 TAM AI endpoints; wrote the QA test plan for a 99-commit production release
+- Communication: showed the company owner that 99% of one paid lookup type ran without an agent asking for it, and agreed to remove the automatic calls behind about 73% of it; documented all 26 TAM AI endpoints; wrote the QA test plan for a 99-commit production release
 
-## What broke, and what was learned
+## Two things that went wrong
 
 - The chat forgot: in two production chats, large tool results filled the memory budget and pushed out the user's earlier questions. Memory now clears old tool results first and keeps the conversation
-- A reverted fix: code that sorted leads into sheets combined leads nobody asked to combine in a staging test. It was removed the same day and replaced with a clearer agent instruction. Lesson: code should do the counting, and the model should read what people mean
+- A reverted fix: code that sorted leads into sheets combined leads nobody asked to combine in a staging test. It was removed the same day and replaced with a clearer agent instruction.
 
 ## Experience
 
 - AI Engineer, Airconcur (Growise), Taipei, remote, Nov 2023 to present: TAM AI, AI Workflow, RAG modules and applied AI services for enterprise customers including Advantech
-- Full Stack Developer / Software Engineer, PT Mandiri International Technology, South Jakarta, May 2023 to May 2024: Django backend, Next.js web app, mobile app and IoT communication over HTTP and MQTT
+- Full Stack Developer / Software Engineer, PT Mandiri International Technology, South Jakarta, May 2023 to May 2024: built an IoT platform's Django backend alone (workers, scheduler, message queue, file storage, HTTP and MQTT device messaging), plus a Next.js web app and a mobile app
 - Full Stack and Backend Developer (Healthcare AI), Institut Teknologi Sepuluh Nopember (ITS), freelance, Aug 2022 to Mar 2023: web app and backend for ultrasound vein segmentation
-- Full Stack Web Developer, LnData Inc., Surabaya, Apr 2022 to Apr 2023: Apache Airflow pipelines and React / Django products for social-media data
+- Full Stack Web Developer, LnData Inc., Surabaya, Apr 2022 to Apr 2023: main developer of the Apache Airflow pipelines for social-media data; also built React and Django products
 - B.Eng. in Computer Engineering, Institut Teknologi Sepuluh Nopember (ITS), 2017 to 2021
 
 ## Links
 
-- [Portfolio](https://upchunk.github.io/): case studies with figures and how they were measured
+- [Portfolio](https://upchunk.github.io/): projects, with how each number was measured
 - [CV (PDF)](https://upchunk.github.io/Habibul_Rahman_Qalbi_CV.pdf): two pages
 - [LinkedIn](https://www.linkedin.com/in/upchunk): professional profile
 - [GitHub](https://github.com/upchunk): code and contributions

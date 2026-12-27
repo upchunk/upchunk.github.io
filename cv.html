@@ -24,8 +24,7 @@ h1{font-size:20pt;font-weight:760;line-height:1.1}
 h2{font-size:10.5pt;font-weight:760;text-transform:uppercase;color:#0a7d4f;border-bottom:1pt solid #0e1525;padding-bottom:2pt;margin:11pt 0 5pt}
 p,li{orphans:2;widows:2}
 .skills p{margin:2pt 0}
-.core{margin-top:3pt}
-.core b,.skills b,.job b,.proj b{font-weight:650}
+.skills b,.job b,.proj b{font-weight:650}
 .job{margin-top:7pt;break-inside:avoid-page}
 .job.long{break-inside:auto}
 .proj{margin-top:5pt;break-after:avoid-page}
@@ -47,46 +46,45 @@ strong{font-weight:700}
     <h1>HABIBUL RAHMAN QALBI</h1>
     <p class="title">AI Engineer | Python Backend Engineer | AI Agents, RAG, FastAPI</p>
     <p class="contact">Surabaya, Indonesia (UTC+7) | <a href="mailto:habi6799@gmail.com">habi6799@gmail.com</a> | <a href="https://www.linkedin.com/in/upchunk">linkedin.com/in/upchunk</a> | <a href="https://github.com/upchunk">github.com/upchunk</a> | <a href="https://upchunk.github.io/">upchunk.github.io</a></p>
-    <p class="open"><b>Open to:</b> remote roles worldwide | relocation to NZ, AU, SG, MY, TW, JP, US | contract and freelance projects</p>
+    <p class="open"><b>Open to:</b> remote roles worldwide | relocation to Germany, UAE, NZ, AU, SG, MY, TW, JP, US | contract or freelance</p>
   </header>
 
   <h2>Professional Summary</h2>
-  <p>AI Engineer and Python Backend Engineer with 4+ years of experience, including 3 years building AI agents and RAG services remotely for a Taipei company. Main engineer of the AI service behind TAM AI, a go-to-market platform. I make AI systems cheaper, faster and more accurate, and I measure every change.</p>
-  <p class="core"><b>Core stack:</b> Python, FastAPI, Django, LlamaIndex, Pydantic AI, MongoDB, PostgreSQL, Pinecone, Docker, AWS, GCP</p>
+  <p>AI Engineer and Python Backend Engineer with 4+ years of experience. For the last 3 years I have worked remotely for a company in Taipei, building AI agents and RAG services. I am the main engineer of the AI service behind TAM AI, a platform that finds B2B buyers for export sales teams.</p>
 
   <h2>Key Results</h2>
   <ul>
-    <li><strong>Over 50% lower cost per verified lead</strong> in controlled evals of TAM AI's lead-finding agent</li>
-    <li><strong>42% less agent run time and 27% lower cost</strong>, while correct runs rose from 16 to 18 of 18</li>
-    <li><strong>49% smaller prompts in long chats</strong> through context engineering, with every eval check still passing</li>
-    <li><strong>2x search precision</strong> (0.26 to 0.56) and recall up from 0.82 to 0.98, on 12 labelled company searches</li>
-    <li><strong>10 merged pull requests in LlamaIndex</strong> open-source repositories, and 700+ merged at Growise</li>
+    <li>Cut the cost per verified lead by <strong>over 50%</strong> in controlled evals of TAM AI's lead-finding agent</li>
+    <li>Cut agent run time by <strong>42%</strong> and cost by <strong>27%</strong>; correct runs went from 16 to 18 out of 18</li>
+    <li>Made prompts in long chats <strong>49%</strong> smaller through context engineering, with every eval check still passing</li>
+    <li>Raised company search precision from <strong>0.26 to 0.56</strong> and recall from 0.82 to 0.98 on 12 labelled searches</li>
+    <li>Merged <strong>10 pull requests</strong> into LlamaIndex, an open-source framework for LLM apps</li>
   </ul>
 
   <h2>Professional Experience</h2>
   <section class="job long">
     <div class="job-h"><h3>AI Engineer</h3><span class="when">Nov 2023 - Present</span></div>
     <p class="org"><b>Airconcur (Growise)</b> | Taipei, Taiwan | Remote</p>
-    <p class="note">Joined as a freelance AI Module Developer; hired full-time in May 2024. Work directly with C-level leaders.</p>
-    <p class="proj"><b>TAM AI</b>, AI agents that find B2B buyers and verified contacts (Sep 2025 - Present)</p>
+    <p class="note">Freelance until May 2024, full-time since then. 700+ merged pull requests. I work directly with C-level leaders.</p>
+    <p class="proj"><b>TAM AI</b> (Sep 2025 - Present) | Python, FastAPI, LlamaIndex, Pydantic AI, MongoDB, Pinecone, Voyage AI</p>
     <ul>
-      <li><strong>Architecture:</strong> designed and built the Python / FastAPI AI service (99% of commits): a chat agent plus separate agents for discovery, enrichment, monitoring and email.</li>
-      <li><strong>Cost:</strong> made agents read stored data before paid providers, cutting paid data calls by <strong>17%</strong> across 18 eval runs; removed automatic lookups behind about <strong>73%</strong> of one paid call type in production.</li>
-      <li><strong>Context engineering:</strong> cut the tokens each chat turn adds from <strong>7,550 to about 240</strong>; about <strong>90%</strong> of production chat prompt tokens came from cache in a two-week sample.</li>
-      <li><strong>Data engineering:</strong> built entity resolution that merges company and person records from many providers, and made knowledge-base writes <strong>4x faster</strong> in a benchmark.</li>
-      <li><strong>Evaluation:</strong> built a benchmark that replays <strong>615 recorded searches</strong> and ran a blind team vote across five models before changing the email writer; the service has 5,200+ automated tests.</li>
-      <li><strong>Reliability:</strong> found why two production chats forgot earlier questions (large tool results had filled the agent's memory), and fixed how that memory is trimmed.</li>
-      <li><strong>Leadership and teamwork:</strong> wrote <strong>90+ tasks</strong> for backend and frontend teammates in 2026, a 26-endpoint API reference, and the QA test plan for a 99-commit release; agreed cost trade-offs with the company owner.</li>
+      <li>Designed and built the AI service (99% of commits), with a chat agent and separate agents for discovery, enrichment, monitoring and email.</li>
+      <li>Made agents read stored data before paying a provider, which cut paid data calls by 17% across 18 eval runs. In production, removed the automatic lookups behind about 73% of one paid call type.</li>
+      <li>Reduced the tokens each chat turn adds from 7,550 to about 240. In a two-week production sample, about 90% of chat prompt tokens came from the prompt cache.</li>
+      <li>Built entity resolution that merges company and person records from several data providers, and made knowledge-base writes 4 times faster in a benchmark.</li>
+      <li>Built a benchmark that replays 615 recorded searches, and ran a blind team vote on five models before changing the one that writes emails. The service has 5,200+ automated tests.</li>
+      <li>Found out why two production chats forgot earlier questions (large tool results had filled the agent's memory) and changed how that memory is trimmed.</li>
+      <li>Wrote 90+ tasks for backend and frontend teammates in 2026, the reference for all 26 API endpoints, and the QA test plan for a 99-commit release. Agreed cost trade-offs with the company owner.</li>
     </ul>
-    <p class="proj"><b>AI Workflow</b>, no-code AI automation for business teams (Jan 2025 - Present)</p>
+    <p class="proj"><b>AI Workflow</b>, no-code automation (Jan 2025 - Present) | Python, FastAPI, Pydantic AI, WebSockets, Polars</p>
     <ul>
-      <li>Cut chart prompts from about 38k to 6k tokens (<strong>-84%</strong>) and time from 47 s to 3-5 s on a 3.5 MB dataset.</li>
-      <li>Reduced spreadsheet-search memory from 655 MB to 82 MB (<strong>-87%</strong>) and search time from 0.8 s to 13 ms.</li>
+      <li>Cut the prompt for a chart from about 38,000 to 6,000 tokens and the time from 47 s to 3-5 s, on a 3.5 MB dataset.</li>
+      <li>Reduced spreadsheet-search memory from 655 MB to 82 MB and search time from 0.8 s to 13 ms.</li>
       <li>Integrated OpenAI, Anthropic, Google, Perplexity and DeepSeek models, with metering and customer API keys.</li>
     </ul>
-    <p class="proj"><b>RAG and applied AI services</b> (Nov 2023 - Present)</p>
+    <p class="proj"><b>RAG and applied AI services</b> (Nov 2023 - Present) | Python, FastAPI, LlamaIndex, LangChain, ChromaDB, Docker</p>
     <ul>
-      <li>Built multi-LLM RAG modules with an isolated index per user: about <strong>30% lower latency</strong> and <strong>60% higher reasoning accuracy</strong> than the earlier version.</li>
+      <li>Built multi-LLM RAG modules with an isolated index per user, with about 30% lower latency and 60% higher reasoning accuracy than the earlier version.</li>
       <li>Delivered document, assistant, transcription and image-search services for enterprises, including Advantech.</li>
     </ul>
   </section>
@@ -94,10 +92,10 @@ strong{font-weight:700}
     <div class="job-h"><h3>Full Stack Developer / Software Engineer</h3><span class="when">May 2023 - May 2024</span></div>
     <p class="org"><b>PT Mandiri International Technology</b> | South Jakarta, Indonesia</p>
     <ul>
-      <li>Owned the full project lifecycle, from requirement gathering with the project director to deployment.</li>
+      <li>Handled projects from requirement gathering with the project director to deployment.</li>
       <li>Designed and built alone the Django REST backend (Celery, RabbitMQ, PostgreSQL) and Next.js web app; also built a cross-platform mobile app.</li>
-      <li>Engineered IoT communication over HTTP and MQTT: <strong>50% higher pipeline performance</strong> than a standard MQTT pipeline and <strong>70% less device bandwidth</strong>.</li>
-      <li>Added authenticated site-monitoring reports; tuned queries to handle <strong>100+ concurrent requests</strong>.</li>
+      <li>Built the IoT communication over HTTP and MQTT, with 50% higher pipeline performance than a standard MQTT pipeline and 70% less device bandwidth.</li>
+      <li>Added authentication to site-monitoring reports and tuned queries to handle 100+ concurrent requests.</li>
     </ul>
   </section>
   <section class="job">
@@ -123,31 +121,31 @@ strong{font-weight:700}
     <p><b>AI Agents &amp; LLMs:</b> tool calling, context engineering, prompt engineering, prompt caching, LLM and agent evaluation, prompt-injection defense, LlamaIndex, Pydantic AI, LangChain, OpenAI, Anthropic Claude, Google Gemini, DeepSeek</p>
     <p><b>RAG &amp; Search:</b> Retrieval-Augmented Generation (RAG), embeddings, vector search, reranking, decision models, Pinecone, ChromaDB, Voyage AI</p>
     <p><b>Backend:</b> Python, FastAPI, Django, REST APIs, WebSockets, microservices, async Python, Celery, RabbitMQ</p>
-    <p><b>Data Engineering:</b> data pipelines, entity resolution, de-duplication, web scraping (Playwright), Apache Airflow, SQL, PostgreSQL, MongoDB, Redis</p>
-    <p><b>System Design:</b> AI agent architecture, data pipeline design, API design, message queues, evaluation design</p>
+    <p><b>Data Engineering:</b> entity resolution, de-duplication, web scraping (Playwright), Apache Airflow, SQL, PostgreSQL, MongoDB, Redis</p>
+    <p><b>System Design:</b> AI agent architecture, data pipelines, API design, message queues</p>
     <p><b>Cloud &amp; DevOps:</b> AWS, GCP, Azure, OCI, Docker, VMs, CI/CD, GitHub Actions, OpenTelemetry, Logfire</p>
     <p><b>Frontend &amp; ML:</b> React, Next.js, JavaScript, TypeScript, Tailwind CSS, TensorFlow, PyTorch, computer vision</p>
-    <p><b>Leadership &amp; Communication:</b> technical ownership, task planning, cross-team collaboration, stakeholder communication, requirement gathering, technical writing</p>
+    <p><b>Teamwork &amp; Communication:</b> task planning, requirement gathering, technical writing, stakeholder communication</p>
     <p><b>Languages:</b> English, Indonesian</p>
   </div>
 
   <h2>Open Source</h2>
   <ul>
-    <li><strong>LlamaIndex</strong> (LLM app framework): 9 merged pull requests in llama_index and 1 in llama-agents (2024 - 2026).</li>
-    <li><strong>word-counter-upchunk</strong>: author of this Python package, published on PyPI.</li>
+    <li><strong>LlamaIndex</strong> (2024 - 2026): fixed agents that kept running after a tool had given the final answer (#19413) and OpenAI requests that failed on empty messages (#17556); replaced a discontinued dependency (#18387).</li>
+    <li><strong>word-counter-upchunk</strong>: my Python package on PyPI, a replacement for a discontinued one.</li>
   </ul>
 
   <h2>Education</h2>
   <section class="job">
     <div class="job-h"><h3>B.Eng. in Computer Engineering</h3><span class="when">2017 - 2021</span></div>
     <p class="org"><b>Institut Teknologi Sepuluh Nopember (ITS)</b> | Surabaya, Indonesia | GPA 3.25 / 4.00</p>
-    <p class="org">Focus: Artificial Intelligence, Microprocessor and Microcontroller Systems. Thesis published, see below.</p>
+    <p class="org">Focus: Artificial Intelligence, Microprocessor and Microcontroller Systems.</p>
   </section>
 
   <h2>Publication</h2>
   <p>Habibul Rahman Qalbi, Eko Mulyanto Yuniarno, Reza Fuad Rachmadi. "Klasifikasi Gerakan Cuci Tangan Berbasis Convolutional Neural Network (CNN)" [CNN-Based Handwashing Motion Classification]. <em>Jurnal Teknik ITS</em>, 10(2), 2021. <a href="https://doi.org/10.12962/j23373539.v10i2.75377">doi.org/10.12962/j23373539.v10i2.75377</a></p>
   <ul>
-    <li>Trained an EfficientNet-B0 classifier (TensorFlow) that recognized all 12 handwashing steps in testing.</li>
+    <li>My thesis. Trained an EfficientNet-B0 classifier (TensorFlow) that recognized all 12 handwashing steps in testing.</li>
   </ul>
 </body>
 </html>
