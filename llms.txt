@@ -16,10 +16,8 @@ Figures are Habi's own measurements from evals, benchmarks and production traces
 - TAM AI, single-shot agents: 42% less run time and 27% lower cost, while correct runs rose from 16 to 18 of 18
 - TAM AI, long chats: prompt 49% smaller (89,024 to 45,223 tokens), with 21 of 21 eval checks passing before and after
 - TAM AI, stored company search: precision from 0.26 to 0.56 and recall from 0.82 to 0.98, on 12 labelled searches
-- TAM AI, keyword company search: precision from 0.68 to 0.77 and recall from 0.89 to at least 0.95, on 134 labelled rows
 - TAM AI, paid data calls: 182 to 151 across 18 eval runs
 - TAM AI, saving 25 new companies: 4.05 s to 0.91 s, in a benchmark with a simulated database delay
-- TAM AI, map results: 816 to 246 tokens per place, on 321 places
 - TAM AI, prompt caching: about 90% of production chat prompt tokens served from cache in a two-week sample
 - AI Workflow, charts: about 38k to 6k prompt tokens and 47 s to 3-5 s, on one 3.5 MB dataset
 - AI Workflow, spreadsheet search: memory from 655 MB to 82 MB and search time from about 0.8 s to 13 ms, at 20,000 chunks
@@ -42,14 +40,9 @@ Figures are Habi's own measurements from evals, benchmarks and production traces
 ## System design and teamwork
 
 - TAM AI: designed the AI service as one chat agent plus separate agents for discovery, enrichment, monitoring and email; wrote 99% of its commits. Company and person records from several data providers are matched and stored once
-- Evaluation: chat evals run the same code as production, a benchmark replays 615 recorded searches, and a blind team vote compared five models before the email writer changed
-- Coordination: wrote 90+ tasks for backend and frontend teammates in 2026; about two thirds are already closed
-- Communication: showed the company owner that 99% of one paid lookup type ran without an agent asking for it, and agreed to remove the automatic calls behind about 73% of it; documented all 26 TAM AI endpoints; wrote the QA test plan for a 99-commit production release
-
-## Two things that went wrong
-
-- The chat forgot: in two production chats, large tool results filled the memory budget and pushed out the user's earlier questions. Memory now clears old tool results first and keeps the conversation
-- A reverted fix: code that sorted leads into sheets combined leads nobody asked to combine in a staging test. It was removed the same day and replaced with a clearer agent instruction.
+- Evaluation: every prompt change is compared with the current version on an eval suite before it ships
+- Coordination: wrote 90+ tasks for backend and frontend teammates in 2026
+- Communication: showed the company owner that 99% of one paid lookup type ran without an agent asking for it, and agreed to remove the automatic calls behind about 73% of it; documented all 26 TAM AI endpoints; wrote the test plan for a production release
 
 ## Experience
 

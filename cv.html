@@ -48,13 +48,13 @@ strong{font-weight:700}
   </header>
 
   <h2>Professional Summary</h2>
-  <p>AI engineer and Python backend engineer with 4+ years of experience, including 3 years of remote work for a company in Taipei. Builds AI agents, retrieval-augmented generation (RAG) services and data pipelines. Main engineer of the AI service behind TAM AI, a platform that finds business buyers for exporters.</p>
+  <p>AI engineer and Python backend engineer with 4+ years of experience, including 3 years of remote work for a company in Taipei. Builds and evaluates AI agents, retrieval-augmented generation (RAG) services and data pipelines. Main engineer of the AI service behind TAM AI, a platform that finds business buyers for exporters.</p>
 
   <h2>Key Achievements</h2>
   <ul>
     <li>Cut the cost per verified lead by <strong>over 50%</strong> in controlled tests of TAM AI's lead-finding agent.</li>
     <li>Cut agent run time by <strong>42%</strong> and cost by <strong>27%</strong>, while correct runs rose from 16 to 18 out of 18.</li>
-    <li>Raised company search precision from <strong>0.26 to 0.56</strong> and recall from 0.82 to 0.98 on 12 labelled searches.</li>
+    <li>Raised company search recall from <strong>82% to 98%</strong> and precision from 26% to 56% on 12 labelled searches.</li>
     <li>Merged <strong>10 pull requests</strong> into LlamaIndex, an open-source framework for large language model (LLM) apps.</li>
   </ul>
 
@@ -77,16 +77,16 @@ strong{font-weight:700}
     <p class="org">Hired full-time in May 2024 after six months as a freelance AI Module Developer. 700+ merged pull requests.</p>
     <p class="proj"><b>TAM AI</b> (September 2025 - Present) | Python, FastAPI, LlamaIndex, Pydantic AI, MongoDB, Pinecone</p>
     <ul>
-      <li>Designed and built the AI service (99% of commits): a chat agent, four agents for discovery, enrichment, monitoring and email, 5,200+ automated tests, and a benchmark that replays 615 recorded searches.</li>
-      <li>Cut paid data calls by 17% across 18 test runs by making agents read stored records first. Removed the automatic lookups behind about 73% of one paid call type in production.</li>
-      <li>Reduced the prompt late in long chats by 49%, with every test check still passing, by trimming old turns.</li>
-      <li>Made knowledge-base writes 4 times faster in a benchmark, and built entity resolution that merges company and person records from several data providers.</li>
-      <li>Wrote 90+ tasks for backend and frontend teammates in 2026, the reference for all 26 API endpoints, and the test plan for a 99-commit release. Agreed cost trade-offs with the company owner.</li>
+      <li>Designed and built the AI service (99% of commits): a chat agent, four agents for discovery, enrichment, monitoring and email, with 5,200+ automated tests. Every prompt change is evaluated against the current version before release.</li>
+      <li>Cut paid data calls by 17% across 18 test runs by making agents read stored records first. Removed the automatic lookups behind about 73% of one type of paid call.</li>
+      <li>Cut prompt length in long chats by 49%, with every test check still passing.</li>
+      <li>Built entity resolution that merges company and person records from several data providers, and made saving them 4 times faster in a benchmark.</li>
+      <li>Wrote 90+ tasks for backend and frontend teammates in 2026, the full API reference, and the test plan for a production release. Agreed cost trade-offs with the company owner.</li>
     </ul>
     <p class="proj"><b>AI Workflow</b>, no-code automation (January 2025 - Present) | Python, FastAPI, Pydantic AI, Polars</p>
     <ul>
       <li>Cut the time to make a chart from 47 seconds to 3-5 seconds, and its prompt from about 38,000 to 6,000 tokens, on a 3.5 MB dataset.</li>
-      <li>Reduced spreadsheet-search memory from 655 MB to 82 MB and search time from 0.8 to 0.013 seconds.</li>
+      <li>Made spreadsheet search about 60 times faster and cut its memory use from 655 MB to 82 MB.</li>
       <li>Integrated OpenAI, Anthropic, Google, Perplexity and DeepSeek models, with usage metering.</li>
     </ul>
     <p class="proj"><b>RAG and applied AI services</b> (November 2023 - Present) | Python, FastAPI, LlamaIndex, LangChain</p>
@@ -110,8 +110,8 @@ strong{font-weight:700}
     <div class="job-h"><h3>Full Stack and Backend Developer (Healthcare AI)</h3><span class="when">August 2022 - March 2023</span></div>
     <p class="org"><b>Institut Teknologi Sepuluh Nopember (ITS)</b> | Freelance | Surabaya, Indonesia</p>
     <ul>
-      <li>Built the React and Django app that serves the research team's U-Net (TensorFlow) model for ultrasound vein segmentation, with 3D views in Three.js and a preloader that shortens the wait for a result (research prototype).</li>
-      <li>Replaced legacy login with JWT and refactored API viewsets on the iBrain2U platform.</li>
+      <li>Built the React and Django app that serves the research team's U-Net (TensorFlow) model for ultrasound vein segmentation, with 3D views in Three.js (research prototype).</li>
+      <li>Replaced the old login system of a second platform with token-based login (JWT).</li>
     </ul>
   </section>
   <section class="job">
@@ -119,7 +119,7 @@ strong{font-weight:700}
     <p class="org"><b>LnData Inc.</b> | Surabaya, Indonesia</p>
     <ul>
       <li>Developed the Apache Airflow pipelines that crawl and analyze social-media data (219 of 245 commits).</li>
-      <li>Built React and Django products and secure APIs with multinational teams, and managed deployment servers.</li>
+      <li>Built React and Django features with multinational teams, and managed the deployment servers.</li>
     </ul>
   </section>
 
