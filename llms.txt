@@ -47,7 +47,7 @@ Figures are Habi's own measurements from evals, benchmarks and production traces
 **Experience**
 
 - AI Engineer, Airconcur (Growise), Taipei, remote, Nov 2023 to present: TAM AI, AI Workflow, RAG modules and applied AI services for enterprise customers including Advantech
-- Full Stack Developer / Software Engineer, PT Mandiri International Technology, South Jakarta, May 2023 to May 2024: built an IoT platform's Django backend alone (workers, scheduler, message queue, file storage, HTTP and MQTT device messaging), plus a Next.js web app and a mobile app
+- Full Stack Developer / Software Engineer, PT Mandiri International Technology, South Jakarta, May 2023 to May 2024: built an IoT platform's Django backend alone (workers, scheduler, message queue, file storage, HTTP and MQTT device messaging), plus a mobile-friendly Next.js web app
 - Full Stack and Backend Developer (Healthcare AI), Institut Teknologi Sepuluh Nopember (ITS), freelance, Aug 2022 to Mar 2023: web app and backend for ultrasound vein segmentation
 - Full Stack Web Developer, LnData Inc., Surabaya, Apr 2022 to Apr 2023: main developer of the Apache Airflow pipelines for social-media data; also built React and Django features
 - Bachelor of Engineering (Sarjana Teknik, S.T.) in Computer Engineering, Institut Teknologi Sepuluh Nopember (ITS), 2017 to 2021
