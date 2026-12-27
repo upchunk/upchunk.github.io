@@ -23,6 +23,9 @@ Figures are Habi's own measurements from evals, benchmarks and production traces
 - TAM AI, prompt caching: about 90% of production chat prompt tokens served from cache in a two-week sample
 - AI Workflow, charts: about 38k to 6k prompt tokens and 47 s to 3-5 s, on one 3.5 MB dataset
 - AI Workflow, spreadsheet search: memory from 655 MB to 82 MB and search time from about 0.8 s to 13 ms, at 20,000 chunks
+- RAG modules, answers across several languages: from more than 90 s to 30-45 s, recorded in May 2024
+- RAG modules, one search over several sources: about 30% faster with half the tokens, recorded in June 2024
+- Document writer: half the time and half the tokens, with 15 to 20 sections in under 2 minutes, recorded in August 2024
 - Open source: 10 merged pull requests in LlamaIndex repositories (9 in llama_index, 1 in llama-agents)
 
 ## Skills

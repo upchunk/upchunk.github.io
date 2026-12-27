@@ -439,13 +439,13 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
           <h3>Earlier and smaller projects</h3>
           <div class="index-list">
             <details class="row" id="cs-rag">
-              <summary><div><h4>Multi-LLM RAG Modules</h4><p>Reusable retrieval modules with an isolated index per user. Retrieval latency is about 30% lower and reasoning accuracy about 60% higher than in the earlier version.</p></div><span class="when">Growise, 2023 – present</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <summary><div><h4>Multi-LLM RAG Modules</h4><p>Reusable retrieval modules with an isolated index per user. Answers that draw on several languages went from more than 90 seconds to between 30 and 45.</p></div><span class="when">Growise, 2023 – present</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
               <div class="case-body">
                 <div>
                   <h4>Background</h4>
                   <p>Several AI products had to answer questions over customer data, each with its own LLM and embedding model, and without ever mixing data between users.</p>
-                  <h4>Where the gains came from</h4>
-                  <p>Better vector indexing lowered the latency. The accuracy came from rebuilding retrieval and tuning the context, prompts and inference settings. Prompts written for each task gave answers up to 50% more accurate than generic ones.</p>
+                  <h4>What made it faster</h4>
+                  <p>The first version waited for one search to finish before it started the next. In May 2024 I made them run at the same time. A month later I merged documents, scraped pages and transcripts into one search with a single LLM call, which made those queries about 30% faster with half the tokens.</p>
                 </div>
                 <div>
                   <h4>What I built</h4>
@@ -459,12 +459,13 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
             </details>
 
             <details class="row" id="cs-applied">
-              <summary><div><h4>Applied AI Services</h4><p>Document generation, assistants, transcription and image search for enterprise customers including Advantech. Up to 70% lower cost and 4 times faster than a baseline tool-calling agent.</p></div><span class="when">Growise, 2023 – present</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <summary><div><h4>Applied AI Services</h4><p>Document generation, assistants, transcription and image search for enterprise customers including Advantech. After a 2024 rework, the document writer finished 15 to 20 sections in under 2 minutes.</p></div><span class="when">Growise, 2023 – present</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
               <div class="case-body">
                 <div>
                   <ul class="did">
                     <li>The services are separate Python microservices, and each one uses the LLMs and embedding models that suit it.</li>
-                    <li>The savings came from semantic caching, prompt caching, cached tool outputs and tighter context and memory management.</li>
+                    <li>In August 2024 I changed how the document writer looks up knowledge, which halved both its time and its tokens.</li>
+                    <li>Long chats are summarized, and web pages are stripped down before the model reads them, so both use fewer tokens.</li>
                     <li>I added PII scrubbing, protection against prompt injection, and moderation.</li>
                     <li>PDF, Word and PowerPoint files are parsed on AWS Lambda. Image search uses Google Cloud Vision, and an LLM ranks what it finds.</li>
                     <li>I reworked CI/CD, and builds now take half the time.</li>
