@@ -33,8 +33,12 @@ p,li{orphans:2;widows:2}
 .when{white-space:nowrap;color:#3a4458}
 .org{color:#3a4458;margin-top:1pt}
 .org b{color:#0e1525;font-weight:650}
-ul{margin-top:3pt;list-style:none;break-inside:avoid-page}
+ul{margin-top:3pt;list-style:none}
 li{margin:1.6pt 0;padding-left:11pt;text-indent:-8pt}
+/* A list may split across pages, but never leaves one bullet alone */
+li{break-inside:avoid}
+li:first-child{break-after:avoid}
+li:last-child{break-before:avoid}
 /* Bullet as real text so parsers split items; CSS markers are drawn, not text */
 li::before{content:"•";color:#0a7d4f;display:inline-block;width:8pt;text-indent:0}
 strong{font-weight:700}
@@ -45,28 +49,29 @@ strong{font-weight:700}
     <h1>HABIBUL RAHMAN QALBI</h1>
     <p class="title">AI Engineer | Python Backend Engineer</p>
     <p class="contact">Surabaya, Indonesia | <a href="mailto:habi6799@gmail.com">habi6799@gmail.com</a> | <a href="https://www.linkedin.com/in/upchunk">linkedin.com/in/upchunk</a> | <a href="https://github.com/upchunk">github.com/upchunk</a> | <a href="https://upchunk.github.io/">upchunk.github.io</a></p>
-    <p class="open"><b>Open to:</b> full-time and contract roles, remote worldwide (UTC+7) or with relocation to Germany, the United Arab Emirates, New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the United States (visa sponsorship needed). Notice period: one month.</p>
+    <p class="open"><b>Open to:</b> full-time and contract roles, remote worldwide (UTC+7, flexible hours) or with relocation to Germany, the United Arab Emirates, New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the United States (visa sponsorship needed). Notice period: one month.</p>
   </header>
 
   <h2>Professional Summary</h2>
-  <p>AI engineer and Python backend engineer with 4+ years of experience, including 3 years of remote work for a company in Taipei. Builds and evaluates large language model (LLM) agents, retrieval-augmented generation (RAG) services and data pipelines. Main engineer of the AI service behind TAM AI, a platform that finds business buyers for exporters.</p>
+  <p>AI engineer and Python backend engineer with 4+ years of experience, 3 of them remote for a company in Taipei. Designed and built the AI service behind TAM AI: large language model (LLM) agents and retrieval-augmented generation (RAG) that find business buyers for exporters. TAM AI customers include Advantech and Digiwin. Earlier, sole developer of an IoT platform's Django REST backend and Next.js web app.</p>
 
   <h2>Key Achievements</h2>
   <ul>
-    <li>Cut the cost per verified lead by <strong>over 50%</strong> in a test of TAM AI's lead-finding agent on one case.</li>
-    <li>Cut the run time of single-task agents by <strong>42%</strong> and their cost by <strong>27%</strong>, while correct runs rose from 16 to 18 out of 18 (six test cases, three runs each).</li>
-    <li>Raised the share of right companies that search finds (recall) from <strong>82% to 98%</strong>, and the share of results that are right (precision) from 26% to 56%, on 12 labeled searches.</li>
     <li>Merged <strong><a href="https://github.com/search?q=org%3Arun-llama+author%3Aupchunk+is%3Amerged&amp;type=pullrequests">10 pull requests</a></strong> into LlamaIndex, an open-source framework for LLM apps.</li>
+    <li>Raised the share of right companies that search finds (recall) from <strong>82% to 98%</strong>, and the share of results that are right (precision) from 26% to 56%, on 12 labeled searches.</li>
+    <li>Cut the run time of single-task agents by <strong>42%</strong> and their cost by <strong>27%</strong>, while correct runs rose from 16 to 18 out of 18 (six test cases, three runs each).</li>
+    <li>Removed a step that took <strong>70% of lookup time</strong> without adding results, found in the production traces that record every agent run with its cost.</li>
   </ul>
 
   <h2>Skills</h2>
   <div class="skills">
-    <p><b>AI Agents and LLMs:</b> tool calling, structured outputs, context engineering, prompt engineering, prompt caching, LLM and agent evaluation, prompt-injection defense, LlamaIndex, Pydantic AI, LangChain, OpenAI, Azure OpenAI, Anthropic Claude, Google Gemini, DeepSeek</p>
-    <p><b>RAG and Search:</b> embeddings, vector search, reranking, Pinecone, ChromaDB, Voyage AI</p>
-    <p><b>Backend and System Design:</b> Python (async), FastAPI, Django, REST APIs, WebSockets, microservices, Celery, RabbitMQ, AI agent architecture, API design</p>
+    <p><b>AI Agents and LLMs:</b> tool calling, structured outputs, context engineering, prompt engineering, prompt caching, LLM and agent evaluation, prompt-injection defense, LlamaIndex, Pydantic AI, LangChain, OpenAI, Azure OpenAI, Anthropic Claude (also for daily coding and evaluation work), Google Gemini, DeepSeek</p>
+    <p><b>RAG and Search:</b> chunking, embeddings, vector search, reranking, Pinecone, ChromaDB, Voyage AI</p>
+    <p><b>Backend and System Design:</b> Python (async), FastAPI, Django, REST APIs, WebSockets, microservices, Celery, RabbitMQ, MQTT, AI agent architecture, API design</p>
     <p><b>Data Engineering:</b> data pipelines, Apache Airflow, entity resolution, web scraping (Playwright), SQL, PostgreSQL, MongoDB, Redis</p>
     <p><b>Cloud and DevOps:</b> AWS, GCP, OCI, Docker, virtual machines, CI/CD, GitHub Actions, OpenTelemetry</p>
-    <p><b>Frontend and Machine Learning:</b> React, Next.js, TypeScript, TensorFlow, PyTorch (university and ITS projects), computer vision</p>
+    <p><b>Frontend:</b> React, Next.js, JavaScript, TypeScript, Redux Toolkit, Tailwind CSS, Material UI, Three.js</p>
+    <p><b>Machine Learning:</b> TensorFlow, PyTorch (university and ITS projects), computer vision</p>
     <p><b>Collaboration:</b> task planning, requirement gathering, technical writing, stakeholder communication</p>
     <p><b>Languages:</b> English (used every day at work, including meetings with the CEO and PM), Indonesian</p>
   </div>
@@ -74,12 +79,12 @@ strong{font-weight:700}
   <h2>Work Experience</h2>
   <section class="job long">
     <div class="job-h"><h3>AI Engineer</h3><span class="when">November 2023 - Present</span></div>
-    <p class="org"><b>AirConcur</b>, maker of Growise | Taipei, Taiwan | Remote</p>
+    <p class="org"><b>Airconcur</b>, maker of Growise | Taipei, Taiwan | Remote</p>
     <p class="org">Freelance AI Module Developer from November 2023; full-time since May 2024. 700+ merged pull requests.</p>
     <h4 class="proj"><b>TAM AI</b> (September 2025 - Present) | Python, FastAPI, LlamaIndex, Pydantic AI, MongoDB, Pinecone</h4>
     <ul>
-      <li>Designed and built the AI service (99% of commits): a chat agent plus four agents for discovery, enrichment, monitoring and email, with 5,200+ automated tests. Tests prompt changes against the current version before release.</li>
-      <li>Cut paid data calls by 17% across 18 test runs by making agents read stored records first.</li>
+      <li>Main engineer of the AI service (99% of commits): a chat agent plus four agents for discovery, enrichment, monitoring and email, with 5,200+ automated tests. Tests prompt changes against the current version before release.</li>
+      <li>Cut paid data calls by 17% across 18 test runs by making agents read stored records first. In a test on one case, the cost per verified lead fell by over 50%.</li>
       <li>Cut prompt length in long chats by 49%, with every test check still passing.</li>
       <li>Built entity resolution that merges company and person records from several data providers, and made saving them 4 times faster in a benchmark with a simulated database delay.</li>
       <li>Wrote 90+ task tickets for teammates in 2026, the full API reference, and the test plan for a production release. Agreed on cost trade-offs with the company owner.</li>

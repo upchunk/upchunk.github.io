@@ -1,25 +1,27 @@
 # Habibul Rahman Qalbi
 
-> AI Engineer and Python Backend Engineer in Surabaya, Indonesia (UTC+7), with 4+ years of experience. Builds AI agents, RAG services and data pipelines. Main engineer of the AI service behind TAM AI, a go-to-market platform that finds B2B buyers, in the Growise product suite of AirConcur (Taipei, remote).
+> AI Engineer and Python Backend Engineer in Surabaya, Indonesia (UTC+7), with 4+ years of experience. Builds AI agents, RAG services and data pipelines. Main engineer of the AI service behind TAM AI, a go-to-market platform that finds B2B buyers, in the Growise product suite of Airconcur (Taipei, remote).
 
 - Goes by: Habi; GitHub and LinkedIn username `upchunk`
 - Looking for: full-time or contract roles as AI Engineer, Backend Engineer or Full Stack Developer; freelance projects; co-building AI products
-- Work mode: remote worldwide (UTC+7); hybrid or on-site in Indonesia; open to relocate to Germany, the United Arab Emirates, New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the United States, with visa sponsorship
+- Work mode: remote worldwide (UTC+7, flexible hours); hybrid or on-site in Indonesia; open to relocate to Germany, the United Arab Emirates, New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the United States, with visa sponsorship
 - Notice period: one month
 - Languages: English (used every day at work, including meetings with the CEO and PM), Indonesian
 - Contact: [contact section of the portfolio](https://upchunk.github.io/#contact)
 
 **Measured results**
 
-Figures are Habi's own measurements from evals, benchmarks and production traces. The scope of each one is stated.
+Except for the customer stories, figures are Habi's own measurements from evals, benchmarks and production traces. The scope of each one is stated.
 
-- TAM AI, cost per verified lead: over 50% lower in evals (three final runs against one run before the change, on one lead-finding case)
+- TAM AI, customers: include Advantech and Digiwin. In [customer stories published by Growise](https://growise.io/en/customers/), one search gave Advantech 142 valid email addresses, and Polaris signed three new customers
+- TAM AI, production traces: removed one step that took 70% of lookup time without adding results
 - TAM AI, single-shot agents: 42% less run time and 27% lower cost, while correct runs rose from 16 to 18 of 18 (six test cases, three runs each)
 - TAM AI, long chats: prompt 49% smaller (89,024 to 45,223 tokens), with 21 of 21 eval checks passing before and after
 - TAM AI, stored company search: precision from 0.26 to 0.56 and recall from 0.82 to 0.98, on 12 labeled searches
 - TAM AI, paid data calls: 182 to 151 across 18 eval runs
 - TAM AI, saving 25 new companies: 4.05 s to 0.91 s, in a benchmark with a simulated database delay
 - TAM AI, prompt caching: about 90% of production chat prompt tokens served from cache in a two-week sample
+- TAM AI, cost per verified lead: over 50% lower in evals (three final runs against one run before the change, on one lead-finding case)
 - AI Workflow, charts: about 38k to 6k prompt tokens and 47 s to 3-5 s, on one 3.5 MB dataset
 - AI Workflow, spreadsheet search: memory from 655 MB to 82 MB and search time from about 0.8 s to 13 ms, at 20,000 chunks
 - RAG modules, answers across several languages: from more than 90 s to 30-45 s, recorded in May 2024
@@ -29,14 +31,14 @@ Figures are Habi's own measurements from evals, benchmarks and production traces
 
 **Skills**
 
-- AI agents and LLMs: tool calling, structured outputs, context engineering, prompt caching, LLM and agent evaluation, prompt-injection defenses, LlamaIndex, Pydantic AI, LangChain, OpenAI, Azure OpenAI, Anthropic Claude, Google Gemini, DeepSeek
-- RAG and search: embeddings, vector search, reranking, decision models, Pinecone, ChromaDB, Voyage AI
-- Backend: Python (async), FastAPI, Django, REST APIs, WebSockets, microservices, Celery, RabbitMQ
+- AI agents and LLMs: tool calling, structured outputs, context engineering, prompt caching, LLM and agent evaluation, prompt-injection defenses, LlamaIndex, Pydantic AI, LangChain, OpenAI, Azure OpenAI, Anthropic Claude (also for daily coding and evaluation work), Google Gemini, DeepSeek
+- RAG and search: chunking, embeddings, vector search, reranking, decision models, Pinecone, ChromaDB, Voyage AI
+- Backend: Python (async), FastAPI, Django, REST APIs, WebSockets, microservices, Celery, RabbitMQ, MQTT
 - Data engineering: entity resolution, de-duplication, web scraping (Playwright), Apache Airflow, SQL, PostgreSQL, MongoDB, Redis
 - System design: AI agent architecture, data pipelines, API design, message queues
 - Teamwork and communication: task planning, requirement gathering, technical writing, stakeholder communication
 - Cloud and DevOps: AWS, GCP, OCI, Docker, virtual machines, CI/CD, GitHub Actions, OpenTelemetry, Logfire
-- Frontend and ML: React, Next.js, JavaScript, TypeScript, Tailwind CSS, TensorFlow, PyTorch (university and ITS projects), computer vision
+- Frontend and ML: React, Next.js, JavaScript, TypeScript, Redux Toolkit, Tailwind CSS, Material UI, Three.js, TensorFlow, PyTorch (university and ITS projects), computer vision
 
 **System design and teamwork**
 
@@ -47,7 +49,7 @@ Figures are Habi's own measurements from evals, benchmarks and production traces
 
 **Experience**
 
-- AI Engineer, AirConcur, maker of Growise, Taipei, remote, Nov 2023 to present: TAM AI, AI Workflow, RAG modules and applied AI services for enterprise customers including Advantech
+- AI Engineer, Airconcur, maker of Growise, Taipei, remote, Nov 2023 to present: TAM AI, AI Workflow, RAG modules and applied AI services for enterprise customers including Advantech
 - Full Stack Developer / Software Engineer, PT Mandiri International Technology, South Jakarta, May 2023 to May 2024: built an IoT platform's Django backend alone (workers, scheduler, message queue, file storage, HTTP and MQTT device messaging), plus a mobile-friendly Next.js web app
 - Full Stack and Backend Developer (Healthcare AI), Institut Teknologi Sepuluh Nopember (ITS), freelance, Aug 2022 to Mar 2023: web app and backend for ultrasound vein segmentation
 - Full Stack Web Developer, LnData Inc., Surabaya, Apr 2022 to Apr 2023: main developer of the Apache Airflow pipelines for social-media data; also built React and Django features
