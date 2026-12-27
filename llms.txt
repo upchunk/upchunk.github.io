@@ -18,11 +18,10 @@ Except for the customer stories, figures are Habi's own measurements from evals,
 - TAM AI, single-shot agents: 42% less run time and 27% lower cost, while correct runs rose from 16 to 18 of 18 (six test cases, three runs each)
 - TAM AI, long chats: prompt 49% smaller (89,024 to 45,223 tokens), with 21 of 21 eval checks passing before and after
 - TAM AI, stored company search, the step before the AI agent picks the final list: recall from 0.82 to 0.98 on 12 labeled searches, while sending the agent a third fewer results (180 to 118)
-- TAM AI, requests to change a market map: 38 of 41 labeled requests understood correctly (93%), up from 10, in English, Traditional and Simplified Chinese, Japanese and Korean
+- TAM AI, requests to change a map of possible buyers: 38 of 41 labeled requests understood correctly (93%), up from 10, in English, Traditional and Simplified Chinese, Japanese and Korean
 - TAM AI, paid data calls: 182 to 151 across 18 eval runs
 - TAM AI, saving 25 new companies: 4.05 s to 0.91 s, in a benchmark with a simulated database delay
 - TAM AI, prompt caching: about 90% of production chat prompt tokens served from cache in a two-week sample
-- TAM AI, cost per verified lead: over 50% lower in evals (three final runs against one run before the change, on one lead-finding case)
 - AI Workflow, charts: about 38k to 6k prompt tokens and 47 s to 3-5 s, on one 3.5 MB dataset
 - AI Workflow, spreadsheet search: memory from 655 MB to 82 MB and search time from about 0.8 s to 13 ms, at 20,000 chunks
 - RAG modules, answers across several languages: from more than 90 s to 30-45 s, recorded in May 2024

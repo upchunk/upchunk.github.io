@@ -353,12 +353,12 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
         </div>
         <dl class="results">
           <div class="result"><dt>AI agents finish the same 18 test runs in 11 minutes instead of 19, and get all 18 right, up from 16.<small>TAM AI</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>19 min</span></dd><dd class="after" style="--w:0.583;--from:1.715"><span><span class="vh">After: </span>11 min</span></dd></div>
-          <div class="result"><dt>A chart from a large dataset is ready in 5 seconds or less, not 47.<small>AI Workflow</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>47 s</span></dd><dd class="after" style="--w:0.106;--from:9.4"><span><span class="vh">After: </span>3–5 s</span></dd></div>
+          <div class="result"><dt>A chart from a 3.5 MB dataset is ready in 5 seconds or less, not 47.<small>AI Workflow</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>47 s</span></dd><dd class="after" style="--w:0.106;--from:9.4"><span><span class="vh">After: </span>3–5 s</span></dd></div>
           <div class="result"><dt>Questions that need sources in several languages are answered in under a minute.<small>RAG modules, 2024</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>over 90 s</span></dd><dd class="after" style="--w:0.5;--from:2"><span><span class="vh">After: </span>30–45 s</span></dd></div>
-          <div class="result"><dt>Writing a long document takes half the time and half the AI tokens.<small>AI services, 2024</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>100%</span></dd><dd class="after" style="--w:0.5;--from:2"><span><span class="vh">After: </span>50%</span></dd></div>
-          <div class="result"><dt>Finding a verified sales lead costs less than half of what it used to.<small>TAM AI, in a test on one case</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>100%</span></dd><dd class="after" style="--w:0.5;--from:2"><span><span class="vh">After: </span>under 50%</span></dd></div>
+          <div class="result"><dt>Search finds 98% of the right companies in our own data, up from 82%.<small>TAM AI</small></dt><dd style="--w:0.82"><span><span class="vh">Before: </span>82%</span></dd><dd class="after" style="--w:0.98;--from:0.837"><span><span class="vh">After: </span>98%</span></dd></div>
+          <div class="result"><dt>The AI understands 38 of 41 requests to change a map of possible buyers, up from 10.<small>TAM AI, in five languages</small></dt><dd style="--w:0.244"><span><span class="vh">Before: </span>10 of 41</span></dd><dd class="after" style="--w:0.927;--from:0.263"><span><span class="vh">After: </span>38 of 41</span></dd></div>
         </dl>
-        <p class="note">The TAM AI and AI Workflow numbers come from tests, so results in production can differ. The 18 runs are six test cases, three times each, checked against the expected result. The lead cost comes from one case, with one run before the change and three after. The chart time comes from one dataset.</p>
+        <p class="note">The TAM AI and AI Workflow numbers come from tests, so results in production can differ. The 18 runs are six test cases, three times each, checked against the expected result. The search result comes from 12 labeled searches. The chart time comes from one dataset, and the RAG times from my pull request in May 2024.</p>
       </div>
     </section>
 
@@ -459,7 +459,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
                   <p class="meta">Growise, since September 2025</p>
                 </div>
                 <div>
-                  <p class="intro">Export sales teams describe who they want to sell to. Agents then look for the companies, the people who make the decision there, and a working email address for each.</p>
+                  <p class="intro">Export sales teams describe who they want to sell to. Agents then look for the companies, the people who make the decision there, and their email addresses.</p>
                   <p>I designed the AI service and wrote 99% of its commits. It has one chat agent and separate agents for discovery, enrichment, monitoring and email. LLMs do the reasoning, a decision model screens the results, and embedding search with a reranker covers the companies we already have.</p>
                   <p class="built">Built with Python, FastAPI, LlamaIndex, Pydantic AI, MongoDB, Pinecone, Voyage AI and Logfire. <a class="link" href="https://growise.io/en/" target="_blank" rel="noopener">Product site</a></p>
                   <p>In Growise's own <a class="link" href="https://growise.io/en/customers/" target="_blank" rel="noopener">customer stories</a>, one search gave Advantech 142 valid email addresses, and Polaris signed three new customers.</p>
@@ -503,8 +503,8 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
               <div>
                 <h4>Cost and speed</h4>
                 <ul class="did">
-                  <li>Agents read the data we already have before they pay a provider. This cut paid calls by 17% across 18 test runs.</li>
-                  <li>Agents that do a single job became 27% cheaper to run, measured in a separate set of 18 test runs.</li>
+                  <li>Agents read the data we already have before they pay a provider. This cut paid calls by 17% in nine test cases, each run on two AI models.</li>
+                  <li>Agents that do a single job also became 27% cheaper in the 18 runs shown under <a class="link" href="#results">Results</a>.</li>
                   <li>In long chats the prompt is half as long as before, and every test check still passes. About 90% of chat prompt tokens in production come from cache, so they cost less.</li>
                   <li>Production traces showed me one step that took 70% of lookup time without adding results, so I removed it.</li>
                 </ul>
@@ -513,8 +513,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
                 <h4>Data and search</h4>
                 <ul class="did">
                   <li>The same company or person can come from several providers. The service recognizes them and stores each one once.</li>
-                  <li>In 12 test searches of our stored companies, it now finds 98% of the right ones, up from 82%, and hands the agent a third fewer results to check. The agent then picks the final list.</li>
-                  <li>When someone asks to change their market map, it understands 38 of 41 test requests in five languages, up from 10.</li>
+                  <li>Search over the companies we already have now hands the agent a third fewer results to check, without losing the right ones. The agent then picks the final list.</li>
                   <li>Saving a batch of new companies is four times faster in a benchmark with a simulated database delay.</li>
                 </ul>
               </div>
@@ -545,7 +544,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
                 <ul class="did">
                   <li>To draw a chart, the model only picks the chart type, and code computes the numbers from every row. On a 3.5 MB dataset, that cut the prompt from about 38,000 tokens to 6,000.</li>
                   <li>Searching a large spreadsheet takes 13 ms, down from about 0.8 s, and needs an eighth of the memory.</li>
-                  <li>I wrote a parser for messy tables and JSON inside text, and checked it on 336,000 real outputs without an error.</li>
+                  <li>I wrote a parser for messy tables and JSON inside text, and ran it on 336,000 real outputs without an error.</li>
                 </ul>
               </div>
               <div>
@@ -676,7 +675,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
               <p class="meta">ITS, 2022&nbsp;–&nbsp;2023</p>
             </div>
             <div>
-              <p class="intro">A research prototype that finds deep veins in ultrasound images and shows them in 3D, to support the diagnosis of blood clots (Deep Vein Thrombosis).</p>
+              <p class="intro">A prototype for research on Deep Vein Thrombosis (blood clots in deep veins). It marks veins in ultrasound images and shows them in 3D.</p>
             </div>
             <div class="case-body">
               <div>
