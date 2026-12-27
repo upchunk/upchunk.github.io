@@ -67,6 +67,7 @@
       f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       f.allowFullscreen = true;
       box.replaceChildren(f);
+      f.focus();
     });
   });
 
@@ -93,6 +94,15 @@
     if (open) navLinks.querySelector('a').focus();
   });
   navLinks.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  const header = navLinks.closest('header');
+  header.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !navLinks.classList.contains('open')) return;
+    setMenu(false);
+    menuBtn.focus();
+  });
+  header.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !header.contains(e.relatedTarget)) setMenu(false);
+  });
 
   // Copy email with toast feedback
   const toast = document.getElementById('toast');
@@ -116,19 +126,16 @@
   document.querySelectorAll('.copy-email').forEach((btn) => btn.addEventListener('click', async () => {
     const ok = await copyText(btn.dataset.email);
     showToast(ok ? 'Email copied: ' + btn.dataset.email : btn.dataset.email);
-    const label = btn.querySelector('span');
-    if (ok && label) { const prev = label.textContent; label.textContent = 'Copied!'; setTimeout(() => { label.textContent = prev; }, 1800); }
   }));
 
   // Active nav link: the last section whose top has passed 40% of the screen.
   // The last section is too short to get there, so it wins at the bottom of the page.
   const links = [...navLinks.querySelectorAll('a')].filter((a) => a.hash && document.getElementById(a.hash.slice(1)));
   const markActive = () => {
-    const root = document.documentElement;
     const atEnd = window.innerHeight + window.scrollY >= root.scrollHeight - 2;
     const current = atEnd ? links.at(-1)
       : links.findLast((a) => document.getElementById(a.hash.slice(1)).getBoundingClientRect().top <= window.innerHeight * 0.4);
-    links.forEach((a) => a.classList.toggle('active', a === current));
+    links.forEach((a) => (a === current ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
   };
   window.addEventListener('scroll', markActive, { passive: true });
   window.addEventListener('resize', markActive);

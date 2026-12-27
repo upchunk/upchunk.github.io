@@ -17,6 +17,7 @@ robots.txt, sitemap.xml  # search engine indexing
 llms.txt          # plain-text profile for AI assistants; keep its facts in step with index.html and cv.html
 1ef2b5ebecb7cdd5c963114688a5147e.txt  # IndexNow key
 avatar.jpg/.webp  # profile photo
+thesis-demo.jpg   # preview image of the thesis video
 Habibul_Rahman_Qalbi_CV.pdf  # public CV (no phone number), printed from cv.html
 cv.html           # CV source: single column, A4, ATS-friendly text layer
 ```
@@ -41,4 +42,4 @@ curl "https://api.indexnow.org/indexnow?url=https://upchunk.github.io/&key=1ef2b
 
 ## Confidentiality
 
-Projects built for employers are described at a high level only. This repository contains no proprietary source code, internal designs, prompts or client information.
+Projects built for employers are described at a high level only. This repository contains no employer source code or prompts.

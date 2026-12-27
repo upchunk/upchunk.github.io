@@ -4,18 +4,18 @@
 
 - Goes by: Habi; GitHub and LinkedIn username `upchunk`
 - Looking for: full-time or contract roles as AI Engineer, Backend Engineer or Full Stack Developer; freelance projects; co-building AI products
-- Work mode: remote worldwide; hybrid or on-site in Indonesia; open to relocate to Germany, the United Arab Emirates, New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the United States
+- Work mode: remote worldwide (UTC+7); hybrid or on-site in Indonesia; open to relocate to Germany, the United Arab Emirates, New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the United States
 - Languages: English, Indonesian
 - Contact: [contact section of the portfolio](https://upchunk.github.io/#contact)
 
-## Measured results
+**Measured results**
 
 Figures are Habi's own measurements from evals, benchmarks and production traces. The scope of each one is stated.
 
-- TAM AI, cost per verified lead: over 50% lower in controlled evals (three final runs against one run before the change, on one lead-finding case)
-- TAM AI, single-shot agents: 42% less run time and 27% lower cost, while correct runs rose from 16 to 18 of 18
+- TAM AI, cost per verified lead: over 50% lower in evals (three final runs against one run before the change, on one lead-finding case)
+- TAM AI, single-shot agents: 42% less run time and 27% lower cost, while correct runs rose from 16 to 18 of 18 (six test cases, three runs each)
 - TAM AI, long chats: prompt 49% smaller (89,024 to 45,223 tokens), with 21 of 21 eval checks passing before and after
-- TAM AI, stored company search: precision from 0.26 to 0.56 and recall from 0.82 to 0.98, on 12 labelled searches
+- TAM AI, stored company search: precision from 0.26 to 0.56 and recall from 0.82 to 0.98, on 12 labeled searches
 - TAM AI, paid data calls: 182 to 151 across 18 eval runs
 - TAM AI, saving 25 new companies: 4.05 s to 0.91 s, in a benchmark with a simulated database delay
 - TAM AI, prompt caching: about 90% of production chat prompt tokens served from cache in a two-week sample
@@ -26,35 +26,35 @@ Figures are Habi's own measurements from evals, benchmarks and production traces
 - Document writer: half the time and half the tokens, with 15 to 20 sections in under 2 minutes, recorded in August 2024
 - Open source: 10 merged pull requests in LlamaIndex repositories (9 in llama_index, 1 in llama-agents)
 
-## Skills
+**Skills**
 
-- AI agents and LLMs: tool calling, structured outputs, context engineering, prompt caching, LLM and agent evaluation, prompt-injection defenses, LlamaIndex, Pydantic AI, LangChain, OpenAI, Anthropic Claude, Google Gemini, DeepSeek
+- AI agents and LLMs: tool calling, structured outputs, context engineering, prompt caching, LLM and agent evaluation, prompt-injection defenses, LlamaIndex, Pydantic AI, LangChain, OpenAI, Azure OpenAI, Anthropic Claude, Google Gemini, DeepSeek
 - RAG and search: embeddings, vector search, reranking, decision models, Pinecone, ChromaDB, Voyage AI
-- Backend: Python, FastAPI, Django, REST APIs, WebSockets, microservices, Celery, RabbitMQ
+- Backend: Python (async), FastAPI, Django, REST APIs, WebSockets, microservices, Celery, RabbitMQ
 - Data engineering: entity resolution, de-duplication, web scraping (Playwright), Apache Airflow, SQL, PostgreSQL, MongoDB, Redis
 - System design: AI agent architecture, data pipelines, API design, message queues
 - Teamwork and communication: task planning, requirement gathering, technical writing, stakeholder communication
-- Cloud and DevOps: AWS, GCP, Azure, OCI, Docker, virtual machines, CI/CD, GitHub Actions, OpenTelemetry, Logfire
+- Cloud and DevOps: AWS, GCP, OCI, Docker, virtual machines, CI/CD, GitHub Actions, OpenTelemetry, Logfire
 - Frontend and ML: React, Next.js, JavaScript, TypeScript, Tailwind CSS, TensorFlow, PyTorch (university and ITS projects), computer vision
 
-## System design and teamwork
+**System design and teamwork**
 
 - TAM AI: designed the AI service as one chat agent plus separate agents for discovery, enrichment, monitoring and email; wrote 99% of its commits. Company and person records from several data providers are matched and stored once
-- Evaluation: every prompt change is compared with the current version on an eval suite before it ships
-- Coordination: wrote 90+ tasks for backend and frontend teammates in 2026
-- Communication: showed the company owner that 99% of one paid lookup type ran without an agent asking for it, and agreed to remove the automatic calls behind about 73% of it; documented all 26 TAM AI endpoints; wrote the test plan for a production release
+- Evaluation: prompt changes are compared with the current version on an eval suite before they ship
+- Coordination: wrote 90+ task tickets for teammates in 2026
+- Communication: takes cost figures to the company owner and agrees on what to cut; documented the full TAM AI API; wrote the test plan for a production release
 
-## Experience
+**Experience**
 
 - AI Engineer, Airconcur (Growise), Taipei, remote, Nov 2023 to present: TAM AI, AI Workflow, RAG modules and applied AI services for enterprise customers including Advantech
 - Full Stack Developer / Software Engineer, PT Mandiri International Technology, South Jakarta, May 2023 to May 2024: built an IoT platform's Django backend alone (workers, scheduler, message queue, file storage, HTTP and MQTT device messaging), plus a Next.js web app and a mobile app
 - Full Stack and Backend Developer (Healthcare AI), Institut Teknologi Sepuluh Nopember (ITS), freelance, Aug 2022 to Mar 2023: web app and backend for ultrasound vein segmentation
-- Full Stack Web Developer, LnData Inc., Surabaya, Apr 2022 to Apr 2023: main developer of the Apache Airflow pipelines for social-media data; also built React and Django products
-- B.Eng. in Computer Engineering, Institut Teknologi Sepuluh Nopember (ITS), 2017 to 2021
+- Full Stack Web Developer, LnData Inc., Surabaya, Apr 2022 to Apr 2023: main developer of the Apache Airflow pipelines for social-media data; also built React and Django features
+- Bachelor of Engineering (Sarjana Teknik, S.T.) in Computer Engineering, Institut Teknologi Sepuluh Nopember (ITS), 2017 to 2021
 
 ## Links
 
-- [Portfolio](https://upchunk.github.io/): projects, with how each number was measured
+- [Portfolio](https://upchunk.github.io/): projects and results
 - [CV (PDF)](https://upchunk.github.io/Habibul_Rahman_Qalbi_CV.pdf): two pages
 - [LinkedIn](https://www.linkedin.com/in/upchunk): professional profile
 - [GitHub](https://github.com/upchunk): code and contributions

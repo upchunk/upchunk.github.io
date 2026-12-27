@@ -59,7 +59,7 @@
         "sameAs": "https://www.neliti.com/publications/501150/klasifikasi-gerakan-cuci-tangan-berbasis-convolutional-neural-network-cnn"
       },
       {
-        "@type": "ProfessionalService",
+        "@type": "Service",
         "name": "Habi, AI and software engineering",
         "url": "https://upchunk.github.io/#work-with-me",
         "provider": { "@id": "https://upchunk.github.io/#person" },
@@ -99,12 +99,13 @@ button{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
 
 /* Header */
-.top{position:sticky;top:0;z-index:50;background:var(--bg)}
+.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--rule)}
 .top .wrap{display:flex;align-items:center;gap:16px;height:72px}
 .me{font-weight:650;white-space:nowrap}
 .nav{margin-left:auto;display:flex;gap:28px;font-size:.9375rem}
 .nav a{color:var(--mut);padding:10px 0;transition:color .2s}
-.nav a:hover,.nav a.active{color:var(--ink)}
+.nav a:hover,.nav [aria-current]{color:var(--ink)}
+.nav [aria-current]{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:6px}
 .tools{display:flex;align-items:center;gap:4px;margin-left:12px}
 .icon-btn{display:grid;place-items:center;width:44px;height:44px;margin-right:-13px;border-radius:8px;cursor:pointer;background:transparent;border:0;color:var(--mut);transition:color .2s}
 .icon-btn:hover{color:var(--ink)}
@@ -116,6 +117,7 @@ button{font:inherit;color:inherit}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 24px;border-radius:8px;font:600 1.0625rem/1.2 var(--sans);cursor:pointer;border:1px solid transparent;transition:background .2s,border-color .2s,color .2s,scale .15s}
+.btn[hidden]{display:none}
 .btn:active{scale:.97}
 .btn.primary{background:var(--ink);color:var(--bg)}
 .btn.primary:hover{background:var(--green);color:var(--green-ink)}
@@ -142,13 +144,12 @@ h1+.lead{margin-top:clamp(20px,3vh,28px)}
 .section,.contact{padding-top:var(--sec);scroll-margin-top:calc(24px - var(--sec))}
 .hero+.section{padding-top:64px}
 h2{font-size:clamp(1.9rem,1.3rem + 2vw,3rem);line-height:1.05;font-weight:680;letter-spacing:-.034em;text-wrap:balance}
-.section-lead{color:var(--mut);font-size:1.125rem;margin-bottom:20px}
 
 /* Before and after, drawn to scale */
 .note{color:var(--mut);max-width:42em}
 .results{margin:28px 0}
-.result{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;padding:24px 0;border-top:1px solid var(--rule)}
-.result dt{grid-row:span 2;font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem);font-weight:600;line-height:1.3;letter-spacing:-.016em;text-wrap:balance}
+.result{align-items:center;padding:24px 0;border-top:1px solid var(--rule)}
+.result dt{grid-row:span 2;font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:-.016em;text-wrap:balance}
 .result small{display:block;margin-top:6px;letter-spacing:0;font-size:.9375rem;font-weight:400;color:var(--mut)}
 .result dd{grid-column:2;display:grid;grid-template-columns:6.6em minmax(0,1fr);align-items:center;color:var(--mut)}
 .result dd::after{content:"";height:12px;width:calc(var(--w)*100%);background:var(--before)}
@@ -166,7 +167,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
 .meta{color:var(--mut);margin-top:8px}
 .chapter>div+div{grid-column:2}
 .chapter p+p{margin-top:14px}
-.chapter .intro{font-size:1.25rem;line-height:1.5;letter-spacing:-.006em}
+.chapter .intro{font-size:clamp(1.125rem,1rem + .4vw,1.25rem);line-height:1.5;letter-spacing:-.006em}
 .built{margin-top:16px;color:var(--mut)}
 .case-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 clamp(28px,3vw,44px);font-size:1rem}
 .case-body h4{font-size:1.125rem;line-height:1.3;font-weight:650;letter-spacing:-.01em;margin:28px 0 8px}
@@ -207,8 +208,9 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
 .leads small{display:block;font-size:.9375rem;font-weight:400;color:var(--mut)}
 .leads .out{color:var(--mut)}
 .leads .ok{color:var(--green);font-weight:600}
-.demo [data-s]{transition:opacity .45s var(--ease)}
-.demo [data-wait]{opacity:0}
+.demo [data-s]{transition:opacity .45s var(--ease),visibility .45s}
+.demo [data-wait]{opacity:0;visibility:hidden}
+@media print{.demo [data-wait]{opacity:1;visibility:visible}}
 .sum{margin-top:18px;font-weight:600}
 .demo .note{margin-top:6px;font-size:.9375rem}
 
@@ -254,7 +256,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
 
 @media (max-width:900px){
   :root{--cols:minmax(0,1fr)}
-  .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:0 clamp(20px,5vw,56px) 16px;background:var(--bg);border-bottom:1px solid var(--rule)}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:0 clamp(20px,5vw,56px) 16px;background:var(--bg);border-bottom:1px solid var(--rule);max-height:calc(100dvh - 73px);overflow-y:auto}
   .nav.open{display:flex}
   .nav a{padding:12px 0;font-size:1.125rem}
   .tools{margin-left:auto}
@@ -265,7 +267,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
   .chapter>div:first-child,.split>h2{position:static}
   .chapter>div:first-child{grid-row:auto}
   .chapter>div+div,.result dd{grid-column:1}
-  .result{grid-template-columns:minmax(0,1fr);row-gap:2px}
+  .result{row-gap:2px}
   .result dt{grid-row:auto;margin-bottom:8px}
 }
 @media (max-width:760px){
@@ -275,7 +277,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
 }
 @media (max-width:560px){
   .leads{font-size:.9375rem}
-  .leads th,.leads td{padding-right:10px}
+  .leads th,.leads td{padding:8px 10px 8px 0}
   .cta .btn{flex:1 1 100%}
   .rows th,.rows td{display:block;width:auto}
   .rows td{border:0;padding-top:0}
@@ -286,6 +288,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
   <script>
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
+  <noscript><style>.tools .icon-btn{display:none}@media (max-width:900px){.top .wrap{height:auto;flex-wrap:wrap;padding-block:12px}.nav{display:flex;position:static;flex-flow:wrap;gap:0 20px;padding:0;border:0;order:3}}</style></noscript>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -336,7 +339,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
         </div>
         <aside>
           <picture><source srcset="avatar.webp" type="image/webp" /><img src="avatar.jpg" alt="Photo of Habibul Rahman Qalbi" width="400" height="400" /></picture>
-          <p class="open-to">I can work remotely from UTC+7, or relocate to Germany, the UAE, New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the US. I&nbsp;speak English and Indonesian.</p>
+          <p class="open-to">I'm looking for a full-time or contract role, remote from UTC+7 or with relocation to Germany, the UAE, New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the US. I&nbsp;speak English and Indonesian.</p>
         </aside>
       </div>
     </section>
@@ -346,16 +349,16 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
       <div class="wrap">
         <div class="split">
           <h2>Results</h2>
-          <p class="note">Grey is before my changes, and green is after.</p>
+          <p class="note">Gray is before my changes, and green is after.</p>
         </div>
         <dl class="results">
-          <div class="result"><dt>Finding a verified sales lead costs less than half of what it did.<small>TAM AI, in a test</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>100%</span></dd><dd class="after" style="--w:0.5;--from:2"><span><span class="vh">After: </span>under 50%</span></dd></div>
+          <div class="result"><dt>Finding a verified sales lead costs less than half of what it used to.<small>TAM AI, in a test</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>100%</span></dd><dd class="after" style="--w:0.5;--from:2"><span><span class="vh">After: </span>under 50%</span></dd></div>
           <div class="result"><dt>AI agents finish the same 18 test runs in 11 minutes instead of 19, and get all 18 right, up from 16.<small>TAM AI</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>19 min</span></dd><dd class="after" style="--w:0.583;--from:1.715"><span><span class="vh">After: </span>11 min</span></dd></div>
           <div class="result"><dt>A chart from a large dataset is ready in 5 seconds or less, not 47.<small>AI Workflow</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>47 s</span></dd><dd class="after" style="--w:0.106;--from:9.4"><span><span class="vh">After: </span>3–5 s</span></dd></div>
           <div class="result"><dt>Questions that need sources in several languages are answered in under a minute.<small>RAG modules, 2024</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>over 90 s</span></dd><dd class="after" style="--w:0.5;--from:2"><span><span class="vh">After: </span>30–45 s</span></dd></div>
           <div class="result"><dt>Writing a long document takes half the time and half the AI tokens.<small>AI services, 2024</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>100%</span></dd><dd class="after" style="--w:0.5;--from:2"><span><span class="vh">After: </span>50%</span></dd></div>
         </dl>
-        <p class="note">The TAM AI and AI Workflow numbers come from tests, so results in production can differ. The lead cost comes from one test case.</p>
+        <p class="note">The TAM AI and AI Workflow numbers come from tests, so results in production can differ. The 18 runs are six test cases, three times each, checked against the expected result. The lead cost comes from one case, with one run before the change and three after. The chart time comes from one dataset.</p>
       </div>
     </section>
 
@@ -370,7 +373,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
             <div>
               <h3>AI Engineer</h3>
               <p class="org">Airconcur (Growise), Taipei, Taiwan, remote</p>
-              <p>I joined as a freelance AI Module Developer and was hired full-time in May 2024. I work directly with company leaders.</p>
+              <p>I joined as a freelance AI Module Developer and was hired full-time in May 2024.</p>
               <p>I build <a class="link" href="#tam">TAM AI</a>, <a class="link" href="#workflow">AI Workflow</a>, <a class="link" href="#cs-rag">RAG modules</a>, <a class="link" href="#cs-scraper">Scraper AI</a> and <a class="link" href="#cs-applied">AI services</a> for enterprise customers. More than 700 of my pull requests have been merged.</p>
             </div>
           </li>
@@ -379,7 +382,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
             <div>
               <h3>Full Stack Developer / Software Engineer</h3>
               <p class="org">PT Mandiri International Technology, South Jakarta</p>
-              <p>I gathered requirements with the project director, then built and deployed the <a class="link" href="#cs-iot">IoT platform and site monitoring</a>, customer websites and a cross-platform mobile app.</p>
+              <p>I gathered requirements with the project director, then built and deployed the <a class="link" href="#cs-iot">IoT platform and site monitoring</a>, plus a cross-platform mobile app.</p>
             </div>
           </li>
           <li>
@@ -401,7 +404,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
           <li>
             <p class="when">2017 – 2021</p>
             <div>
-              <h3>B.Eng. Computer Engineering</h3>
+              <h3>Bachelor of Engineering (Sarjana Teknik, S.T.) in Computer Engineering</h3>
               <p class="org">Institut Teknologi Sepuluh Nopember (ITS), Surabaya</p>
               <p>I focused on artificial intelligence, microprocessors and microcontrollers. My <a class="link" href="#cs-thesis">thesis</a> was published in Jurnal Teknik ITS.</p>
             </div>
@@ -418,10 +421,10 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
         <div>
         <table class="tbl rows">
           <tbody>
-            <tr><th scope="row">AI agents and LLMs</th><td>Tool calling, structured outputs, context engineering, prompt caching, RAG, reranking, and evaluation of LLMs and agents. I use LlamaIndex, Pydantic AI, LangChain, OpenAI, Anthropic, Google Gemini and Voyage AI.</td></tr>
+            <tr><th scope="row">AI agents and LLMs</th><td>Tool calling, structured outputs, context engineering, prompt caching, RAG, reranking, and evaluation of LLMs and agents. I use LlamaIndex, Pydantic AI, LangChain, OpenAI, Azure OpenAI, Anthropic, Google Gemini and Voyage AI.</td></tr>
             <tr><th scope="row">Data</th><td>Data pipelines, entity resolution, de-duplication and web scraping, with Apache Airflow, MongoDB, PostgreSQL, Redis, Pinecone, ChromaDB, Polars and Playwright.</td></tr>
             <tr><th scope="row">Backend</th><td>REST and WebSocket APIs, async Python, queues, background jobs and auth, with FastAPI, Django, Celery and RabbitMQ.</td></tr>
-            <tr><th scope="row">Cloud and operations</th><td>Docker, CI/CD and virtual machines on AWS, GCP, Azure and OCI. GitHub Actions, OpenTelemetry and Logfire.</td></tr>
+            <tr><th scope="row">Cloud and operations</th><td>Docker, CI/CD and virtual machines on AWS, GCP and OCI. GitHub Actions, OpenTelemetry and Logfire.</td></tr>
             <tr><th scope="row">Frontend</th><td>React, Next.js, JavaScript, TypeScript, Redux Toolkit, Tailwind CSS, Material UI and Three.js.</td></tr>
             <tr><th scope="row">Machine learning and devices</th><td>TensorFlow and computer vision, PyTorch from university and ITS projects, C++, MQTT, ESP32 and Arduino.</td></tr>
           </tbody>
@@ -429,13 +432,13 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
         <div class="pair">
           <div>
             <h3>System design and testing</h3>
-            <p>I designed the TAM AI service, from how its agents split the work to how records from several data providers become one. I test every prompt change against the current version before it ships.</p>
+            <p>I designed the TAM AI service and how its agents split the work. I test prompt changes against the current version before they ship.</p>
             <p>I have also built systems without AI, such as the IoT backend at <a class="link" href="#cs-iot">PT Mandiri</a> and the data pipelines at <a class="link" href="#cs-lndata">LnData</a>.</p>
           </div>
           <div>
             <h3>Working with a team</h3>
-            <p>In 2026 I wrote more than 90 tasks for backend and frontend teammates. I also documented the whole TAM AI API so other teams can build on it, and wrote the test plan for a production release.</p>
-            <p>When I found that we were paying for lookups no agent had asked for, I took the numbers to the company owner, and we agreed to remove most of them.</p>
+            <p>In 2026 I wrote more than 90 task tickets for teammates. I also documented the whole TAM AI API so other teams can build on it, and wrote the test plan for a production release.</p>
+            <p>I also take cost figures to the company owner, and we agree on what to cut.</p>
           </div>
         </div>
         </div>
@@ -457,7 +460,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
                 </div>
                 <div>
                   <p class="intro">Export sales teams describe who they want to sell to. Agents then look for the companies, the people who make the decision there, and a working email address for each.</p>
-                  <p>I designed the AI service and wrote 99% of its commits. It has one chat agent and separate agents for discovery, enrichment, monitoring and email. LLMs do the reasoning, a decision model screens the results, and embeddings with a reranker search the companies we already have.</p>
+                  <p>I designed the AI service and wrote 99% of its commits. It has one chat agent and separate agents for discovery, enrichment, monitoring and email. LLMs do the reasoning, a decision model screens the results, and embedding search with a reranker covers the companies we already have.</p>
                   <p class="built">Built with Python, FastAPI, LlamaIndex, Pydantic AI, MongoDB, Pinecone, Voyage AI and Logfire. <a class="link" href="https://www.growise.io/" target="_blank" rel="noopener">Product site</a></p>
                 </div>
               </div>
@@ -467,7 +470,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
                 <div>
                   <ol class="steps">
                     <li><button type="button">Read the companies we already have</button></li>
-                    <li><button type="button">Pay a data provider only for the rest</button></li>
+                    <li><button type="button">Look outside only for the rest</button></li>
                     <li><button type="button">Reject the ones that don’t fit</button></li>
                     <li><button type="button">Find who makes the decision</button></li>
                     <li><button type="button">Check every email address</button></li>
@@ -479,17 +482,17 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
                     <caption class="vh">Example result of one request</caption>
                     <thead><tr><th scope="col">Company</th><th scope="col">Who to contact</th><th scope="col">Email</th></tr></thead>
                     <tbody>
-                      <tr><th scope="row" data-s="1">nordflow<wbr>.example<small>Already stored</small></th><td data-s="4">Head of Purchasing</td><td data-s="5" class="ok">Verified</td></tr>
-                      <tr><th scope="row" data-s="1">valvora<wbr>.example<small>Already stored</small></th><td data-s="4">Category Manager, Valves</td><td data-s="5" class="ok">Verified</td></tr>
-                      <tr><th scope="row" data-s="1">pipewerk<wbr>.example<small>Already stored</small></th><td data-s="4">Managing Director</td><td data-s="5" class="ok">Verified</td></tr>
-                      <tr><th scope="row" data-s="2">armaturo<wbr>.example<small>From a data provider</small></th><td data-s="4">Purchasing Manager</td><td data-s="5" class="ok">Verified</td></tr>
-                      <tr><th scope="row" data-s="2">fluidhaus<wbr>.example<small>From a data provider</small></th><td data-s="4">Head of Supply Chain</td><td data-s="5">Not confirmed</td></tr>
-                      <tr><th scope="row" data-s="2">gussform<wbr>.example<small>From a data provider</small></th><td class="out" colspan="2" data-s="3">Rejected: makes its own valves</td></tr>
-                      <tr><th scope="row" data-s="2">rohrpunkt<wbr>.example<small>From a data provider</small></th><td class="out" colspan="2" data-s="3">Rejected: not in Germany</td></tr>
+                      <tr><th scope="row" data-s="1">nordflow<wbr>.example<small>Stored</small></th><td data-s="4">Head of Purchasing</td><td data-s="5" class="ok">Verified</td></tr>
+                      <tr><th scope="row" data-s="1">valvora<wbr>.example<small>Stored</small></th><td data-s="4">Category Manager, Valves</td><td data-s="5" class="ok">Verified</td></tr>
+                      <tr><th scope="row" data-s="1">pipewerk<wbr>.example<small>Stored</small></th><td data-s="4">Managing Director</td><td data-s="5" class="ok">Verified</td></tr>
+                      <tr><th scope="row" data-s="2">armaturo<wbr>.example<small>New</small></th><td data-s="4">Purchasing Manager</td><td data-s="5" class="ok">Verified</td></tr>
+                      <tr><th scope="row" data-s="2">fluidhaus<wbr>.example<small>New</small></th><td data-s="4">Head of Supply Chain</td><td data-s="5">Not confirmed</td></tr>
+                      <tr><th scope="row" data-s="2">gussform<wbr>.example<small>New</small></th><td class="out" colspan="2" data-s="3">Rejected: makes its own valves</td></tr>
+                      <tr><th scope="row" data-s="2">rohrpunkt<wbr>.example<small>New</small></th><td class="out" colspan="2" data-s="3">Rejected: not in Germany</td></tr>
                     </tbody>
                   </table>
                   <p class="sum" data-s="5">Four leads are ready to contact. The fifth is kept and marked, because its email could not be confirmed.</p>
-                  <p class="note">A simplified example of how the agent works. The companies and results are made up.</p>
+                  <p class="note">A simplified example. The real agent decides which steps a request needs. The companies and results are made up.</p>
                 </div>
               </div>
             </div>
@@ -500,17 +503,17 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
                 <h4>Cost and speed</h4>
                 <ul class="did">
                   <li>Agents read the data we already have before they pay a provider. This cut paid calls by 17% across 18 test runs.</li>
-                  <li>Agents that do a single job became 27% cheaper to run.</li>
-                  <li>In long chats the prompt is half as long as before, and every test check still passes. About 90% of chat prompt tokens in production come from cache, which costs less.</li>
-                  <li>I found an email source that took 70% of lookup time and gave no verified email in 14 days, and removed it.</li>
+                  <li>Agents that do a single job became 27% cheaper to run in the same tests.</li>
+                  <li>In long chats the prompt is half as long as before, and every test check still passes. About 90% of chat prompt tokens in production come from cache, so they cost less.</li>
+                  <li>Production traces showed me one step that took 70% of lookup time without adding results, so I removed it.</li>
                 </ul>
               </div>
               <div>
                 <h4>Data and search</h4>
                 <ul class="did">
                   <li>The same company or person can come from several providers. The service recognizes them and stores each one once.</li>
-                  <li>In 12 test searches of our stored companies, it now finds 98% of the right ones, up from 82%. Of the results it returns, 56% are right, up from 26%.</li>
-                  <li>Saving a batch of new companies is four times faster in a benchmark.</li>
+                  <li>In 12 test searches of our stored companies, it now finds 98% of the right ones, up from 82%, and the share of right results more than doubled.</li>
+                  <li>Saving a batch of new companies is four times faster in a benchmark with a simulated database delay.</li>
                 </ul>
               </div>
               <div>
@@ -518,7 +521,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
                 <ul class="did">
                   <li>The service has 5,200+ automated tests, and every agent run is traced together with its cost.</li>
                   <li>Text from websites and data providers is cleaned against prompt injection before an agent reads it.</li>
-                  <li>Two production chats forgot what the user had asked. I traced it to large tool results pushing out older messages, and fixed how the memory is cleared.</li>
+                  <li>I fixed how long chats clear their memory, so large tool results no longer push out what the user asked earlier.</li>
                 </ul>
               </div>
             </div>
@@ -594,7 +597,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
             <div class="case-body">
               <div>
                 <ul class="did">
-                  <li>I added removal of personal data, protection against prompt injection, and content moderation.</li>
+                  <li>I added content moderation, protection against prompt injection, and a step that removes personal data.</li>
                   <li>The services read PDF, Word and PowerPoint files, and search images with Google Cloud Vision and an LLM that ranks the results.</li>
                 </ul>
               </div>
@@ -607,7 +610,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
               <p class="meta">Growise, 2025&nbsp;–&nbsp;present</p>
             </div>
             <div>
-              <p class="intro">Lets people who do not code extract data from websites, and gives AI agents clean text to work with.</p>
+              <p class="intro">A tool that lets people who do not code extract data from websites, and gives AI agents clean text to work with.</p>
               <p class="built">Built with Python and Playwright.</p>
             </div>
             <div class="case-body">
@@ -617,7 +620,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
               </div>
               <div>
                 <h4>My part</h4>
-                <p>I wrote more than 90% of its commits. An LLM works out how to read each page, and improves when the user gives feedback. I also connected it to our agent workflows.</p>
+                <p>I wrote more than 90% of its commits. An LLM works out how to read each page, and refines this when the user gives feedback. I also connected it to our agent workflows.</p>
               </div>
             </div>
           </article>
@@ -658,7 +661,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
                 <h4>What I added</h4>
                 <ul class="did">
                   <li>When a device sends nothing for 30 minutes, the system marks it offline and opens a ticket.</li>
-                  <li>Devices now have to log in before they report. Before that, the server accepted data from anyone.</li>
+                  <li>I added a login step for devices before they can report.</li>
                   <li>I tuned the database queries and load-tested the API.</li>
                 </ul>
               </div>
@@ -715,11 +718,11 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
             <div class="case-body">
               <div>
                 <h4>Background</h4>
-                <p>During the COVID-19 pandemic, I wanted a camera to check whether people wash their hands properly.</p>
+                <p>During the COVID-19 pandemic, I wanted a camera to check whether people washed their hands properly.</p>
                 <h4>Demo video</h4>
                 <div class="yt" data-yt="KGmyYTsM0dY" data-title="Klasifikasi Gerakan Cuci Tangan Berbasis CNN">
                   <button class="yt-play" type="button" aria-label="Play demo video: handwashing motion classification">
-                    <img src="https://i.ytimg.com/vi/KGmyYTsM0dY/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720" />
+                    <img src="thesis-demo.jpg" alt="" loading="lazy" width="1280" height="720" />
                     <span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
                   </button>
                 </div>
@@ -744,7 +747,6 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
       <div class="wrap split">
         <h2>Work with me</h2>
         <div>
-        <p class="section-lead">I'm mainly looking for a job. I also take on projects.</p>
         <table class="tbl rows">
           <tbody>
             <tr><th scope="row">Full-time or contract</th><td>AI engineer, backend engineer or full stack developer. In Indonesia I can also work hybrid or on-site.<br /><a class="link" href="mailto:habi6799@gmail.com?subject=Job%20opportunity%20for%20Habi">Email me about a role</a></td></tr>
@@ -779,6 +781,6 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
     <div class="wrap"><p>© <span id="year">2026</span> Habibul Rahman Qalbi, Surabaya, Indonesia</p></div>
   </footer>
 
-  <script src="main.js?v=20261229" defer></script>
+  <script src="main.js?v=20261230" defer></script>
 </body>
 </html>
