@@ -30,7 +30,7 @@ Figures are Habi's own measurements from evals, benchmarks and production traces
 - System design: AI agent architecture, data pipeline design, API design, message queues, evaluation design
 - Leadership and communication: technical ownership, task planning, cross-team collaboration, stakeholder communication, requirement gathering, technical writing
 - Cloud and DevOps: AWS, GCP, Azure, OCI, Docker, virtual machines, CI/CD, GitHub Actions, OpenTelemetry, Logfire
-- Frontend and ML: React, Next.js, JavaScript, TypeScript, Tailwind CSS, TensorFlow, computer vision
+- Frontend and ML: React, Next.js, JavaScript, TypeScript, Tailwind CSS, TensorFlow, PyTorch (university and ITS projects), computer vision
 
 ## Evidence for design and people skills
 
@@ -40,6 +40,11 @@ Figures are Habi's own measurements from evals, benchmarks and production traces
 - Evaluation: chat evals run the same code as production, a benchmark replays 615 recorded searches, and a blind team vote compared five models before the email writer changed
 - Coordination: wrote 90+ tasks for backend and frontend teammates in 2026; about two thirds are already closed
 - Communication: agreed cost trade-offs with the company owner using production data; documented all 26 TAM AI endpoints; wrote the QA test plan for a 99-commit production release
+
+## What broke, and what was learned
+
+- The chat forgot: in two production chats, large tool results filled the memory budget and pushed out the user's earlier questions. Memory now clears old tool results first and keeps the conversation
+- A reverted fix: code that sorted leads into sheets combined leads nobody asked to combine in a staging test. It was removed the same day and replaced with a clearer agent instruction. Lesson: code should do the counting, and the model should read what people mean
 
 ## Experience
 

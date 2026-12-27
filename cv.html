@@ -24,7 +24,8 @@ h1{font-size:20pt;font-weight:760;line-height:1.1}
 h2{font-size:10.5pt;font-weight:760;text-transform:uppercase;color:#0a7d4f;border-bottom:1pt solid #0e1525;padding-bottom:2pt;margin:11pt 0 5pt}
 p,li{orphans:2;widows:2}
 .skills p{margin:2pt 0}
-.skills b,.job b,.proj b{font-weight:650}
+.core{margin-top:3pt}
+.core b,.skills b,.job b,.proj b{font-weight:650}
 .job{margin-top:7pt;break-inside:avoid-page}
 .job.long{break-inside:auto}
 .proj{margin-top:5pt;break-after:avoid-page}
@@ -51,6 +52,7 @@ strong{font-weight:700}
 
   <h2>Professional Summary</h2>
   <p>AI Engineer and Python Backend Engineer with 4+ years of experience, including 3 years building AI agents and RAG services remotely for a Taipei company. Main engineer of the AI service behind TAM AI, a go-to-market platform. I make AI systems cheaper, faster and more accurate, and I measure every change.</p>
+  <p class="core"><b>Core stack:</b> Python, FastAPI, Django, LlamaIndex, Pydantic AI, MongoDB, PostgreSQL, Pinecone, Docker, AWS, GCP</p>
 
   <h2>Key Results</h2>
   <ul>
@@ -61,19 +63,6 @@ strong{font-weight:700}
     <li><strong>10 merged pull requests in LlamaIndex</strong> open-source repositories, and 700+ merged at Growise</li>
   </ul>
 
-  <h2>Skills</h2>
-  <div class="skills">
-    <p><b>AI Agents &amp; LLMs:</b> tool calling, context engineering, prompt engineering, prompt caching, LLM and agent evaluation, prompt-injection defense, LlamaIndex, Pydantic AI, LangChain, OpenAI, Anthropic Claude, Google Gemini, DeepSeek</p>
-    <p><b>RAG &amp; Search:</b> Retrieval-Augmented Generation (RAG), embeddings, vector search, reranking, decision models, Pinecone, ChromaDB, Voyage AI</p>
-    <p><b>Backend:</b> Python, FastAPI, Django, REST APIs, WebSockets, microservices, async Python, Celery, RabbitMQ</p>
-    <p><b>Data Engineering:</b> data pipelines, entity resolution, de-duplication, web scraping (Playwright), Apache Airflow, SQL, PostgreSQL, MongoDB, Redis</p>
-    <p><b>System Design:</b> AI agent architecture, data pipeline design, API design, message queues, evaluation design</p>
-    <p><b>Cloud &amp; DevOps:</b> AWS, GCP, Azure, OCI, Docker, virtual machines (VMs), CI/CD, GitHub Actions, OpenTelemetry, Logfire</p>
-    <p><b>Frontend &amp; ML:</b> React, Next.js, JavaScript, TypeScript, Tailwind CSS, TensorFlow, computer vision</p>
-    <p><b>Leadership &amp; Communication:</b> technical ownership, task planning, cross-team collaboration, stakeholder communication, requirement gathering, technical writing</p>
-    <p><b>Languages:</b> English, Indonesian</p>
-  </div>
-
   <h2>Professional Experience</h2>
   <section class="job long">
     <div class="job-h"><h3>AI Engineer</h3><span class="when">Nov 2023 - Present</span></div>
@@ -81,23 +70,24 @@ strong{font-weight:700}
     <p class="note">Joined as a freelance AI Module Developer; hired full-time in May 2024. Work directly with C-level leaders.</p>
     <p class="proj"><b>TAM AI</b>, AI agents that find B2B buyers and verified contacts (Sep 2025 - Present)</p>
     <ul>
-      <li><strong>Architecture:</strong> designed and built the AI service (99% of commits) in Python and FastAPI: a chat agent plus separate agents for discovery, enrichment, monitoring and email, combining LLMs with a decision model, embeddings and rerankers.</li>
+      <li><strong>Architecture:</strong> designed and built the Python / FastAPI AI service (99% of commits): a chat agent plus separate agents for discovery, enrichment, monitoring and email.</li>
       <li><strong>Cost:</strong> made agents read stored data before paid providers, cutting paid data calls by <strong>17%</strong> across 18 eval runs; removed automatic lookups behind about <strong>73%</strong> of one paid call type in production.</li>
       <li><strong>Context engineering:</strong> cut the tokens each chat turn adds from <strong>7,550 to about 240</strong>; about <strong>90%</strong> of production chat prompt tokens came from cache in a two-week sample.</li>
       <li><strong>Data engineering:</strong> built entity resolution that merges company and person records from many providers, and made knowledge-base writes <strong>4x faster</strong> in a benchmark.</li>
       <li><strong>Evaluation:</strong> built a benchmark that replays <strong>615 recorded searches</strong> and ran a blind team vote across five models before changing the email writer; the service has 5,200+ automated tests.</li>
+      <li><strong>Reliability:</strong> found why two production chats forgot earlier questions (large tool results had filled the agent's memory), and fixed how that memory is trimmed.</li>
       <li><strong>Leadership and teamwork:</strong> wrote <strong>90+ tasks</strong> for backend and frontend teammates in 2026, a 26-endpoint API reference, and the QA test plan for a 99-commit release; agreed cost trade-offs with the company owner.</li>
     </ul>
     <p class="proj"><b>AI Workflow</b>, no-code AI automation for business teams (Jan 2025 - Present)</p>
     <ul>
-      <li>Cut chart prompts from about 38k to 6k tokens (<strong>-84%</strong>) and time from 47 s to 3-5 s on a 3.5 MB dataset, by computing values in code.</li>
+      <li>Cut chart prompts from about 38k to 6k tokens (<strong>-84%</strong>) and time from 47 s to 3-5 s on a 3.5 MB dataset.</li>
       <li>Reduced spreadsheet-search memory from 655 MB to 82 MB (<strong>-87%</strong>) and search time from 0.8 s to 13 ms.</li>
-      <li>Integrated OpenAI, Anthropic, Google, Perplexity and DeepSeek models, with usage metering and customer-owned API keys.</li>
+      <li>Integrated OpenAI, Anthropic, Google, Perplexity and DeepSeek models, with metering and customer API keys.</li>
     </ul>
     <p class="proj"><b>RAG and applied AI services</b> (Nov 2023 - Present)</p>
     <ul>
       <li>Built multi-LLM RAG modules with an isolated index per user: about <strong>30% lower latency</strong> and <strong>60% higher reasoning accuracy</strong> than the earlier version.</li>
-      <li>Delivered document generation, assistants, transcription and image search for enterprise customers, including Advantech.</li>
+      <li>Delivered document, assistant, transcription and image-search services for enterprises, including Advantech.</li>
     </ul>
   </section>
   <section class="job">
@@ -106,15 +96,15 @@ strong{font-weight:700}
     <ul>
       <li>Owned the full project lifecycle, from requirement gathering with the project director to deployment.</li>
       <li>Designed and built alone the Django REST backend (Celery, RabbitMQ, PostgreSQL) and Next.js web app; also built a cross-platform mobile app.</li>
-      <li>Engineered IoT device-backend communication over HTTP and MQTT: <strong>50% higher pipeline performance</strong> vs. a standard MQTT pipeline (parallel input-stream management) and <strong>70% less device bandwidth</strong> (multi-device connection routing).</li>
-      <li>Added authenticated data reporting for site monitoring; tuned ORM and queries to handle <strong>100+ concurrent requests</strong>.</li>
+      <li>Engineered IoT communication over HTTP and MQTT: <strong>50% higher pipeline performance</strong> than a standard MQTT pipeline and <strong>70% less device bandwidth</strong>.</li>
+      <li>Added authenticated site-monitoring reports; tuned queries to handle <strong>100+ concurrent requests</strong>.</li>
     </ul>
   </section>
   <section class="job">
     <div class="job-h"><h3>Full Stack &amp; Backend Developer (Healthcare AI)</h3><span class="when">Aug 2022 - Mar 2023</span></div>
     <p class="org"><b>Institut Teknologi Sepuluh Nopember (ITS)</b> | Freelance | Surabaya, Indonesia</p>
     <ul>
-      <li>Built the React-Django app and backend serving the research team's U-Net (TensorFlow) model for ultrasound deep-vein segmentation, with 3D visualization in Three.js (research prototype), and a model preloader to reduce inference latency.</li>
+      <li>Built the React-Django app and backend serving the research team's U-Net (TensorFlow) model for ultrasound vein segmentation, with 3D views in Three.js and a preloader to cut inference latency (research prototype).</li>
       <li>Replaced legacy auth with JWT and refactored API viewsets on the iBrain2U platform.</li>
     </ul>
   </section>
@@ -128,9 +118,22 @@ strong{font-weight:700}
     </ul>
   </section>
 
+  <h2>Skills</h2>
+  <div class="skills">
+    <p><b>AI Agents &amp; LLMs:</b> tool calling, context engineering, prompt engineering, prompt caching, LLM and agent evaluation, prompt-injection defense, LlamaIndex, Pydantic AI, LangChain, OpenAI, Anthropic Claude, Google Gemini, DeepSeek</p>
+    <p><b>RAG &amp; Search:</b> Retrieval-Augmented Generation (RAG), embeddings, vector search, reranking, decision models, Pinecone, ChromaDB, Voyage AI</p>
+    <p><b>Backend:</b> Python, FastAPI, Django, REST APIs, WebSockets, microservices, async Python, Celery, RabbitMQ</p>
+    <p><b>Data Engineering:</b> data pipelines, entity resolution, de-duplication, web scraping (Playwright), Apache Airflow, SQL, PostgreSQL, MongoDB, Redis</p>
+    <p><b>System Design:</b> AI agent architecture, data pipeline design, API design, message queues, evaluation design</p>
+    <p><b>Cloud &amp; DevOps:</b> AWS, GCP, Azure, OCI, Docker, VMs, CI/CD, GitHub Actions, OpenTelemetry, Logfire</p>
+    <p><b>Frontend &amp; ML:</b> React, Next.js, JavaScript, TypeScript, Tailwind CSS, TensorFlow, PyTorch, computer vision</p>
+    <p><b>Leadership &amp; Communication:</b> technical ownership, task planning, cross-team collaboration, stakeholder communication, requirement gathering, technical writing</p>
+    <p><b>Languages:</b> English, Indonesian</p>
+  </div>
+
   <h2>Open Source</h2>
   <ul>
-    <li><strong>LlamaIndex</strong> (Python framework for LLM apps): 9 merged pull requests in llama_index and 1 in llama-agents, 2024 - 2026, covering agent, OpenAI and Perplexity fixes.</li>
+    <li><strong>LlamaIndex</strong> (LLM app framework): 9 merged pull requests in llama_index and 1 in llama-agents (2024 - 2026).</li>
     <li><strong>word-counter-upchunk</strong>: author of this Python package, published on PyPI.</li>
   </ul>
 
@@ -144,7 +147,7 @@ strong{font-weight:700}
   <h2>Publication</h2>
   <p>Habibul Rahman Qalbi, Eko Mulyanto Yuniarno, Reza Fuad Rachmadi. "Klasifikasi Gerakan Cuci Tangan Berbasis Convolutional Neural Network (CNN)" [CNN-Based Handwashing Motion Classification]. <em>Jurnal Teknik ITS</em>, 10(2), 2021. <a href="https://doi.org/10.12962/j23373539.v10i2.75377">doi.org/10.12962/j23373539.v10i2.75377</a></p>
   <ul>
-    <li>Trained an EfficientNet-B0 classifier (TensorFlow); recognized all 12 handwashing steps in testing. Demo: upchunk.github.io</li>
+    <li>Trained an EfficientNet-B0 classifier (TensorFlow) that recognized all 12 handwashing steps in testing.</li>
   </ul>
 </body>
 </html>

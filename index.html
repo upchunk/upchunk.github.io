@@ -252,7 +252,7 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
 .skills.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .skill{border-top:2px solid var(--ink);padding-top:20px}
 .skill h3{font-size:1.25rem;font-weight:720}
-.also{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:44px;padding-top:24px;border-top:1px solid var(--rule)}
+.also{margin-top:44px;padding-top:24px;border-top:1px solid var(--rule)}
 .also h3{font-size:1.0625rem;font-weight:700}
 .also p{color:var(--mut);margin-top:6px}
 
@@ -295,7 +295,6 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
   .hero .wrap:first-child,.chapter,.contact .wrap{grid-template-columns:1fr}
   .proof{grid-template-columns:repeat(2,minmax(0,1fr))}
   .skills,.skills.two{grid-template-columns:1fr}
-  .also{grid-template-columns:1fr}
   .xp>li{grid-template-columns:1fr}
 }
 @media (max-width:700px){
@@ -460,7 +459,7 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
               </div>
             </figure>
             <details class="case" id="cs-tam">
-              <summary>Read the case study <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+              <summary>Read the case study: results, decisions and what broke <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
               <div class="case-body">
                 <div>
                   <h4>The problem</h4>
@@ -491,6 +490,13 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
                     <li>Prompt changes are compared with the current version on an eval suite before they ship.</li>
                     <li>5,200+ automated tests, strict type checks, and OpenTelemetry tracing of agent runs and their cost.</li>
                     <li>Text from websites and data providers is cleaned against prompt injection before an agent reads it.</li>
+                  </ul>
+                </div>
+                <div class="wide">
+                  <h4>What broke, and what I learned</h4>
+                  <ul class="did">
+                    <li><strong>The chat forgot.</strong> In two production chats, large tool results filled the memory budget and pushed out the user's earlier questions. Memory now clears old tool results first and keeps the conversation. Lesson: decide what is worth remembering before you decide how much.</li>
+                    <li><strong>I reverted my own fix.</strong> I wrote code to sort leads into sheets, and a staging test showed it combining leads nobody asked to combine. I removed it the same day and gave the agent a clearer instruction instead. Lesson: code should do the counting, and the model should read what people mean.</li>
                   </ul>
                 </div>
                 <p class="cite wide">Eval results come from small, controlled runs, not from customer billing. The cost figure compares three final runs with a single run before the change, on one lead-finding case.</p>
@@ -780,9 +786,7 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
               <p class="aside">Joined as a freelance AI Module Developer; hired full-time in May 2024.</p>
               <ul class="did">
                 <li>Main engineer of the AI services behind <a class="link" href="#tam">TAM AI</a> and <a class="link" href="#workflow">AI Workflow</a>, working directly with C-level leaders.</li>
-                <li>Work covers agent design, context engineering, data pipelines, evals, cost and production tracing.</li>
-                <li>Built <a class="link" href="#cs-rag">RAG modules</a> with an isolated index per user: ~30% lower latency and ~60% higher reasoning accuracy than earlier versions.</li>
-                <li>Delivered AI services for enterprise customers, including Advantech, with PII scrubbing, prompt-injection prevention and moderation.</li>
+                <li>Delivered <a class="link" href="#cs-rag">RAG</a> and <a class="link" href="#cs-applied">AI services</a> for enterprise customers, including Advantech, with PII scrubbing, prompt-injection prevention and moderation.</li>
               </ul>
             </div>
           </li>
@@ -893,8 +897,7 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
           </article>
         </div>
         <div class="also">
-          <div><h3>Full stack and more</h3><p>React, Next.js, JavaScript, TypeScript, Redux Toolkit, Tailwind CSS, Material UI, Three.js, TensorFlow, computer vision, MinIO, MQTT, C++, ESP32 / Arduino.</p></div>
-          <div><h3>Open to new stacks</h3><p>I've moved between Django, FastAPI, React, IoT hardware and LLM tooling as projects needed, and I'm happy to pick up what your team runs on.</p></div>
+          <div><h3>Full stack and more</h3><p>React, Next.js, JavaScript, TypeScript, Redux Toolkit, Tailwind CSS, Material UI, Three.js, TensorFlow, PyTorch (university and ITS projects), computer vision, MinIO, MQTT, C++, ESP32 / Arduino.</p></div>
         </div>
       </div>
     </section>
