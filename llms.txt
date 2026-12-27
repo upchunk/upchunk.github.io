@@ -1,0 +1,49 @@
+# Habibul Rahman Qalbi
+
+> AI Engineer and Python Backend Engineer in Surabaya, Indonesia (UTC+7), with 4+ years of experience. Builds AI agents, RAG services and data pipelines, and makes them cheaper, faster and more accurate. Main engineer of the AI service behind TAM AI, a go-to-market platform by Growise (Taipei, remote).
+
+- Goes by: Habi; GitHub and LinkedIn username `upchunk`
+- Looking for: full-time or contract roles as AI Engineer, Backend Engineer or Full Stack Developer; freelance projects; co-building AI products
+- Work mode: remote worldwide; hybrid or on-site in Indonesia; open to relocate to New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the United States
+- Languages: English, Indonesian
+- Contact: [contact section of the portfolio](https://upchunk.github.io/#contact)
+
+## Measured results
+
+Figures are Habi's own measurements from evals, benchmarks and production traces. The scope of each one is stated.
+
+- TAM AI, cost per verified lead: over 50% lower in controlled evals (three final runs against one run before the change, on one lead-finding case)
+- TAM AI, single-shot agents: 42% less run time and 27% lower cost, while correct runs rose from 16 to 18 of 18
+- TAM AI, long chats: prompt 49% smaller (89,024 to 45,223 tokens), with 21 of 21 eval checks passing before and after
+- TAM AI, stored company search: precision from 0.26 to 0.56 and recall from 0.82 to 0.98, on 12 labelled searches
+- TAM AI, prompt caching: about 90% of production chat prompt tokens served from cache in a two-week sample
+- AI Workflow, charts: about 38k to 6k prompt tokens and 47 s to 3-5 s, on one 3.5 MB dataset
+- AI Workflow, spreadsheet search: memory from 655 MB to 82 MB and search time from about 0.8 s to 13 ms, at 20,000 chunks
+- Open source: 10 merged pull requests in LlamaIndex repositories (9 in llama_index, 1 in llama-agents)
+
+## Skills
+
+- AI agents and LLMs: tool calling, structured outputs, context engineering, prompt caching, LLM and agent evaluation, prompt-injection defenses, LlamaIndex, Pydantic AI, LangChain, OpenAI, Anthropic Claude, Google Gemini, DeepSeek
+- RAG and search: embeddings, vector search, reranking, decision models, Pinecone, ChromaDB, Voyage AI
+- Backend: Python, FastAPI, Django, REST APIs, WebSockets, microservices, Celery, RabbitMQ
+- Data engineering: data pipelines, entity resolution, de-duplication, web scraping (Playwright), Apache Airflow, SQL, PostgreSQL, MongoDB, Redis
+- Cloud and DevOps: AWS, GCP, Azure, OCI, Docker, virtual machines, CI/CD, GitHub Actions, OpenTelemetry, Logfire
+- Frontend and ML: React, Next.js, JavaScript, TypeScript, Tailwind CSS, TensorFlow, computer vision
+
+## Experience
+
+- AI Engineer, Airconcur (Growise), Taipei, remote, Nov 2023 to present: TAM AI, AI Workflow, RAG modules and applied AI services for enterprise customers including Advantech
+- Full Stack Developer / Software Engineer, PT Mandiri International Technology, South Jakarta, May 2023 to May 2024: Django backend, Next.js web app, mobile app and IoT communication over HTTP and MQTT
+- Full Stack and Backend Developer (Healthcare AI), Institut Teknologi Sepuluh Nopember (ITS), freelance, Aug 2022 to Mar 2023: web app and backend for ultrasound vein segmentation
+- Full Stack Web Developer, LnData Inc., Surabaya, Apr 2022 to Apr 2023: Apache Airflow pipelines and React / Django products for social-media data
+- B.Eng. in Computer Engineering, Institut Teknologi Sepuluh Nopember (ITS), 2017 to 2021
+
+## Links
+
+- [Portfolio](https://upchunk.github.io/): case studies with figures and how they were measured
+- [CV (PDF)](https://upchunk.github.io/Habibul_Rahman_Qalbi_CV.pdf): two pages
+- [LinkedIn](https://www.linkedin.com/in/upchunk): professional profile
+- [GitHub](https://github.com/upchunk): code and contributions
+- [Merged LlamaIndex pull requests](https://github.com/search?q=org%3Arun-llama+author%3Aupchunk+is%3Amerged&type=pullrequests): public record
+- [word-counter-upchunk](https://pypi.org/project/word-counter-upchunk/): Python package published on PyPI
+- [Published paper](https://doi.org/10.12962/j23373539.v10i2.75377): CNN-based handwashing motion classification, Jurnal Teknik ITS, 2021
