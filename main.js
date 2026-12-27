@@ -16,7 +16,7 @@
     const d = document.getElementById(id);
     if (!d || d.tagName !== 'DETAILS') return;
     d.open = true;
-    (d.closest('.chapter') || d).scrollIntoView({ block: 'start', behavior: 'instant' });
+    d.scrollIntoView({ block: 'start', behavior: 'instant' });
   };
   if (location.hash.startsWith('#cs-')) openCase(location.hash.slice(1));
   addEventListener('hashchange', () => { if (location.hash.startsWith('#cs-')) openCase(location.hash.slice(1)); });

@@ -1,6 +1,6 @@
 # Habibul Rahman Qalbi
 
-> AI Engineer and Python Backend Engineer in Surabaya, Indonesia (UTC+7), with 4+ years of experience. Builds AI agents, RAG services and data pipelines. Main engineer of the AI service behind TAM AI, a go-to-market platform by Growise (Taipei, remote).
+> AI Engineer and Python Backend Engineer in Surabaya, Indonesia (UTC+7), with 4+ years of experience. Builds AI agents, RAG services and data pipelines. Main engineer of the AI service behind TAM AI, a go-to-market platform by Growise that finds B2B buyers (Taipei, remote).
 
 - Goes by: Habi; GitHub and LinkedIn username `upchunk`
 - Looking for: full-time or contract roles as AI Engineer, Backend Engineer or Full Stack Developer; freelance projects; co-building AI products
@@ -16,6 +16,10 @@ Figures are Habi's own measurements from evals, benchmarks and production traces
 - TAM AI, single-shot agents: 42% less run time and 27% lower cost, while correct runs rose from 16 to 18 of 18
 - TAM AI, long chats: prompt 49% smaller (89,024 to 45,223 tokens), with 21 of 21 eval checks passing before and after
 - TAM AI, stored company search: precision from 0.26 to 0.56 and recall from 0.82 to 0.98, on 12 labelled searches
+- TAM AI, keyword company search: precision from 0.68 to 0.77 and recall from 0.89 to at least 0.95, on 134 labelled rows
+- TAM AI, paid data calls: 182 to 151 across 18 eval runs
+- TAM AI, saving 25 new companies: 4.05 s to 0.91 s, in a benchmark with a simulated database delay
+- TAM AI, map results: 816 to 246 tokens per place, on 321 places
 - TAM AI, prompt caching: about 90% of production chat prompt tokens served from cache in a two-week sample
 - AI Workflow, charts: about 38k to 6k prompt tokens and 47 s to 3-5 s, on one 3.5 MB dataset
 - AI Workflow, spreadsheet search: memory from 655 MB to 82 MB and search time from about 0.8 s to 13 ms, at 20,000 chunks

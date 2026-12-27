@@ -171,17 +171,11 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
 .rows .link{display:inline-block;margin-top:6px}
 
 /* Case study disclosure */
-.case{margin-top:12px}
-.case .case-body{grid-template-columns:1fr}
-.case>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:14px 0 4px;font-weight:650;color:var(--ink)}
-.case>summary::-webkit-details-marker{display:none}
-.case>summary:hover{color:var(--green)}
-.case>summary .i{transition:transform .3s var(--ease)}
-.case[open]>summary .i{transform:rotate(180deg)}
 .case-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px clamp(28px,5vw,64px);padding:12px 0 8px}
-.case-body h4{font-size:1rem;font-weight:700;margin:14px 0 6px}
+.case-body h4{font-size:1rem;font-weight:700;margin:24px 0 8px}
+.case-body .did{margin-top:0}
 .case-body p,.case-body li{color:var(--mut)}
-.case-body .wide{grid-column:1 / -1}
+.case-body .wide,.chapter .case-body{grid-column:1 / -1}
 .cite{font-size:.875rem;color:var(--mut);border-top:1px solid var(--rule);padding-top:10px;margin-top:8px}
 
 /* More work index */
@@ -339,47 +333,46 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
             <div>
               <p>Export sales teams describe who they want to sell to. Agents then look for the companies, the people who make the decision there, and a working email address for each.</p>
               <p>I designed the AI service and wrote 99% of its commits. It has one chat agent and separate agents for discovery, enrichment, monitoring and email. LLMs do the reasoning, a decision model screens the results, and embeddings with a reranker search the companies we already have.</p>
-              <ul class="did">
-                <li>Agents read stored data before they pay a data provider. That cut paid calls from 182 to 151 across 18 test runs.</li>
-                <li>Old turns in a chat are trimmed, so a new turn adds about 240 tokens where it used to add 7,550.</li>
-                <li>Companies and people from different providers are matched by domain, LinkedIn URL and provider ID, so each one is stored once.</li>
-              </ul>
               <p class="built">Built with Python, FastAPI, LlamaIndex, Pydantic AI, MongoDB, Pinecone, Voyage AI and Logfire. <a class="link" href="https://www.growise.io/" target="_blank" rel="noopener">Product site</a></p>
-            <details class="case" id="cs-tam">
-              <summary>How it works, and two things that went wrong <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-              <div class="case-body">
-                <div>
-                  <h4>Background</h4>
-                  <p>Finding a buyer abroad means knowing which company buys the product, who decides, and whether their email works. Agents can do that research, but every search, page and email check costs money, and long chats make each reply cost more than the last.</p>
-                  <h4>Cost and speed</h4>
-                  <ul class="did">
-                    <li>The lead cost fell by more than half at list price and in actual spend, and all 11 checks passed in every final run.</li>
-                    <li>The 18 agent runs also became 27% cheaper.</li>
-                    <li>Production traces showed one email source taking 70% of lookup time and returning no verified email in 14 days, so I removed it.</li>
-                    <li>Prompt prefixes stay identical between calls. In a two-week production sample, about 90% of chat prompt tokens came from cache.</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>Data</h4>
-                  <ul class="did">
-                    <li>Recall in company search went from 0.82 to 0.98.</li>
-                    <li>Writes run in parallel but stay in order for each company, which made them 4 times faster in a benchmark with simulated database delay.</li>
-                    <li>Provider answers are cached, with a freshness limit for each kind of data.</li>
-                  </ul>
-                  <h4>Reliability</h4>
-                  <ul class="did">
-                    <li>Prompt changes are compared with the current version on an eval suite before they ship.</li>
-                    <li>The service has 5,200+ automated tests, strict type checks, and OpenTelemetry tracing of agent runs and their cost.</li>
-                    <li>Text from websites and data providers is cleaned against prompt injection before an agent reads it.</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4>Two things that went wrong</h4>
-                  <p>In two production chats the agent forgot what the user had asked earlier. One turn had returned so much data that it pushed the older messages out of memory. Now the oldest tool results are cleared first and the messages stay.</p>
-                  <p>I also wrote code that sorted leads into sheets by company. On staging it combined leads that nobody had asked to combine, so I reverted it the same day and fixed the agent's instructions instead.</p>
-                </div>
+            </div>
+            <div class="case-body" id="cs-tam">
+              <div>
+                <h4>Cost and speed</h4>
+                <ul class="did">
+                  <li>Agents read stored data before they pay a provider, and an email verified in the last 30 days isn't checked again. The cost per verified lead fell by more than half, at list price and in actual spend, and all 11 checks passed in every final run.</li>
+                  <li>Across 18 test runs, paid calls to data providers fell from 182 to 151 and tool calls by 10%.</li>
+                  <li>Agents that do a single job became 27% cheaper to run. The biggest gain in speed was in monitoring, where one check went from 92.5 to 31.8 seconds.</li>
+                  <li>Production traces showed one email source taking 70% of lookup time and returning no verified email in 14 days, so I removed it.</li>
+                </ul>
+                <h4>Long chats</h4>
+                <ul class="did">
+                  <li>Old turns are trimmed, so a new turn adds about 240 tokens to the prompt where it used to add 7,550. All 21 checks still pass.</li>
+                  <li>Prompt prefixes stay identical between calls. In a two-week production sample, about 90% of chat prompt tokens came from cache.</li>
+                  <li>A place found on a map now takes 246 tokens to describe, down from 816, measured on 321 places.</li>
+                </ul>
               </div>
-            </details>
+              <div>
+                <h4>Data</h4>
+                <ul class="did">
+                  <li>Companies and people from different providers are matched by domain, LinkedIn URL and provider ID, so each one is stored once.</li>
+                  <li>Search in stored companies finds more of the right ones: recall went from 0.82 to 0.98.</li>
+                  <li>Keyword search went from 0.68 to 0.77 precision and from 0.89 to at least 0.95 recall, on 134 labelled rows.</li>
+                  <li>Saving 25 new companies takes 0.91 seconds, down from 4.05, and saving 50 people takes 1.58, down from 7.81. This is a benchmark with a simulated database delay.</li>
+                  <li>Embedding calls share one connection, which cut the median from 0.63 to 0.28 seconds over 20 calls.</li>
+                  <li>Provider answers are cached, with a freshness limit for each kind of data.</li>
+                </ul>
+                <h4>Reliability</h4>
+                <ul class="did">
+                  <li>Prompt changes are compared with the current version on an eval suite before they ship.</li>
+                  <li>The service has 5,200+ automated tests, strict type checks, and OpenTelemetry tracing of agent runs and their cost.</li>
+                  <li>Text from websites and data providers is cleaned against prompt injection before an agent reads it.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Two things that went wrong</h4>
+                <p>In two production chats the agent forgot what the user had asked earlier. One turn had returned so much data that it pushed the older messages out of memory. Now the oldest tool results are cleared first and the messages stay.</p>
+                <p>I also wrote code that sorted leads into sheets by company. On staging it combined leads that nobody had asked to combine, so I reverted it the same day and fixed the agent's instructions instead.</p>
+              </div>
             </div>
           </article>
 
@@ -389,28 +382,32 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
               <p class="meta">Growise, since January 2025</p>
             </div>
             <div>
-              <p>Business teams turn repeated work into a workflow they can run again. An agent puts it together from ready-made actions, and people can chat with the results, chart them or have them fact-checked. I'm the main engineer on its AI service.</p>
-              <ul class="did">
-                <li>To draw a chart, the model only picks the chart type and code computes the numbers from every row. On one 3.5 MB dataset, a chart that took 47 seconds now takes 3 to 5.</li>
-                <li>It runs on OpenAI, Anthropic, Google, Perplexity and DeepSeek models, or on the customer's own API key.</li>
-                <li>Failed runs and cached tokens are metered at what they actually cost.</li>
-              </ul>
+              <p>Business teams turn repeated work into a workflow they can run again. An agent puts it together from ready-made actions, and people can chat with the results, chart them or have them fact-checked. I'm the main engineer on its AI service and wrote 99% of its commits.</p>
               <p class="built">Built with Python, FastAPI, Pydantic AI, WebSockets, Pinecone, MongoDB and Polars.</p>
-            <details class="case" id="cs-workflow">
-              <summary>More about AI Workflow <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-              <div class="case-body">
-                <div>
-                  <ul class="did">
-                    <li>Agents stream their progress live while they put a workflow together.</li>
-                    <li>When people ask about their results in chat, counts and totals are also computed by code.</li>
-                    <li>Requests are routed between LLM providers to balance quality, speed and cost.</li>
-                    <li>A parser reads messy JSON, tables and CSV inside text. I checked it against 336,000 exported step outputs with 0 errors.</li>
-                    <li>Searching a large spreadsheet takes 13 ms, down from about 0.8 s.</li>
-                    <li>The service has 1,300+ automated tests.</li>
-                  </ul>
-                </div>
+            </div>
+            <div class="case-body" id="cs-workflow">
+              <div>
+                <h4>Data and charts</h4>
+                <ul class="did">
+                  <li>To draw a chart, the model only picks the chart type and code computes the numbers from every row. On one 3.5 MB dataset, a chart that took 47 seconds now takes 3 to 5. This works for structured data such as tables and scraped lists.</li>
+                  <li>Searching a large spreadsheet takes 13 ms, down from about 0.8 s.</li>
+                  <li>When people ask about their results in chat, counts and totals are also computed by code.</li>
+                  <li>A parser reads messy JSON, tables and CSV inside text. I checked it against 336,000 exported step outputs with 0 errors.</li>
+                </ul>
               </div>
-            </details>
+              <div>
+                <h4>Agents and models</h4>
+                <ul class="did">
+                  <li>It runs on OpenAI, Anthropic, Google, Perplexity and DeepSeek models, or on the customer's own API key. Requests are routed to balance quality, speed and cost.</li>
+                  <li>Agents stream their progress live while they put a workflow together.</li>
+                  <li>I moved the agents to Pydantic AI, which shrank the main agent module from 1,255 lines to 395.</li>
+                </ul>
+                <h4>Reliability</h4>
+                <ul class="did">
+                  <li>Cached tokens, images and failed runs are metered at what they actually cost.</li>
+                  <li>The service has 1,300+ automated tests.</li>
+                </ul>
+              </div>
             </div>
           </article>
 
@@ -420,13 +417,18 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
               <p class="meta">Open source, since 2024</p>
             </div>
             <div>
-              <p>My agents run on LlamaIndex, a Python framework for LLM apps. When something in it breaks, I send the fix upstream. Ten of my pull requests have been merged, nine in llama_index and one in llama-agents. These are five of them, and <a class="link" href="https://github.com/search?q=org%3Arun-llama+author%3Aupchunk+is%3Amerged&amp;type=pullrequests" target="_blank" rel="noopener">the rest are on GitHub</a>.</p>
+              <p>My agents run on LlamaIndex, a Python framework for LLM apps. When something in it breaks, I send the fix upstream. These ten pull requests have been merged, and you can <a class="link" href="https://github.com/search?q=org%3Arun-llama+author%3Aupchunk+is%3Amerged&amp;type=pullrequests" target="_blank" rel="noopener">read them on GitHub</a>.</p>
               <table class="tbl">
+                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/21065" target="_blank" rel="noopener">#21065</a></th><td>Added support for the Mini and Nano variants of GPT 5.4</td></tr>
+                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama-agents/pull/200" target="_blank" rel="noopener">agents #200</a></th><td>Fixed task removal when the task has already gone</td></tr>
                 <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/19413" target="_blank" rel="noopener">#19413</a></th><td>Agents now stop when a tool returns its answer directly</td></tr>
                 <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/19022" target="_blank" rel="noopener">#19022</a></th><td>Made the Perplexity integration more robust</td></tr>
+                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/19007" target="_blank" rel="noopener">#19007</a></th><td>Fixed bugs in the Perplexity integration</td></tr>
                 <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/18387" target="_blank" rel="noopener">#18387</a></th><td>Replaced a discontinued code-parsing dependency</td></tr>
+                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/17818" target="_blank" rel="noopener">#17818</a></th><td>Added support for the Claude 3.5 Haiku model name</td></tr>
+                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/17587" target="_blank" rel="noopener">#17587</a></th><td>Replaced the old Pinecone client with the current package</td></tr>
                 <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/17556" target="_blank" rel="noopener">#17556</a></th><td>Fixed OpenAI requests failing on empty message content</td></tr>
-                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama-agents/pull/200" target="_blank" rel="noopener">agents #200</a></th><td>Fixed task removal when the task has already gone</td></tr>
+                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/15121" target="_blank" rel="noopener">#15121</a></th><td>Fixed a Pinecone package downgrade</td></tr>
               </table>
               <p class="built">I also publish <a class="link" href="https://pypi.org/project/word-counter-upchunk/" target="_blank" rel="noopener">word-counter-upchunk</a> on PyPI, a replacement for a discontinued package.</p>
             </div>
@@ -464,6 +466,7 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
                     <li>The services are separate Python microservices, and each one uses the LLMs and embedding models that suit it.</li>
                     <li>The savings came from semantic caching, prompt caching, cached tool outputs and tighter context and memory management.</li>
                     <li>I added PII scrubbing, protection against prompt injection, and moderation.</li>
+                    <li>PDF, Word and PowerPoint files are parsed on AWS Lambda. Image search uses Google Cloud Vision, and an LLM ranks what it finds.</li>
                     <li>I reworked CI/CD, and builds now take half the time.</li>
                   </ul>
                   <p class="built">Built with Python, FastAPI, OpenAI, Anthropic, Google GenAI and Voyage AI.</p>
@@ -476,7 +479,7 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
               <div class="case-body">
                 <div>
                   <h4>How it works</h4>
-                  <p>ESP32, Arduino and Orange Pi devices talk to a Django REST backend over HTTP and MQTT. Celery workers and a scheduler handle background jobs, RabbitMQ is the queue, and the data sits in PostgreSQL, MongoDB and Redis. I built this backend alone.</p>
+                  <p>ESP32, Arduino and Orange Pi devices talk to a Django REST backend over HTTP and MQTT. Celery workers and a scheduler handle background jobs, RabbitMQ is the queue, and the data sits in PostgreSQL, MongoDB and Redis. I wrote every commit of the backend and the web app.</p>
                 </div>
                 <div>
                   <h4>What changed</h4>
@@ -500,7 +503,7 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
                 </div>
                 <div>
                   <h4>My part</h4>
-                  <p>I compared ways to crawl and parse whole sites, PDFs included, and weighed quality against complexity. Then I connected scraping and browser automation to our agent workflows.</p>
+                  <p>I compared ways to crawl and parse whole sites, PDFs included, and weighed quality against complexity. Then I connected scraping and browser automation to our agent workflows. In the scraper itself, an LLM writes the selectors for a page live, and improves them when the user gives feedback. I wrote more than 90% of its commits.</p>
                   <p class="built">Built with Python and Playwright.</p>
                 </div>
               </div>
@@ -528,7 +531,7 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
                 <div>
                   <ul class="did">
                     <li>I developed and maintained the CrawlerHub Web API in React and Django.</li>
-                    <li>I was the main developer of the Apache Airflow pipelines for IMP6, from crawling to language analysis.</li>
+                    <li>I was the main developer of the Apache Airflow pipelines for IMP6, from crawling to language analysis, with 219 of 245 commits.</li>
                     <li>I worked on the Django and Celery backend of Social Risk.</li>
                     <li>I doubled the capabilities of a data-visualization tool and improved its UX and performance.</li>
                   </ul>
@@ -696,6 +699,6 @@ h2{font-size:clamp(1.75rem,1.15rem + 1.9vw,2.6rem);line-height:1.1;font-weight:7
     <div class="wrap"><p>© <span id="year">2026</span> Habibul Rahman Qalbi, Surabaya, Indonesia</p></div>
   </footer>
 
-  <script src="main.js?v=20261227" defer></script>
+  <script src="main.js?v=20261228" defer></script>
 </body>
 </html>
