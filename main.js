@@ -42,7 +42,7 @@
   const stop = () => { clearInterval(timer); timer = 0; play.textContent = 'Play'; };
   const start = () => {
     if (step === steps.length) show(1);
-    timer = setInterval(() => { show(step + 1); if (step === steps.length) stop(); }, 1500);
+    timer = setInterval(() => { show(step + 1); if (step === steps.length) stop(); }, 700);
     play.textContent = 'Pause';
   };
   steps.forEach((b, i) => b.addEventListener('click', () => { stop(); show(i + 1); }));

@@ -165,9 +165,10 @@ h2{font-size:clamp(1.9rem,1.3rem + 2vw,3rem);line-height:1.05;font-weight:680;le
 h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
 .chapter h3{font-size:clamp(1.6rem,1.25rem + 1vw,2.125rem);line-height:1.1;letter-spacing:-.028em;text-wrap:balance}
 .meta{color:var(--mut);margin-top:8px}
-.chapter>div+div,.chapter>details{grid-column:2}
-.chapter summary{width:fit-content;margin-top:12px;padding:8px 0;color:var(--mut);cursor:pointer;transition:color .2s}
-.chapter summary:hover{color:var(--ink)}
+.meta b{color:var(--ink);font-weight:550}
+.chapter>div+div{grid-column:2}
+summary{width:fit-content;margin-top:12px;padding:8px 0;color:var(--mut);cursor:pointer;transition:color .2s}
+summary:hover{color:var(--ink)}
 .chapter p+p{margin-top:14px}
 .chapter .intro{font-size:clamp(1.125rem,1rem + .4vw,1.25rem);line-height:1.5;letter-spacing:-.006em}
 .built{margin-top:16px;color:var(--mut)}
@@ -180,6 +181,11 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
 .did li::marker{color:var(--before)}
 .case-body p,.case-body li{max-width:42em}
 .cite{font-size:.9375rem;color:var(--mut);margin-top:28px}
+
+/* Smaller projects, two to a row */
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));column-gap:var(--gap)}
+.brief{padding:36px 0;border-top:1px solid var(--rule)}
+.brief .intro{margin-top:16px}
 
 /* TAM AI is the main project, so it gets the full width and its own ground */
 .band{--bg:#f0f2f5;--rule:#d5d9df;padding:clamp(48px,6vw,88px) 0;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
@@ -268,7 +274,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
   .chapter{row-gap:20px}
   .chapter>div:first-child,.split>h2{position:static}
   .chapter>div:first-child{grid-row:auto}
-  .chapter>div+div,.chapter>details,.result dd{grid-column:1}
+  .chapter>div+div,.result dd{grid-column:1}
   .result{row-gap:2px}
   .result dt{grid-row:auto;margin-bottom:8px}
 }
@@ -305,7 +311,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
     <div class="wrap">
       <a href="#top" class="me">Habibul Rahman Qalbi</a>
       <nav class="nav" id="navLinks" aria-label="Main">
-        <a href="#projects">Work</a>
+        <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#work-with-me">Work with me</a>
@@ -334,7 +340,8 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
           <p class="lead">I'm the only AI engineer in a team of seven, and 10 of my pull requests are merged into <a class="link" href="#open-source">LlamaIndex</a>, a widely used framework for LLM apps.</p>
           <div class="cta">
             <a class="btn primary" href="mailto:habi6799@gmail.com?subject=Interview%20request%20for%20Habi">Email me about a role</a>
-            <a class="btn ghost" href="Habibul_Rahman_Qalbi_CV.pdf" download>Download CV</a>
+            <a class="btn ghost" href="#projects">See my work</a>
+            <a class="link" href="Habibul_Rahman_Qalbi_CV.pdf" download>Download CV</a>
             <a class="link" href="https://www.linkedin.com/in/upchunk" target="_blank" rel="noopener">LinkedIn</a>
             <a class="link" href="https://github.com/upchunk" target="_blank" rel="noopener">GitHub</a>
           </div>
@@ -365,7 +372,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
     <!-- PROJECTS -->
     <section id="projects" class="section">
       <div class="wrap">
-        <h2>Work</h2>
+        <h2>Projects</h2>
 
         <div class="chapters">
           <article id="tam">
@@ -373,13 +380,13 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
               <div class="split">
                 <div>
                   <h3>TAM AI</h3>
-                  <p class="meta">Growise, since September 2025</p>
+                  <p class="meta"><b>Main engineer of the AI service</b><br />Growise, since September 2025</p>
                 </div>
                 <div>
                   <p class="intro">Export sales teams describe who they want to sell to. Agents then look for the companies, the people who make the decision there, and their email addresses.</p>
-                  <p>I designed the AI service and wrote 99% of its commits. It has one chat agent and separate agents for discovery, enrichment, monitoring and email. LLMs do the reasoning, a decision model screens the results, and embedding search with a reranker covers the companies we already have.</p>
-                  <p class="built">Built with Python, FastAPI, LlamaIndex, Pydantic AI, MongoDB, Pinecone, Voyage AI and Logfire. <a class="link" href="https://growise.io/en/" target="_blank" rel="noopener">Product site</a></p>
-                  <p>Customers include Advantech and Digiwin. In Growise's own <a class="link" href="https://growise.io/en/customers/" target="_blank" rel="noopener">customer stories</a>, one search gave Advantech 142 valid email addresses, and Polaris signed three new customers.</p>
+                  <p>I designed the AI service. It has one chat agent and separate agents for discovery, enrichment, monitoring and email. LLMs do the reasoning, a decision model screens the results, and embedding search with a reranker covers the companies we already have.</p>
+                  <p class="built">Built with Python, FastAPI, LlamaIndex, Pydantic AI, MongoDB, Pinecone, Voyage AI and Logfire. TAM AI is part of the <a class="link" href="https://growise.io/en/" target="_blank" rel="noopener">Growise</a> product suite.</p>
+                  <p>Customers include Advantech and Digiwin. In Growise's own <a class="link" href="https://growise.io/en/customers/" target="_blank" rel="noopener">customer stories</a>, one search gave Advantech 142 valid email addresses, and Polaris signed three new customers after Growise filled in missing details from its trade show cards.</p>
                 </div>
               </div>
               <div class="demo" id="demo">
@@ -449,10 +456,10 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
           <article class="chapter" id="workflow">
             <div>
               <h3>AI Workflow</h3>
-              <p class="meta">Growise, since January 2025</p>
+              <p class="meta"><b>Main engineer of the AI service</b><br />Growise, since January 2025</p>
             </div>
             <div>
-              <p class="intro">Business teams turn repeated work into a workflow they can run again. An agent puts it together from ready-made actions, and people can chat with the results, chart them or have them fact-checked. I'm the main engineer on its AI service and wrote 99% of its commits.</p>
+              <p class="intro">Business teams turn repeated work into a workflow they can run again. An agent puts it together from ready-made actions, and people can chat with the results, chart them or have them fact-checked.</p>
               <p class="built">Built with Python, FastAPI, Pydantic AI, WebSockets, Pinecone, MongoDB and Polars.</p>
             </div>
             <div class="case-body" id="cs-workflow">
@@ -482,7 +489,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
           <article class="chapter" id="open-source">
             <div>
               <h3>LlamaIndex</h3>
-              <p class="meta">Open source, since 2024</p>
+              <p class="meta"><b>Contributor</b><br />Open source, since 2024</p>
             </div>
             <div>
               <p class="intro">I build on LlamaIndex, a widely used Python framework for LLM apps. When something in it breaks, I send the fix upstream. Ten of my pull requests have been merged, including the ones below, and you can <a class="link" href="https://github.com/search?q=org%3Arun-llama+author%3Aupchunk+is%3Amerged&amp;type=pullrequests" target="_blank" rel="noopener">read them on GitHub</a>.</p>
@@ -497,10 +504,11 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
             </div>
           </article>
 
-          <article class="chapter" id="cs-rag">
+          <div class="more">
+          <article class="brief" id="cs-rag">
             <div>
               <h3>Multi-LLM RAG Modules</h3>
-              <p class="meta">Growise, 2023&nbsp;–&nbsp;present</p>
+              <p class="meta"><b>AI engineer</b><br />Growise, 2023&nbsp;–&nbsp;present</p>
             </div>
             <div>
               <p class="intro">Reusable modules that let AI products answer questions from customer data, with each user's data kept apart.</p>
@@ -524,10 +532,10 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
             </details>
           </article>
 
-          <article class="chapter" id="cs-applied">
+          <article class="brief" id="cs-applied">
             <div>
               <h3>Applied AI Services</h3>
-              <p class="meta">Growise, 2023&nbsp;–&nbsp;present</p>
+              <p class="meta"><b>AI engineer</b><br />Growise, 2023&nbsp;–&nbsp;present</p>
             </div>
             <div>
               <p class="intro">Document generation, assistants, transcription and image search for enterprise customers including Advantech. After a 2024 rework, the document writer finished 15 to 20 sections in under 2 minutes.</p>
@@ -546,10 +554,10 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
             </details>
           </article>
 
-          <article class="chapter" id="cs-scraper">
+          <article class="brief" id="cs-scraper">
             <div>
               <h3>Scraper AI</h3>
-              <p class="meta">Growise, 2025&nbsp;–&nbsp;present</p>
+              <p class="meta"><b>Main developer</b><br />Growise, 2025&nbsp;–&nbsp;present</p>
             </div>
             <div>
               <p class="intro">A tool that lets people who do not code extract data from websites, and gives AI agents clean text to work with.</p>
@@ -564,16 +572,16 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
               </div>
               <div>
                 <h4>My part</h4>
-                <p>I wrote more than 90% of its commits. An LLM works out how to read each page, and refines this when the user gives feedback. I also connected it to our agent workflows.</p>
+                <p>An LLM works out how to read each page, and refines this when the user gives feedback. I also connected it to our agent workflows.</p>
               </div>
             </div>
             </details>
           </article>
 
-          <article class="chapter" id="cs-iot">
+          <article class="brief" id="cs-iot">
             <div>
               <h3>IoT Platform &amp; Site Monitoring</h3>
-              <p class="meta">PT Mandiri International Technology, 2023&nbsp;–&nbsp;2024</p>
+              <p class="meta"><b>Only developer of the backend and web app</b><br />PT Mandiri International Technology, 2023&nbsp;–&nbsp;2024</p>
             </div>
             <div>
               <p class="intro">A mobile-friendly web app and the Django backend behind connected devices. Alerts reach people by email and Telegram, with a snapshot and a video.</p>
@@ -584,7 +592,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
             <div class="case-body">
               <div>
                 <h4>How it works</h4>
-                <p>ESP32, Arduino and Orange Pi devices talk to a Django REST backend over HTTP and MQTT. Celery workers and a scheduler handle background jobs, RabbitMQ is the queue, and the data sits in PostgreSQL, MongoDB and Redis. I wrote every commit of the backend and the web app.</p>
+                <p>ESP32, Arduino and Orange Pi devices talk to a Django REST backend over HTTP and MQTT. Celery workers and a scheduler handle background jobs, RabbitMQ is the queue, and the data sits in PostgreSQL, MongoDB and Redis.</p>
               </div>
               <div>
                 <h4>What I added</h4>
@@ -598,10 +606,10 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
             </details>
           </article>
 
-          <article class="chapter" id="cs-3dvt">
+          <article class="brief" id="cs-3dvt">
             <div>
               <h3>3DVT: Ultrasound Vein Segmentation</h3>
-              <p class="meta">ITS, 2022</p>
+              <p class="meta"><b>Web and backend developer</b><br />ITS, 2022</p>
             </div>
             <div>
               <p class="intro">A prototype for research on Deep Vein Thrombosis (blood clots in deep veins). It marks veins in ultrasound images and shows them in 3D.</p>
@@ -621,10 +629,10 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
             </details>
           </article>
 
-          <article class="chapter" id="cs-lndata">
+          <article class="brief" id="cs-lndata">
             <div>
               <h3>Social Media Data Platforms</h3>
-              <p class="meta">LnData, 2022&nbsp;–&nbsp;2023</p>
+              <p class="meta"><b>Main developer of the data pipelines</b><br />LnData, 2022&nbsp;–&nbsp;2023</p>
             </div>
             <div>
               <p class="intro">Three products that collect and analyze social-media data.</p>
@@ -635,7 +643,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
             <div class="case-body">
               <div>
                 <ul class="did">
-                  <li>I was the main developer of the Apache Airflow pipelines that collect posts and analyze their language, with 219 of 245 commits.</li>
+                  <li>I was the main developer of the Apache Airflow pipelines that collect posts and analyze their language.</li>
                   <li>I built features for two other products in React and Django, and made a data-visualization tool faster and easier to use.</li>
                 </ul>
               </div>
@@ -643,10 +651,10 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
             </details>
           </article>
 
-          <article class="chapter" id="cs-thesis">
+          <article class="brief" id="cs-thesis">
             <div>
               <h3>Handwashing Motion Classification (published paper)</h3>
-              <p class="meta">Jurnal Teknik ITS, 2021</p>
+              <p class="meta"><b>Lead author</b><br />Jurnal Teknik ITS, 2021</p>
             </div>
             <div>
               <p class="intro">My thesis: a CNN that recognizes 12 handwashing steps on video.</p>
@@ -677,6 +685,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
             </div>
             </details>
           </article>
+          </div>
         </div>
       </div>
     </section>
@@ -693,7 +702,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
               <h3>AI Engineer</h3>
               <p class="org">Airconcur, maker of Growise, Taipei, Taiwan, remote</p>
               <p>I joined as a freelance AI Module Developer and was hired full-time in May 2024.</p>
-              <p>I build <a class="link" href="#tam">TAM AI</a>, <a class="link" href="#workflow">AI Workflow</a>, <a class="link" href="#cs-rag">RAG modules</a>, <a class="link" href="#cs-scraper">Scraper AI</a> and <a class="link" href="#cs-applied">AI services</a> for enterprise customers. More than 700 of my pull requests have been merged.</p>
+              <p>I build <a class="link" href="#tam">TAM AI</a>, <a class="link" href="#workflow">AI Workflow</a>, <a class="link" href="#cs-rag">RAG modules</a>, <a class="link" href="#cs-scraper">Scraper AI</a> and <a class="link" href="#cs-applied">AI services</a> for enterprise customers.</p>
             </div>
           </li>
           <li>
@@ -757,7 +766,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
           <div>
             <h3>Working with a team</h3>
             <p>I'm the only AI engineer in a team of seven, with full stack, backend, frontend and QA engineers, a PM and the CEO. I check my changes with automated tests and evals, and then our QA engineer runs integration tests.</p>
-            <p>In 2026 I wrote more than 90 task tickets for teammates. I also documented the whole TAM AI API so other teams can build on it, and wrote the test plan for a production release.</p>
+            <p>I write task tickets for teammates. I also documented the whole TAM AI API so other teams can build on it, and wrote the test plan for a production release.</p>
             <p>I also take cost figures to the company owner, and we agree on what to cut.</p>
           </div>
         </div>
@@ -775,7 +784,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
             <tr><th scope="row">Full-time or contract</th><td>AI engineer, backend engineer or full stack developer. In Indonesia I can also work hybrid or on-site.<br /><a class="link" href="mailto:habi6799@gmail.com?subject=Job%20opportunity%20for%20Habi">Email me about a role</a></td></tr>
             <tr><th scope="row">Location and visa</th><td>Remote with flexible hours (UTC+7), or relocation to Germany, the UAE, New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the US. I need visa sponsorship to relocate.</td></tr>
             <tr><th scope="row">Notice and languages</th><td>My notice period is one month. I speak Indonesian, and I work in English every day, including meetings with my CEO and PM.</td></tr>
-            <tr><th scope="row">Freelance projects</th><td>Backend APIs, web apps and AI tools, such as research agents, chatbots over your documents, data extraction from websites and PDFs, or automated reports. My employer allows side projects.<br /><a class="link" href="mailto:habi6799@gmail.com?subject=Project%20inquiry">Email me about a project</a></td></tr>
+            <tr><th scope="row">Freelance projects</th><td>Backend APIs, web apps and AI tools, such as research agents, chatbots over your documents, data extraction from websites and PDFs, or automated reports. My employer allows side projects. To start, tell me the problem, the data or systems involved, and your deadline.<br /><a class="link" href="mailto:habi6799@gmail.com?subject=Project%20inquiry">Email me about a project</a></td></tr>
             <tr><th scope="row">Building something together</th><td>I'm open to joining a founder as a technical partner, or helping with a community or open-source project.<br /><a class="link" href="mailto:habi6799@gmail.com?subject=Let's%20build%20together">Email me about an idea</a></td></tr>
           </tbody>
         </table>
@@ -789,7 +798,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
         <h2>Contact</h2>
         <div>
           <p class="lead">Write a few lines about the role or project and I'll reply by email.</p>
-          <span class="mail-addr">habi6799@gmail.com</span>
+          <a class="mail-addr" href="mailto:habi6799@gmail.com">habi6799@gmail.com</a>
           <div class="mail-actions">
             <button class="btn primary small copy-email" type="button" data-email="habi6799@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> <span>Copy email</span></button>
             <a class="btn ghost small" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=habi6799@gmail.com" target="_blank" rel="noopener">Open in Gmail <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
@@ -806,6 +815,6 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
     <div class="wrap"><p>© <span id="year">2026</span> Habibul Rahman Qalbi, Surabaya, Indonesia</p></div>
   </footer>
 
-  <script src="main.js?v=20261230" defer></script>
+  <script src="main.js?v=20261231" defer></script>
 </body>
 </html>
