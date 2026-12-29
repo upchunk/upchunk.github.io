@@ -7,7 +7,7 @@
 - Work mode: remote worldwide (UTC+7, flexible hours); hybrid or on-site in Indonesia; open to relocate to Germany, the United Arab Emirates, New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the United States, with visa sponsorship
 - Notice period: one month
 - Languages: English (used every day at work, including meetings with the CEO and PM), Indonesian
-- Contact: [contact section of the portfolio](https://upchunk.github.io/#contact)
+- Contact: [contact section of the portfolio](https://habibulrahman.com/#contact)
 
 **Measured results**
 
@@ -59,8 +59,8 @@ Except for the customer stories, figures are Habi's own measurements from evals,
 
 ## Links
 
-- [Portfolio](https://upchunk.github.io/): projects and results
-- [CV (PDF)](https://upchunk.github.io/Habibul_Rahman_Qalbi_CV.pdf): two pages
+- [Portfolio](https://habibulrahman.com/): projects and results
+- [CV (PDF)](https://habibulrahman.com/Habibul_Rahman_Qalbi_CV.pdf): two pages
 - [LinkedIn](https://www.linkedin.com/in/upchunk): professional profile
 - [GitHub](https://github.com/upchunk): code and contributions
 - [Merged LlamaIndex pull requests](https://github.com/search?q=org%3Arun-llama+author%3Aupchunk+is%3Amerged&type=pullrequests): public record

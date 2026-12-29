@@ -2,17 +2,18 @@
 
 Personal portfolio of **Habibul Rahman Qalbi (Habi)**, AI Engineer based in Surabaya, Indonesia.
 
-Live: https://upchunk.github.io
+Live: https://habibulrahman.com
 
 ## Stack
 
-Plain HTML, CSS and vanilla JavaScript. No build step, so GitHub Pages serves it directly.
+Plain HTML, CSS and vanilla JavaScript. No build step. Cloudflare Workers serves it on every push to `main`; upchunk.github.io forwards there.
 
 ```
 index.html        # content + inlined CSS (light/dark theme, layout)
 main.js           # theme toggle, menu, copy email, video, agent demo
 og.png            # social preview image (LinkedIn, WhatsApp, X)
 fonts/            # self-hosted Schibsted Grotesk (OFL)
+wrangler.jsonc, .assetsignore  # Cloudflare settings, and files kept off the site
 robots.txt, sitemap.xml  # search engine indexing
 llms.txt          # plain-text profile for AI assistants; keep its facts in step with index.html and cv.html
 1ef2b5ebecb7cdd5c963114688a5147e.txt  # IndexNow key
@@ -37,7 +38,7 @@ Check the result reads cleanly as plain text (what an ATS sees) with `pdftotext 
 Update `lastmod` in `sitemap.xml`, push, then ping IndexNow (Bing, which also feeds DuckDuckGo):
 
 ```
-curl "https://api.indexnow.org/indexnow?url=https://upchunk.github.io/&key=1ef2b5ebecb7cdd5c963114688a5147e"
+curl "https://api.indexnow.org/indexnow?url=https://habibulrahman.com/&key=1ef2b5ebecb7cdd5c963114688a5147e"
 ```
 
 ## Confidentiality

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://upchunk.github.io/sitemap.xml
+Sitemap: https://habibulrahman.com/sitemap.xml
