@@ -58,6 +58,12 @@
     }, { threshold: 1 }).observe(demo.querySelector('.steps'));
   }
 
+  // The long lists are folded on phones and always open on wider screens
+  const phone = matchMedia('(max-width: 900px)');
+  const fold = () => document.querySelectorAll('.fold').forEach((d) => { d.open = !phone.matches; });
+  fold();
+  phone.addEventListener('change', fold);
+
   // YouTube facade: load the player only when clicked
   document.querySelectorAll('.yt').forEach((box) => {
     box.querySelector('.yt-play').addEventListener('click', () => {

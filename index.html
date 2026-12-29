@@ -166,7 +166,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
 .chapter h3{font-size:clamp(1.6rem,1.25rem + 1vw,2.125rem);line-height:1.1;letter-spacing:-.028em;text-wrap:balance}
 .meta{color:var(--mut);margin-top:8px}
 .meta b{color:var(--ink);font-weight:550}
-.chapter>div+div{grid-column:2}
+.chapter>div+div,.chapter>details{grid-column:2}
 summary{width:fit-content;margin-top:12px;padding:8px 0;color:var(--mut);cursor:pointer;transition:color .2s}
 summary:hover{color:var(--ink)}
 .chapter p+p{margin-top:14px}
@@ -262,6 +262,7 @@ summary:hover{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:10px 18px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:.9375rem;font-weight:600;transition:opacity .25s,transform .25s var(--ease);z-index:300}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+@media (min-width:901px){.fold>summary{display:none}}
 @media (max-width:900px){
   :root{--cols:minmax(0,1fr)}
   .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:0 clamp(20px,5vw,56px) 16px;background:var(--bg);border-bottom:1px solid var(--rule);max-height:calc(100dvh - 73px);overflow-y:auto}
@@ -274,7 +275,7 @@ summary:hover{color:var(--ink)}
   .chapter{row-gap:20px}
   .chapter>div:first-child,.split>h2{position:static}
   .chapter>div:first-child{grid-row:auto}
-  .chapter>div+div,.result dd{grid-column:1}
+  .chapter>div+div,.chapter>details,.result dd{grid-column:1}
   .result{row-gap:2px}
   .result dt{grid-row:auto;margin-bottom:8px}
 }
@@ -363,7 +364,7 @@ summary:hover{color:var(--ink)}
         <dl class="results">
           <div class="result"><dt>AI agents take 42% less time and cost 27% less, with more correct answers.<small>TAM AI, 18 test runs: all 18 correct, up from 16</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>19 min</span></dd><dd class="after" style="--w:0.583;--from:1.715"><span><span class="vh">After: </span>11 min</span></dd></div>
           <div class="result"><dt>Search finds 98% of the right companies in our own data, up from 82%.<small>TAM AI, 12 labeled searches</small></dt><dd style="--w:0.82"><span><span class="vh">Before: </span>82%</span></dd><dd class="after" style="--w:0.98;--from:0.837"><span><span class="vh">After: </span>98%</span></dd></div>
-          <div class="result"><dt>The AI understands 93% of requests to change a map of possible buyers, up from 24%.<small>TAM AI, 41 labeled requests in five languages</small></dt><dd style="--w:0.244"><span><span class="vh">Before: </span>10 of 41</span></dd><dd class="after" style="--w:0.927;--from:0.263"><span><span class="vh">After: </span>38 of 41</span></dd></div>
+          <div class="result"><dt>A chart is ready in 5 seconds or less, down from 47.<small>AI Workflow, one 3.5 MB dataset</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>47 s</span></dd><dd class="after" style="--w:0.106;--from:9.4"><span><span class="vh">After: </span>3–5 s</span></dd></div>
         </dl>
         <p class="note">These numbers come from tests, so results in production can differ. The 18 runs are six test cases for agents that do a single job, three times each, checked against the expected result.</p>
       </div>
@@ -423,6 +424,8 @@ summary:hover{color:var(--ink)}
             </div>
             </div>
             <div class="tam-more">
+            <details class="fold" open>
+            <summary>More about TAM AI</summary>
             <div class="case-body" id="cs-tam">
               <div>
                 <h4>Cost and speed</h4>
@@ -437,6 +440,7 @@ summary:hover{color:var(--ink)}
                 <ul class="did">
                   <li>The same company or person can come from several providers. The service recognizes them and stores each one once.</li>
                   <li>Search over the companies we already have now finds more of the right ones, and hands the agent a third fewer results to check. The agent then picks the final list.</li>
+                  <li>Users can ask to change a map of possible buyers. In a test in five languages, the AI now understands 38 of 41 requests, up from 10.</li>
                   <li>Saving a batch of new companies is four times faster in a benchmark with a simulated database delay.</li>
                 </ul>
               </div>
@@ -450,6 +454,7 @@ summary:hover{color:var(--ink)}
                 </ul>
               </div>
             </div>
+            </details>
             </div>
           </article>
 
@@ -462,6 +467,8 @@ summary:hover{color:var(--ink)}
               <p class="intro">Business teams turn repeated work into a workflow they can run again. An agent puts it together from ready-made actions, and people can chat with the results, chart them or have them fact-checked.</p>
               <p class="built">Built with Python, FastAPI, Pydantic AI, WebSockets, MongoDB and Polars.</p>
             </div>
+            <details class="fold" open>
+            <summary>More about AI Workflow</summary>
             <div class="case-body" id="cs-workflow">
               <div>
                 <h4>Data and charts</h4>
@@ -484,6 +491,7 @@ summary:hover{color:var(--ink)}
                 </ul>
               </div>
             </div>
+            </details>
           </article>
 
           <article class="chapter" id="open-source">
@@ -511,7 +519,7 @@ summary:hover{color:var(--ink)}
               <p class="meta"><b>AI engineer</b><br />Growise, 2023&nbsp;–&nbsp;present</p>
             </div>
             <div>
-              <p class="intro">Reusable modules that let AI products answer questions from customer data, with each user's data kept apart.</p>
+              <p class="intro">Reusable modules that let AI products answer questions from customer data, with each user's data kept apart. In 2024 I cut answers that need sources in several languages from over 90 seconds to 30–45 seconds.</p>
               <p class="built">Built with Python, LlamaIndex, LangChain, ChromaDB, MongoDB and Docker.</p>
             </div>
             <details>
@@ -519,7 +527,7 @@ summary:hover{color:var(--ink)}
             <div class="case-body">
               <div>
                 <h4>What made it faster</h4>
-                <p>The first version waited for one search to finish before it started the next. In 2024 I made them run at the same time, which cut answers that need sources in several languages from over 90 s to 30–45 s. Then I merged documents, scraped pages and transcripts into one search with a single LLM call, which made those queries about 30% faster with half the tokens.</p>
+                <p>The first version waited for one search to finish before it started the next. I made them run at the same time. Then I merged documents, scraped pages and transcripts into one search with a single LLM call, which made those queries about 30% faster with half the tokens.</p>
               </div>
               <div>
                 <h4>What I built</h4>
@@ -635,20 +643,9 @@ summary:hover{color:var(--ink)}
               <p class="meta"><b>Main developer of the data pipelines</b><br />LnData, 2022&nbsp;–&nbsp;2023</p>
             </div>
             <div>
-              <p class="intro">Three products that collect and analyze social-media data.</p>
+              <p class="intro">Three products that collect and analyze social-media data. I built most of the pipelines that collect posts and analyze their language. I also built React and Django features for the other two products, and made a data-visualization tool faster and easier to use.</p>
               <p class="built">Built with React, Django, Celery, Apache Airflow, Redis and SQL.</p>
             </div>
-            <details>
-              <summary>More about this project</summary>
-            <div class="case-body">
-              <div>
-                <ul class="did">
-                  <li>I was the main developer of the Apache Airflow pipelines that collect posts and analyze their language.</li>
-                  <li>I built features for two other products in React and Django, and made a data-visualization tool faster and easier to use.</li>
-                </ul>
-              </div>
-            </div>
-            </details>
           </article>
 
           <article class="brief" id="cs-thesis">
@@ -815,6 +812,6 @@ summary:hover{color:var(--ink)}
     <div class="wrap"><p>© <span id="year">2026</span> Habibul Rahman Qalbi, Surabaya, Indonesia</p></div>
   </footer>
 
-  <script src="main.js?v=20261231" defer></script>
+  <script src="main.js?v=20261231b" defer></script>
 </body>
 </html>
