@@ -133,6 +133,11 @@
     const ok = await copyText(btn.dataset.email);
     showToast(ok ? 'Email copied: ' + btn.dataset.email : btn.dataset.email);
   }));
+  // Many visitors have no email app, so a mailto link alone can do nothing. Copy the address too.
+  document.querySelectorAll('a[href^="mailto:"]').forEach((a) => a.addEventListener('click', async () => {
+    const email = a.pathname;
+    showToast(await copyText(email) ? 'Email copied: ' + email : email);
+  }));
 
   // Active nav link: the last section whose top has passed 40% of the screen.
   // The last section is too short to get there, so it wins at the bottom of the page.
