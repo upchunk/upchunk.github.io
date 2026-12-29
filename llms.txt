@@ -13,7 +13,7 @@
 
 Except for the customer stories, figures are Habi's own measurements from evals, benchmarks and production traces. The scope of each one is stated.
 
-- TAM AI, customers: include Advantech and Digiwin. In [customer stories published by Growise](https://growise.io/en/customers/), one search gave Advantech 142 valid email addresses, and Polaris signed three new customers
+- TAM AI, customers: include Advantech and Digiwin. In [customer stories published by Growise](https://growise.io/en/customers/), one search gave Advantech 142 valid email addresses, and Polaris signed three new customers after Growise filled in missing details from its trade show cards
 - TAM AI, production traces: removed one step that took 70% of lookup time without adding results
 - TAM AI, single-shot agents: 42% less run time and 27% lower cost, while correct runs rose from 16 to 18 of 18 (six test cases, three runs each)
 - TAM AI, long chats: prompt 49% smaller (89,024 to 45,223 tokens), with 21 of 21 eval checks passing before and after
