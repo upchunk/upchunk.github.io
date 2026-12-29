@@ -165,7 +165,9 @@ h2{font-size:clamp(1.9rem,1.3rem + 2vw,3rem);line-height:1.05;font-weight:680;le
 h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
 .chapter h3{font-size:clamp(1.6rem,1.25rem + 1vw,2.125rem);line-height:1.1;letter-spacing:-.028em;text-wrap:balance}
 .meta{color:var(--mut);margin-top:8px}
-.chapter>div+div{grid-column:2}
+.chapter>div+div,.chapter>details{grid-column:2}
+.chapter summary{width:fit-content;margin-top:12px;padding:8px 0;color:var(--mut);cursor:pointer;transition:color .2s}
+.chapter summary:hover{color:var(--ink)}
 .chapter p+p{margin-top:14px}
 .chapter .intro{font-size:clamp(1.125rem,1rem + .4vw,1.25rem);line-height:1.5;letter-spacing:-.006em}
 .built{margin-top:16px;color:var(--mut)}
@@ -266,7 +268,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
   .chapter{row-gap:20px}
   .chapter>div:first-child,.split>h2{position:static}
   .chapter>div:first-child{grid-row:auto}
-  .chapter>div+div,.result dd{grid-column:1}
+  .chapter>div+div,.chapter>details,.result dd{grid-column:1}
   .result{row-gap:2px}
   .result dt{grid-row:auto;margin-bottom:8px}
 }
@@ -303,9 +305,9 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
     <div class="wrap">
       <a href="#top" class="me">Habibul Rahman Qalbi</a>
       <nav class="nav" id="navLinks" aria-label="Main">
+        <a href="#projects">Work</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
-        <a href="#projects">Work</a>
         <a href="#work-with-me">Work with me</a>
         <a href="#contact">Contact</a>
         <a href="Habibul_Rahman_Qalbi_CV.pdf" download>CV</a>
@@ -328,8 +330,8 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
       <div class="wrap hero-body">
         <div>
           <h1>I build AI agents and the backends behind them.</h1>
-          <p class="lead">I'm Habibul Rahman Qalbi, Habi for short. I'm an AI engineer and Python backend engineer in Surabaya, Indonesia, with <span class="yrs">4</span>+ years of experience, and I've worked remotely since 2023 for Airconcur, the Taipei company behind the Growise products.</p>
-          <p class="lead">Most of my time goes into TAM AI, a platform that finds buyers for companies that export. Its customers include Advantech and Digiwin. Earlier, I built an IoT platform, medical imaging software for research, and social-media data pipelines.</p>
+          <p class="lead">I'm Habi, an AI and Python backend engineer in Surabaya, Indonesia, with <span class="yrs">4</span>+ years of experience. I designed and built the AI service behind TAM AI, which finds buyers for exporters such as Advantech.</p>
+          <p class="lead">I'm the only AI engineer in a team of seven, and 10 of my pull requests are merged into <a class="link" href="#open-source">LlamaIndex</a>, a widely used framework for LLM apps.</p>
           <div class="cta">
             <a class="btn primary" href="mailto:habi6799@gmail.com?subject=Interview%20request%20for%20Habi">Email me about a role</a>
             <a class="btn ghost" href="Habibul_Rahman_Qalbi_CV.pdf" download>Download CV</a>
@@ -339,7 +341,7 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
         </div>
         <aside>
           <picture><source srcset="avatar.webp" type="image/webp" /><img src="avatar.jpg" alt="Photo of Habibul Rahman Qalbi" width="400" height="400" /></picture>
-          <p class="open-to">I'm looking for a full-time or contract role, remote with flexible hours (UTC+7) or with relocation to Germany, the UAE, New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the US. I need visa sponsorship to relocate, and my notice period is one month. I&nbsp;speak Indonesian, and I work in English every day, including meetings with my CEO and PM. I also take <a class="link" href="#work-with-me">projects and partnerships</a>.</p>
+          <p class="open-to">Open to full-time or contract roles, remote (UTC+7) or with relocation and visa sponsorship. <a class="link" href="#work-with-me">Locations, notice period and freelance work</a></p>
         </aside>
       </div>
     </section>
@@ -352,13 +354,330 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
           <p class="note">Gray is before my changes, and green is after.</p>
         </div>
         <dl class="results">
-          <div class="result"><dt>AI agents finish the same 18 test runs in 11 minutes instead of 19, and get all 18 right, up from 16.<small>TAM AI</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>19 min</span></dd><dd class="after" style="--w:0.583;--from:1.715"><span><span class="vh">After: </span>11 min</span></dd></div>
-          <div class="result"><dt>A chart from a 3.5 MB dataset is ready in 5 seconds or less, not 47.<small>AI Workflow</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>47 s</span></dd><dd class="after" style="--w:0.106;--from:9.4"><span><span class="vh">After: </span>3–5 s</span></dd></div>
-          <div class="result"><dt>Questions that need sources in several languages are answered in under a minute.<small>RAG modules, 2024</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>over 90 s</span></dd><dd class="after" style="--w:0.5;--from:2"><span><span class="vh">After: </span>30–45 s</span></dd></div>
-          <div class="result"><dt>Search finds 98% of the right companies in our own data, up from 82%.<small>TAM AI</small></dt><dd style="--w:0.82"><span><span class="vh">Before: </span>82%</span></dd><dd class="after" style="--w:0.98;--from:0.837"><span><span class="vh">After: </span>98%</span></dd></div>
-          <div class="result"><dt>The AI understands 38 of 41 requests to change a map of possible buyers, up from 10.<small>TAM AI, in five languages</small></dt><dd style="--w:0.244"><span><span class="vh">Before: </span>10 of 41</span></dd><dd class="after" style="--w:0.927;--from:0.263"><span><span class="vh">After: </span>38 of 41</span></dd></div>
+          <div class="result"><dt>AI agents take 42% less time and cost 27% less, with more correct answers.<small>TAM AI, 18 test runs: all 18 correct, up from 16</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>19 min</span></dd><dd class="after" style="--w:0.583;--from:1.715"><span><span class="vh">After: </span>11 min</span></dd></div>
+          <div class="result"><dt>Search finds 98% of the right companies in our own data, up from 82%.<small>TAM AI, 12 labeled searches</small></dt><dd style="--w:0.82"><span><span class="vh">Before: </span>82%</span></dd><dd class="after" style="--w:0.98;--from:0.837"><span><span class="vh">After: </span>98%</span></dd></div>
+          <div class="result"><dt>The AI understands 93% of requests to change a map of possible buyers, up from 24%.<small>TAM AI, 41 labeled requests in five languages</small></dt><dd style="--w:0.244"><span><span class="vh">Before: </span>10 of 41</span></dd><dd class="after" style="--w:0.927;--from:0.263"><span><span class="vh">After: </span>38 of 41</span></dd></div>
         </dl>
-        <p class="note">The TAM AI and AI Workflow numbers come from tests, so results in production can differ. The 18 runs are six test cases, three times each, checked against the expected result. The search result comes from 12 labeled searches. The chart time comes from one dataset, and the RAG times from my pull request in May 2024.</p>
+        <p class="note">These numbers come from tests, so results in production can differ. The 18 runs are six test cases for agents that do a single job, three times each, checked against the expected result.</p>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <div class="wrap">
+        <h2>Work</h2>
+
+        <div class="chapters">
+          <article id="tam">
+            <div class="band">
+              <div class="split">
+                <div>
+                  <h3>TAM AI</h3>
+                  <p class="meta">Growise, since September 2025</p>
+                </div>
+                <div>
+                  <p class="intro">Export sales teams describe who they want to sell to. Agents then look for the companies, the people who make the decision there, and their email addresses.</p>
+                  <p>I designed the AI service and wrote 99% of its commits. It has one chat agent and separate agents for discovery, enrichment, monitoring and email. LLMs do the reasoning, a decision model screens the results, and embedding search with a reranker covers the companies we already have.</p>
+                  <p class="built">Built with Python, FastAPI, LlamaIndex, Pydantic AI, MongoDB, Pinecone, Voyage AI and Logfire. <a class="link" href="https://growise.io/en/" target="_blank" rel="noopener">Product site</a></p>
+                  <p>Customers include Advantech and Digiwin. In Growise's own <a class="link" href="https://growise.io/en/customers/" target="_blank" rel="noopener">customer stories</a>, one search gave Advantech 142 valid email addresses, and Polaris signed three new customers.</p>
+                </div>
+              </div>
+              <div class="demo" id="demo">
+              <p class="ask">“Find companies in Germany that import industrial valves, and who buys for them.”</p>
+              <div class="split">
+                <div>
+                  <ol class="steps">
+                    <li><button type="button">Read the companies we already have</button></li>
+                    <li><button type="button">Look outside only for the rest</button></li>
+                    <li><button type="button">Reject the ones that don’t fit</button></li>
+                    <li><button type="button">Find who makes the decision</button></li>
+                    <li><button type="button">Check every email address</button></li>
+                  </ol>
+                  <button class="btn ghost small play" type="button" hidden>Pause</button>
+                </div>
+                <div>
+                  <table class="leads">
+                    <caption class="vh">Example result of one request</caption>
+                    <thead><tr><th scope="col">Company</th><th scope="col">Who to contact</th><th scope="col">Email</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row" data-s="1">nordflow<wbr>.example<small>Stored</small></th><td data-s="4">Head of Purchasing</td><td data-s="5" class="ok">Verified</td></tr>
+                      <tr><th scope="row" data-s="1">valvora<wbr>.example<small>Stored</small></th><td data-s="4">Category Manager, Valves</td><td data-s="5" class="ok">Verified</td></tr>
+                      <tr><th scope="row" data-s="1">pipewerk<wbr>.example<small>Stored</small></th><td data-s="4">Managing Director</td><td data-s="5" class="ok">Verified</td></tr>
+                      <tr><th scope="row" data-s="2">armaturo<wbr>.example<small>New</small></th><td data-s="4">Purchasing Manager</td><td data-s="5" class="ok">Verified</td></tr>
+                      <tr><th scope="row" data-s="2">fluidhaus<wbr>.example<small>New</small></th><td data-s="4">Head of Supply Chain</td><td data-s="5">Not confirmed</td></tr>
+                      <tr><th scope="row" data-s="2">gussform<wbr>.example<small>New</small></th><td class="out" colspan="2" data-s="3">Rejected: makes its own valves</td></tr>
+                      <tr><th scope="row" data-s="2">rohrpunkt<wbr>.example<small>New</small></th><td class="out" colspan="2" data-s="3">Rejected: not in Germany</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="sum" data-s="5">Four leads are ready to contact. The fifth is kept and marked, because its email could not be confirmed.</p>
+                  <p class="note">A simplified example. The real agent decides which steps a request needs. The companies and results are made up.</p>
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="tam-more">
+            <div class="case-body" id="cs-tam">
+              <div>
+                <h4>Cost and speed</h4>
+                <ul class="did">
+                  <li>Agents read the data we already have before they pay a provider. This cut paid calls by 17% in nine test cases, each run on two AI models.</li>
+                  <li>In long chats the prompt is half as long as before, and every test check still passes. About 90% of chat prompt tokens in production come from cache, so they cost less.</li>
+                  <li>Production traces showed me one step that took 70% of lookup time without adding results, so I removed it.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Data and search</h4>
+                <ul class="did">
+                  <li>The same company or person can come from several providers. The service recognizes them and stores each one once.</li>
+                  <li>Search over the companies we already have now finds more of the right ones, and hands the agent a third fewer results to check. The agent then picks the final list.</li>
+                  <li>Saving a batch of new companies is four times faster in a benchmark with a simulated database delay.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Reliability</h4>
+                <ul class="did">
+                  <li>The service has 5,200+ automated tests, and every agent run is traced together with its cost.</li>
+                  <li>Text from websites and data providers is cleaned against prompt injection before an agent reads it.</li>
+                  <li>I fixed how long chats clear their memory, so large tool results no longer push out what the user asked earlier.</li>
+                  <li>I also help with the React frontend. A chat reply now carries on after a page reload or a lost connection.</li>
+                </ul>
+              </div>
+            </div>
+            </div>
+          </article>
+
+          <article class="chapter" id="workflow">
+            <div>
+              <h3>AI Workflow</h3>
+              <p class="meta">Growise, since January 2025</p>
+            </div>
+            <div>
+              <p class="intro">Business teams turn repeated work into a workflow they can run again. An agent puts it together from ready-made actions, and people can chat with the results, chart them or have them fact-checked. I'm the main engineer on its AI service and wrote 99% of its commits.</p>
+              <p class="built">Built with Python, FastAPI, Pydantic AI, WebSockets, Pinecone, MongoDB and Polars.</p>
+            </div>
+            <div class="case-body" id="cs-workflow">
+              <div>
+                <h4>Data and charts</h4>
+                <ul class="did">
+                  <li>To draw a chart, the model only picks the chart type, and code computes the numbers from every row. On a 3.5 MB dataset, that cut the time from 47 s to 3–5 s, and the prompt from about 38,000 tokens to 6,000.</li>
+                  <li>Searching a large spreadsheet takes 13 ms, down from about 0.8 s, and needs an eighth of the memory.</li>
+                  <li>I wrote a parser for messy tables and JSON inside text, and ran it on 336,000 real outputs without an error.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Agents and models</h4>
+                <ul class="did">
+                  <li>It runs on OpenAI, Anthropic, Google, Perplexity and DeepSeek models, or on the customer's own API key. Requests are routed to balance quality, speed and cost.</li>
+                  <li>I moved the agents to Pydantic AI, which cut the main module to a third of its size.</li>
+                </ul>
+                <h4>Reliability</h4>
+                <ul class="did">
+                  <li>Usage is metered at its real cost, including cached tokens, images and failed runs.</li>
+                  <li>The service has 1,300+ automated tests.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="chapter" id="open-source">
+            <div>
+              <h3>LlamaIndex</h3>
+              <p class="meta">Open source, since 2024</p>
+            </div>
+            <div>
+              <p class="intro">I build on LlamaIndex, a widely used Python framework for LLM apps. When something in it breaks, I send the fix upstream. Ten of my pull requests have been merged, including the ones below, and you can <a class="link" href="https://github.com/search?q=org%3Arun-llama+author%3Aupchunk+is%3Amerged&amp;type=pullrequests" target="_blank" rel="noopener">read them on GitHub</a>.</p>
+              <table class="tbl">
+                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/19413" target="_blank" rel="noopener">#19413</a></th><td>Fixed agents that kept running after a tool had given the final answer</td></tr>
+                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/17556" target="_blank" rel="noopener">#17556</a></th><td>Fixed OpenAI requests that failed on empty messages</td></tr>
+                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama-agents/pull/200" target="_blank" rel="noopener">agents #200</a></th><td>Fixed an error when an agent task had already been removed</td></tr>
+                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/18387" target="_blank" rel="noopener">#18387</a></th><td>Replaced a discontinued code-parsing dependency</td></tr>
+                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/17587" target="_blank" rel="noopener">#17587</a></th><td>Replaced the old Pinecone client with the current package</td></tr>
+              </table>
+              <p class="built">I also publish <a class="link" href="https://pypi.org/project/word-counter-upchunk/" target="_blank" rel="noopener">word-counter-upchunk</a> on PyPI, a replacement for a discontinued package.</p>
+            </div>
+          </article>
+
+          <article class="chapter" id="cs-rag">
+            <div>
+              <h3>Multi-LLM RAG Modules</h3>
+              <p class="meta">Growise, 2023&nbsp;–&nbsp;present</p>
+            </div>
+            <div>
+              <p class="intro">Reusable modules that let AI products answer questions from customer data, with each user's data kept apart.</p>
+              <p class="built">Built with Python, LlamaIndex, LangChain, Voyage AI, Pinecone, ChromaDB, MongoDB and Docker.</p>
+            </div>
+            <details>
+              <summary>More about this project</summary>
+            <div class="case-body">
+              <div>
+                <h4>What made it faster</h4>
+                <p>The first version waited for one search to finish before it started the next. In 2024 I made them run at the same time, which cut answers that need sources in several languages from over 90 s to 30–45 s. Then I merged documents, scraped pages and transcripts into one search with a single LLM call, which made those queries about 30% faster with half the tokens.</p>
+              </div>
+              <div>
+                <h4>What I built</h4>
+                <ul class="did">
+                  <li>Each product can choose its own LLM and embedding model.</li>
+                  <li>A second version adds a reranker and Voyage AI embeddings, and removes duplicates from the stored data.</li>
+                </ul>
+              </div>
+            </div>
+            </details>
+          </article>
+
+          <article class="chapter" id="cs-applied">
+            <div>
+              <h3>Applied AI Services</h3>
+              <p class="meta">Growise, 2023&nbsp;–&nbsp;present</p>
+            </div>
+            <div>
+              <p class="intro">Document generation, assistants, transcription and image search for enterprise customers including Advantech. After a 2024 rework, the document writer finished 15 to 20 sections in under 2 minutes.</p>
+              <p class="built">Built with Python, FastAPI, OpenAI, Anthropic, Google GenAI and Voyage AI.</p>
+            </div>
+            <details>
+              <summary>More about this project</summary>
+            <div class="case-body">
+              <div>
+                <ul class="did">
+                  <li>I added content moderation, protection against prompt injection, and a step that removes personal data.</li>
+                  <li>The services read PDF, Word and PowerPoint files, and search images with Google Cloud Vision and an LLM that ranks the results.</li>
+                </ul>
+              </div>
+            </div>
+            </details>
+          </article>
+
+          <article class="chapter" id="cs-scraper">
+            <div>
+              <h3>Scraper AI</h3>
+              <p class="meta">Growise, 2025&nbsp;–&nbsp;present</p>
+            </div>
+            <div>
+              <p class="intro">A tool that lets people who do not code extract data from websites, and gives AI agents clean text to work with.</p>
+              <p class="built">Built with Python and Playwright.</p>
+            </div>
+            <details>
+              <summary>More about this project</summary>
+            <div class="case-body">
+              <div>
+                <h4>How it works</h4>
+                <p>It takes a URL, crawls the pages with browser automation, parses the HTML and PDFs, and gives back text or fields that an agent can read or a person can export.</p>
+              </div>
+              <div>
+                <h4>My part</h4>
+                <p>I wrote more than 90% of its commits. An LLM works out how to read each page, and refines this when the user gives feedback. I also connected it to our agent workflows.</p>
+              </div>
+            </div>
+            </details>
+          </article>
+
+          <article class="chapter" id="cs-iot">
+            <div>
+              <h3>IoT Platform &amp; Site Monitoring</h3>
+              <p class="meta">PT Mandiri International Technology, 2023&nbsp;–&nbsp;2024</p>
+            </div>
+            <div>
+              <p class="intro">A mobile-friendly web app and the Django backend behind connected devices. Alerts reach people by email and Telegram, with a snapshot and a video.</p>
+              <p class="built">Built with Django, DRF, Celery, React, Next.js, RTK Query, MQTT and C++.</p>
+            </div>
+            <details>
+              <summary>More about this project</summary>
+            <div class="case-body">
+              <div>
+                <h4>How it works</h4>
+                <p>ESP32, Arduino and Orange Pi devices talk to a Django REST backend over HTTP and MQTT. Celery workers and a scheduler handle background jobs, RabbitMQ is the queue, and the data sits in PostgreSQL, MongoDB and Redis. I wrote every commit of the backend and the web app.</p>
+              </div>
+              <div>
+                <h4>What I added</h4>
+                <ul class="did">
+                  <li>When a device sends nothing for 30 minutes, the system marks it offline and opens a ticket.</li>
+                  <li>I added a login step for devices before they can report.</li>
+                  <li>I tuned the database queries and load-tested the API.</li>
+                </ul>
+              </div>
+            </div>
+            </details>
+          </article>
+
+          <article class="chapter" id="cs-3dvt">
+            <div>
+              <h3>3DVT: Ultrasound Vein Segmentation</h3>
+              <p class="meta">ITS, 2022</p>
+            </div>
+            <div>
+              <p class="intro">A prototype for research on Deep Vein Thrombosis (blood clots in deep veins). It marks veins in ultrasound images and shows them in 3D.</p>
+            </div>
+            <details>
+              <summary>More about this project</summary>
+            <div class="case-body">
+              <div>
+                <h4>How it works</h4>
+                <p>The Django API receives ultrasound images, a U-Net model in TensorFlow marks the vein, and the result becomes a GLTF model that people can turn around in a React and Three.js viewer.</p>
+              </div>
+              <div>
+                <h4>My part</h4>
+                <p>I built the web app and the backend that runs the image processing and serves the model. The model itself was developed mainly by the research team's AI group.</p>
+              </div>
+            </div>
+            </details>
+          </article>
+
+          <article class="chapter" id="cs-lndata">
+            <div>
+              <h3>Social Media Data Platforms</h3>
+              <p class="meta">LnData, 2022&nbsp;–&nbsp;2023</p>
+            </div>
+            <div>
+              <p class="intro">Three products that collect and analyze social-media data.</p>
+              <p class="built">Built with React, Django, Celery, Apache Airflow, Redis and SQL.</p>
+            </div>
+            <details>
+              <summary>More about this project</summary>
+            <div class="case-body">
+              <div>
+                <ul class="did">
+                  <li>I was the main developer of the Apache Airflow pipelines that collect posts and analyze their language, with 219 of 245 commits.</li>
+                  <li>I built features for two other products in React and Django, and made a data-visualization tool faster and easier to use.</li>
+                </ul>
+              </div>
+            </div>
+            </details>
+          </article>
+
+          <article class="chapter" id="cs-thesis">
+            <div>
+              <h3>Handwashing Motion Classification (published paper)</h3>
+              <p class="meta">Jurnal Teknik ITS, 2021</p>
+            </div>
+            <div>
+              <p class="intro">My thesis: a CNN that recognizes 12 handwashing steps on video.</p>
+            </div>
+            <details>
+              <summary>More about this project</summary>
+            <div class="case-body">
+              <div>
+                <h4>Background</h4>
+                <p>During the COVID-19 pandemic, I wanted a camera to check whether people washed their hands properly.</p>
+                <h4>Demo video</h4>
+                <div class="yt" data-yt="KGmyYTsM0dY" data-title="Klasifikasi Gerakan Cuci Tangan Berbasis CNN">
+                  <button class="yt-play" type="button" aria-label="Play demo video: handwashing motion classification">
+                    <img src="thesis-demo.jpg" alt="" loading="lazy" width="1280" height="720" />
+                    <span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
+                  </button>
+                </div>
+                <p class="yt-cap">Left: raw input. Right: the predicted handwashing step written on each frame. <a class="link" href="https://youtu.be/KGmyYTsM0dY" target="_blank" rel="noopener">Watch on YouTube <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a></p>
+              </div>
+              <div>
+                <h4>What I did</h4>
+                <ul class="did">
+                  <li>Cleaned a public dataset that had wrong labels, and added my own recordings.</li>
+                  <li>Trained an EfficientNet-B0 model in TensorFlow. On 14,400 test frames from the same set of videos, it was close to 100% accurate. With a new camera angle or setup, it was less accurate.</li>
+                </ul>
+              </div>
+              <p class="cite">Habibul Rahman Qalbi, Eko Mulyanto Yuniarno, Reza Fuad Rachmadi. <em>Klasifikasi Gerakan Cuci Tangan Berbasis Convolutional Neural Network (CNN)</em>. Jurnal Teknik ITS, 10(2), 2021. <a class="link" href="https://www.neliti.com/publications/501150/klasifikasi-gerakan-cuci-tangan-berbasis-convolutional-neural-network-cnn" target="_blank" rel="noopener">Neliti <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a></p>
+            </div>
+            </details>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -446,305 +765,6 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section">
-      <div class="wrap">
-        <h2>Work</h2>
-
-        <div class="chapters">
-          <article id="tam">
-            <div class="band">
-              <div class="split">
-                <div>
-                  <h3>TAM AI</h3>
-                  <p class="meta">Growise, since September 2025</p>
-                </div>
-                <div>
-                  <p class="intro">Export sales teams describe who they want to sell to. Agents then look for the companies, the people who make the decision there, and their email addresses.</p>
-                  <p>I designed the AI service and wrote 99% of its commits. It has one chat agent and separate agents for discovery, enrichment, monitoring and email. LLMs do the reasoning, a decision model screens the results, and embedding search with a reranker covers the companies we already have.</p>
-                  <p class="built">Built with Python, FastAPI, LlamaIndex, Pydantic AI, MongoDB, Pinecone, Voyage AI and Logfire. <a class="link" href="https://growise.io/en/" target="_blank" rel="noopener">Product site</a></p>
-                  <p>In Growise's own <a class="link" href="https://growise.io/en/customers/" target="_blank" rel="noopener">customer stories</a>, one search gave Advantech 142 valid email addresses, and Polaris signed three new customers.</p>
-                </div>
-              </div>
-              <div class="demo" id="demo">
-              <p class="ask">“Find companies in Germany that import industrial valves, and who buys for them.”</p>
-              <div class="split">
-                <div>
-                  <ol class="steps">
-                    <li><button type="button">Read the companies we already have</button></li>
-                    <li><button type="button">Look outside only for the rest</button></li>
-                    <li><button type="button">Reject the ones that don’t fit</button></li>
-                    <li><button type="button">Find who makes the decision</button></li>
-                    <li><button type="button">Check every email address</button></li>
-                  </ol>
-                  <button class="btn ghost small play" type="button" hidden>Pause</button>
-                </div>
-                <div>
-                  <table class="leads">
-                    <caption class="vh">Example result of one request</caption>
-                    <thead><tr><th scope="col">Company</th><th scope="col">Who to contact</th><th scope="col">Email</th></tr></thead>
-                    <tbody>
-                      <tr><th scope="row" data-s="1">nordflow<wbr>.example<small>Stored</small></th><td data-s="4">Head of Purchasing</td><td data-s="5" class="ok">Verified</td></tr>
-                      <tr><th scope="row" data-s="1">valvora<wbr>.example<small>Stored</small></th><td data-s="4">Category Manager, Valves</td><td data-s="5" class="ok">Verified</td></tr>
-                      <tr><th scope="row" data-s="1">pipewerk<wbr>.example<small>Stored</small></th><td data-s="4">Managing Director</td><td data-s="5" class="ok">Verified</td></tr>
-                      <tr><th scope="row" data-s="2">armaturo<wbr>.example<small>New</small></th><td data-s="4">Purchasing Manager</td><td data-s="5" class="ok">Verified</td></tr>
-                      <tr><th scope="row" data-s="2">fluidhaus<wbr>.example<small>New</small></th><td data-s="4">Head of Supply Chain</td><td data-s="5">Not confirmed</td></tr>
-                      <tr><th scope="row" data-s="2">gussform<wbr>.example<small>New</small></th><td class="out" colspan="2" data-s="3">Rejected: makes its own valves</td></tr>
-                      <tr><th scope="row" data-s="2">rohrpunkt<wbr>.example<small>New</small></th><td class="out" colspan="2" data-s="3">Rejected: not in Germany</td></tr>
-                    </tbody>
-                  </table>
-                  <p class="sum" data-s="5">Four leads are ready to contact. The fifth is kept and marked, because its email could not be confirmed.</p>
-                  <p class="note">A simplified example. The real agent decides which steps a request needs. The companies and results are made up.</p>
-                </div>
-              </div>
-            </div>
-            </div>
-            <div class="tam-more">
-            <div class="case-body" id="cs-tam">
-              <div>
-                <h4>Cost and speed</h4>
-                <ul class="did">
-                  <li>Agents read the data we already have before they pay a provider. This cut paid calls by 17% in nine test cases, each run on two AI models.</li>
-                  <li>Agents that do a single job also became 27% cheaper in the 18 runs shown under <a class="link" href="#results">Results</a>.</li>
-                  <li>In long chats the prompt is half as long as before, and every test check still passes. About 90% of chat prompt tokens in production come from cache, so they cost less.</li>
-                  <li>Production traces showed me one step that took 70% of lookup time without adding results, so I removed it.</li>
-                </ul>
-              </div>
-              <div>
-                <h4>Data and search</h4>
-                <ul class="did">
-                  <li>The same company or person can come from several providers. The service recognizes them and stores each one once.</li>
-                  <li>Search over the companies we already have now finds more of the right ones, and hands the agent a third fewer results to check. The agent then picks the final list.</li>
-                  <li>Saving a batch of new companies is four times faster in a benchmark with a simulated database delay.</li>
-                </ul>
-              </div>
-              <div>
-                <h4>Reliability</h4>
-                <ul class="did">
-                  <li>The service has 5,200+ automated tests, and every agent run is traced together with its cost.</li>
-                  <li>Text from websites and data providers is cleaned against prompt injection before an agent reads it.</li>
-                  <li>I fixed how long chats clear their memory, so large tool results no longer push out what the user asked earlier.</li>
-                  <li>I also help with the React frontend. A chat reply now carries on after a page reload or a lost connection.</li>
-                </ul>
-              </div>
-            </div>
-            </div>
-          </article>
-
-          <article class="chapter" id="workflow">
-            <div>
-              <h3>AI Workflow</h3>
-              <p class="meta">Growise, since January 2025</p>
-            </div>
-            <div>
-              <p class="intro">Business teams turn repeated work into a workflow they can run again. An agent puts it together from ready-made actions, and people can chat with the results, chart them or have them fact-checked. I'm the main engineer on its AI service and wrote 99% of its commits.</p>
-              <p class="built">Built with Python, FastAPI, Pydantic AI, WebSockets, Pinecone, MongoDB and Polars.</p>
-            </div>
-            <div class="case-body" id="cs-workflow">
-              <div>
-                <h4>Data and charts</h4>
-                <ul class="did">
-                  <li>To draw a chart, the model only picks the chart type, and code computes the numbers from every row. On a 3.5 MB dataset, that cut the prompt from about 38,000 tokens to 6,000.</li>
-                  <li>Searching a large spreadsheet takes 13 ms, down from about 0.8 s, and needs an eighth of the memory.</li>
-                  <li>I wrote a parser for messy tables and JSON inside text, and ran it on 336,000 real outputs without an error.</li>
-                </ul>
-              </div>
-              <div>
-                <h4>Agents and models</h4>
-                <ul class="did">
-                  <li>It runs on OpenAI, Anthropic, Google, Perplexity and DeepSeek models, or on the customer's own API key. Requests are routed to balance quality, speed and cost.</li>
-                  <li>I moved the agents to Pydantic AI, which cut the main module to a third of its size.</li>
-                </ul>
-                <h4>Reliability</h4>
-                <ul class="did">
-                  <li>Usage is metered at its real cost, including cached tokens, images and failed runs.</li>
-                  <li>The service has 1,300+ automated tests.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="chapter" id="cs-rag">
-            <div>
-              <h3>Multi-LLM RAG Modules</h3>
-              <p class="meta">Growise, 2023&nbsp;–&nbsp;present</p>
-            </div>
-            <div>
-              <p class="intro">Reusable modules that let AI products answer questions from customer data, with each user's data kept apart.</p>
-              <p class="built">Built with Python, LlamaIndex, LangChain, Voyage AI, Pinecone, ChromaDB, MongoDB and Docker.</p>
-            </div>
-            <div class="case-body">
-              <div>
-                <h4>What made it faster</h4>
-                <p>The first version waited for one search to finish before it started the next. In 2024 I made them run at the same time. Then I merged documents, scraped pages and transcripts into one search with a single LLM call, which made those queries about 30% faster with half the tokens.</p>
-              </div>
-              <div>
-                <h4>What I built</h4>
-                <ul class="did">
-                  <li>Each product can choose its own LLM and embedding model.</li>
-                  <li>A second version adds a reranker and Voyage AI embeddings, and removes duplicates from the stored data.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="chapter" id="cs-applied">
-            <div>
-              <h3>Applied AI Services</h3>
-              <p class="meta">Growise, 2023&nbsp;–&nbsp;present</p>
-            </div>
-            <div>
-              <p class="intro">Document generation, assistants, transcription and image search for enterprise customers including Advantech. After a 2024 rework, the document writer finished 15 to 20 sections in under 2 minutes.</p>
-              <p class="built">Built with Python, FastAPI, OpenAI, Anthropic, Google GenAI and Voyage AI.</p>
-            </div>
-            <div class="case-body">
-              <div>
-                <ul class="did">
-                  <li>I added content moderation, protection against prompt injection, and a step that removes personal data.</li>
-                  <li>The services read PDF, Word and PowerPoint files, and search images with Google Cloud Vision and an LLM that ranks the results.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="chapter" id="cs-scraper">
-            <div>
-              <h3>Scraper AI</h3>
-              <p class="meta">Growise, 2025&nbsp;–&nbsp;present</p>
-            </div>
-            <div>
-              <p class="intro">A tool that lets people who do not code extract data from websites, and gives AI agents clean text to work with.</p>
-              <p class="built">Built with Python and Playwright.</p>
-            </div>
-            <div class="case-body">
-              <div>
-                <h4>How it works</h4>
-                <p>It takes a URL, crawls the pages with browser automation, parses the HTML and PDFs, and gives back text or fields that an agent can read or a person can export.</p>
-              </div>
-              <div>
-                <h4>My part</h4>
-                <p>I wrote more than 90% of its commits. An LLM works out how to read each page, and refines this when the user gives feedback. I also connected it to our agent workflows.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="chapter" id="open-source">
-            <div>
-              <h3>LlamaIndex</h3>
-              <p class="meta">Open source, since 2024</p>
-            </div>
-            <div>
-              <p class="intro">I build on LlamaIndex, a widely used Python framework for LLM apps. When something in it breaks, I send the fix upstream. Ten of my pull requests have been merged, including the ones below, and you can <a class="link" href="https://github.com/search?q=org%3Arun-llama+author%3Aupchunk+is%3Amerged&amp;type=pullrequests" target="_blank" rel="noopener">read them on GitHub</a>.</p>
-              <table class="tbl">
-                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/19413" target="_blank" rel="noopener">#19413</a></th><td>Fixed agents that kept running after a tool had given the final answer</td></tr>
-                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/17556" target="_blank" rel="noopener">#17556</a></th><td>Fixed OpenAI requests that failed on empty messages</td></tr>
-                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama-agents/pull/200" target="_blank" rel="noopener">agents #200</a></th><td>Fixed an error when an agent task had already been removed</td></tr>
-                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/18387" target="_blank" rel="noopener">#18387</a></th><td>Replaced a discontinued code-parsing dependency</td></tr>
-                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/17587" target="_blank" rel="noopener">#17587</a></th><td>Replaced the old Pinecone client with the current package</td></tr>
-              </table>
-              <p class="built">I also publish <a class="link" href="https://pypi.org/project/word-counter-upchunk/" target="_blank" rel="noopener">word-counter-upchunk</a> on PyPI, a replacement for a discontinued package.</p>
-            </div>
-          </article>
-
-          <article class="chapter" id="cs-iot">
-            <div>
-              <h3>IoT Platform &amp; Site Monitoring</h3>
-              <p class="meta">PT Mandiri International Technology, 2023&nbsp;–&nbsp;2024</p>
-            </div>
-            <div>
-              <p class="intro">A mobile-friendly web app and the Django backend behind connected devices. Alerts reach people by email and Telegram, with a snapshot and a video.</p>
-              <p class="built">Built with Django, DRF, Celery, React, Next.js, RTK Query, MQTT and C++.</p>
-            </div>
-            <div class="case-body">
-              <div>
-                <h4>How it works</h4>
-                <p>ESP32, Arduino and Orange Pi devices talk to a Django REST backend over HTTP and MQTT. Celery workers and a scheduler handle background jobs, RabbitMQ is the queue, and the data sits in PostgreSQL, MongoDB and Redis. I wrote every commit of the backend and the web app.</p>
-              </div>
-              <div>
-                <h4>What I added</h4>
-                <ul class="did">
-                  <li>When a device sends nothing for 30 minutes, the system marks it offline and opens a ticket.</li>
-                  <li>I added a login step for devices before they can report.</li>
-                  <li>I tuned the database queries and load-tested the API.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="chapter" id="cs-3dvt">
-            <div>
-              <h3>3DVT: Ultrasound Vein Segmentation</h3>
-              <p class="meta">ITS, 2022</p>
-            </div>
-            <div>
-              <p class="intro">A prototype for research on Deep Vein Thrombosis (blood clots in deep veins). It marks veins in ultrasound images and shows them in 3D.</p>
-            </div>
-            <div class="case-body">
-              <div>
-                <h4>How it works</h4>
-                <p>The Django API receives ultrasound images, a U-Net model in TensorFlow marks the vein, and the result becomes a GLTF model that people can turn around in a React and Three.js viewer.</p>
-              </div>
-              <div>
-                <h4>My part</h4>
-                <p>I built the web app and the backend that runs the image processing and serves the model. The model itself was developed mainly by the research team's AI group.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="chapter" id="cs-lndata">
-            <div>
-              <h3>Social Media Data Platforms</h3>
-              <p class="meta">LnData, 2022&nbsp;–&nbsp;2023</p>
-            </div>
-            <div>
-              <p class="intro">Three products that collect and analyze social-media data.</p>
-              <p class="built">Built with React, Django, Celery, Apache Airflow, Redis and SQL.</p>
-            </div>
-            <div class="case-body">
-              <div>
-                <ul class="did">
-                  <li>I was the main developer of the Apache Airflow pipelines that collect posts and analyze their language, with 219 of 245 commits.</li>
-                  <li>I built features for two other products in React and Django, and made a data-visualization tool faster and easier to use.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-
-          <article class="chapter" id="cs-thesis">
-            <div>
-              <h3>Handwashing Motion Classification (published paper)</h3>
-              <p class="meta">Jurnal Teknik ITS, 2021</p>
-            </div>
-            <div>
-              <p class="intro">My thesis: a CNN that recognizes 12 handwashing steps on video.</p>
-            </div>
-            <div class="case-body">
-              <div>
-                <h4>Background</h4>
-                <p>During the COVID-19 pandemic, I wanted a camera to check whether people washed their hands properly.</p>
-                <h4>Demo video</h4>
-                <div class="yt" data-yt="KGmyYTsM0dY" data-title="Klasifikasi Gerakan Cuci Tangan Berbasis CNN">
-                  <button class="yt-play" type="button" aria-label="Play demo video: handwashing motion classification">
-                    <img src="thesis-demo.jpg" alt="" loading="lazy" width="1280" height="720" />
-                    <span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span>
-                  </button>
-                </div>
-                <p class="yt-cap">Left: raw input. Right: the predicted handwashing step written on each frame. <a class="link" href="https://youtu.be/KGmyYTsM0dY" target="_blank" rel="noopener">Watch on YouTube <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a></p>
-              </div>
-              <div>
-                <h4>What I did</h4>
-                <ul class="did">
-                  <li>Cleaned a public dataset that had wrong labels, and added my own recordings.</li>
-                  <li>Trained an EfficientNet-B0 model in TensorFlow. On 14,400 test frames from the same set of videos, it was close to 100% accurate. With a new camera angle or setup, it was less accurate.</li>
-                </ul>
-              </div>
-              <p class="cite">Habibul Rahman Qalbi, Eko Mulyanto Yuniarno, Reza Fuad Rachmadi. <em>Klasifikasi Gerakan Cuci Tangan Berbasis Convolutional Neural Network (CNN)</em>. Jurnal Teknik ITS, 10(2), 2021. <a class="link" href="https://www.neliti.com/publications/501150/klasifikasi-gerakan-cuci-tangan-berbasis-convolutional-neural-network-cnn" target="_blank" rel="noopener">Neliti <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a></p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- WORK WITH ME -->
     <section id="work-with-me" class="section">
       <div class="wrap split">
@@ -753,6 +773,8 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
         <table class="tbl rows">
           <tbody>
             <tr><th scope="row">Full-time or contract</th><td>AI engineer, backend engineer or full stack developer. In Indonesia I can also work hybrid or on-site.<br /><a class="link" href="mailto:habi6799@gmail.com?subject=Job%20opportunity%20for%20Habi">Email me about a role</a></td></tr>
+            <tr><th scope="row">Location and visa</th><td>Remote with flexible hours (UTC+7), or relocation to Germany, the UAE, New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the US. I need visa sponsorship to relocate.</td></tr>
+            <tr><th scope="row">Notice and languages</th><td>My notice period is one month. I speak Indonesian, and I work in English every day, including meetings with my CEO and PM.</td></tr>
             <tr><th scope="row">Freelance projects</th><td>Backend APIs, web apps and AI tools, such as research agents, chatbots over your documents, data extraction from websites and PDFs, or automated reports. My employer allows side projects.<br /><a class="link" href="mailto:habi6799@gmail.com?subject=Project%20inquiry">Email me about a project</a></td></tr>
             <tr><th scope="row">Building something together</th><td>I'm open to joining a founder as a technical partner, or helping with a community or open-source project.<br /><a class="link" href="mailto:habi6799@gmail.com?subject=Let's%20build%20together">Email me about an idea</a></td></tr>
           </tbody>
