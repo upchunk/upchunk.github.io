@@ -13,7 +13,7 @@
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Each "after" bar starts as long as its "before" bar and moves to its own length once it scrolls into view
+  // The newest version's bar starts as long as the one before it and moves to its own length once it scrolls into view
   if (!calm) {
     const barIO = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
       if (!isIntersecting) return;
@@ -24,39 +24,40 @@
         { duration: 1200, delay: 250, fill: 'backwards', easing: 'cubic-bezier(.16,1,.3,1)', pseudoElement: '::after' },
       );
     }));
-    document.querySelectorAll('.result .after').forEach((bar) => barIO.observe(bar));
+    document.querySelectorAll('.result .now').forEach((bar) => barIO.observe(bar));
   }
 
-  // Demo: plays once when it scrolls into view. A click on a step stops it there.
-  const demo = document.getElementById('demo');
-  const steps = [...demo.querySelectorAll('.steps button')];
-  const parts = [...demo.querySelectorAll('[data-s]')];
-  const play = demo.querySelector('.play');
-  let step = steps.length;
-  let timer;
-  const show = (n) => {
-    step = n;
-    parts.forEach((el) => el.toggleAttribute('data-wait', el.dataset.s > n));
-    steps.forEach((b, i) => (i === n - 1 ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
-  };
-  const stop = () => { clearInterval(timer); timer = 0; play.textContent = 'Play'; };
-  const start = () => {
-    if (step === steps.length) show(1);
-    timer = setInterval(() => { show(step + 1); if (step === steps.length) stop(); }, 700);
-    play.textContent = 'Pause';
-  };
-  steps.forEach((b, i) => b.addEventListener('click', () => { stop(); show(i + 1); }));
-  play.addEventListener('click', () => (timer ? stop() : start()));
-  stop();
-  play.hidden = false;
-  show(calm ? steps.length : 1);
-  if (!calm) {
-    new IntersectionObserver(([entry], io) => {
-      if (!entry.isIntersecting) return;
-      io.disconnect();
-      if (step === 1 && !timer) start();
-    }, { threshold: 1 }).observe(demo.querySelector('.steps'));
-  }
+  // Demos: each plays once when it scrolls into view. A click on a step stops it there.
+  document.querySelectorAll('.demo').forEach((demo) => {
+    const steps = [...demo.querySelectorAll('.steps button')];
+    const parts = [...demo.querySelectorAll('[data-s]')];
+    const play = demo.querySelector('.play');
+    let step = steps.length;
+    let timer;
+    const show = (n) => {
+      step = n;
+      parts.forEach((el) => el.toggleAttribute('data-wait', el.dataset.s > n));
+      steps.forEach((b, i) => (i === n - 1 ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+    };
+    const stop = () => { clearInterval(timer); timer = 0; play.textContent = 'Play'; };
+    const start = () => {
+      if (step === steps.length) show(1);
+      timer = setInterval(() => { show(step + 1); if (step === steps.length) stop(); }, 700);
+      play.textContent = 'Pause';
+    };
+    steps.forEach((b, i) => b.addEventListener('click', () => { stop(); show(i + 1); }));
+    play.addEventListener('click', () => (timer ? stop() : start()));
+    stop();
+    play.hidden = false;
+    show(calm ? steps.length : 1);
+    if (!calm) {
+      new IntersectionObserver(([entry], io) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        if (step === 1 && !timer) start();
+      }, { threshold: 1 }).observe(demo.querySelector('.steps'));
+    }
+  });
 
   // The long lists are folded on phones and always open on wider screens
   const phone = matchMedia('(max-width: 900px)');
