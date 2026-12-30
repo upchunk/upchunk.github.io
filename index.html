@@ -399,13 +399,13 @@ summary:hover{color:var(--ink)}
             <li style="--w:0.738"><b>31&nbsp;s</b> <span>Five calls write its parts at the same time, and the service reads fewer pages first.</span></li>
             <li class="now" style="--w:0.571;--from:1.292"><b>24&nbsp;s</b> <span>The model has to follow the answer format, so no part is written twice.</span></li>
           </ol></dd></div>
-          <div class="result split"><dt>Search over stored companies finds 98% of the right ones, up from 82%.<small>TAM AI, 12 labeled searches</small></dt><dd><ol class="bars">
+          <div class="result split"><dt>In 12 test searches over stored companies, 98% of the right ones are found, up from 82%.<small>TAM AI, searches with labeled answers</small></dt><dd><ol class="bars">
             <li style="--w:0.82"><b>82%</b> <span>A reranker chose which companies to keep.</span></li>
             <li class="now" style="--w:0.98;--from:0.837"><b>98%</b> <span>A model answers yes or no for each company, and only clear misses are dropped. The agent gets a third fewer results to check.</span></li>
           </ol></dd></div>
-          <div class="result split"><dt>Agents that do a single job take 42% less time and cost 27% less.<small>TAM AI, six test cases run three times each. All 18&nbsp;runs were correct, up from 16</small></dt><dd><ol class="bars">
-            <li style="--w:1"><b>19&nbsp;min</b> <span>Agents could load full pages with every web search.</span></li>
-            <li class="now" style="--w:0.583;--from:1.715"><b>11&nbsp;min</b> <span>A search returns short results, and an agent opens a page only when it needs one.</span></li>
+          <div class="result split"><dt>Agents that do a single job take 42% less time and cost 27% less.<small>TAM AI, average time per run, from six test cases run three times each. All 18&nbsp;runs were correct, up from 16</small></dt><dd><ol class="bars">
+            <li style="--w:1"><b>63&nbsp;s</b> <span>Agents could load full pages with every web search.</span></li>
+            <li class="now" style="--w:0.583;--from:1.715"><b>36&nbsp;s</b> <span>A search returns short results, and an agent opens a page only when it needs one.</span></li>
           </ol></dd></div>
           <div class="result split"><dt>A chart is ready in 5&nbsp;seconds or less, down from 47.<small>AI Workflow, one 3.5&nbsp;MB dataset</small></dt><dd><ol class="bars">
             <li style="--w:1"><b>47&nbsp;s</b> <span>The model read the data and wrote the numbers itself.</span></li>
@@ -433,7 +433,7 @@ summary:hover{color:var(--ink)}
                   <p class="intro">Export sales teams describe who they want to sell to. Agents then look for the companies, the people who make the decision there, and their email addresses.</p>
                   <p>I designed the AI service. It has one chat agent and separate agents for discovery, enrichment, monitoring and email. LLMs do the reasoning, a separate model answers yes or no to screen the results, and embedding search with a reranker covers the companies we already have.</p>
                   <p class="built">Built with Python, FastAPI, LlamaIndex, Pydantic AI and MongoDB. I also work on its React frontend: a chat reply now carries on after a page reload or a lost connection. TAM AI is part of <a class="link" href="https://growise.io/en/" target="_blank" rel="noopener">Growise</a>, the product suite of my employer, Airconcur.</p>
-                  <p>Customers include Advantech and Digiwin. In Growise's own <a class="link" href="https://growise.io/en/customers/" target="_blank" rel="noopener">customer stories</a>, one search gave Advantech 142 valid email addresses, and Polaris signed three new customers after Growise filled in missing details from its trade show cards.</p>
+                  <p>Customers include Advantech and Digiwin. In one of Growise's own <a class="link" href="https://growise.io/en/customers/" target="_blank" rel="noopener">customer stories</a>, a single search gave Advantech 142 valid email addresses.</p>
                 </div>
               </div>
               <div class="demo" id="demo">
@@ -843,7 +843,7 @@ summary:hover{color:var(--ink)}
             <div>
               <h3>Full Stack &amp; Backend Developer (Healthcare AI)</h3>
               <p class="org">Institut Teknologi Sepuluh Nopember (ITS), Surabaya, freelance</p>
-              <p>Two separate projects. From August to October 2022, I worked on <a class="link" href="#cs-3dvt">ultrasound vein segmentation</a> with a research team. In February and March 2023, I replaced the old login system of the iBrain2U platform with token-based login (JWT).</p>
+              <p>Two separate projects. From August to October 2022, I worked on <a class="link" href="#cs-3dvt">ultrasound vein segmentation</a> with a research team. In February and March 2023, I worked on iBrain2U, a medical imaging platform. I replaced its old login system with token-based login (JWT), and made the server load its AI model once at startup instead of on every request.</p>
             </div>
           </li>
           <li>

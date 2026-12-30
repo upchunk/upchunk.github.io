@@ -11,13 +11,13 @@
 
 **Measured results**
 
-Except for the customer stories, figures are Habi's own measurements from evals, benchmarks and production traces. The scope of each one is stated. Habi built TAM AI and AI Workflow from the ground up, so earlier numbers are Habi's own earlier versions.
+Except for the customer story, figures are Habi's own measurements from evals, benchmarks and production traces. The scope of each one is stated. Habi built TAM AI and AI Workflow from the ground up, so earlier numbers are Habi's own earlier versions.
 
-- TAM AI, customers: include Advantech and Digiwin. In [customer stories published by Growise](https://growise.io/en/customers/), one search gave Advantech 142 valid email addresses, and Polaris signed three new customers after Growise filled in missing details from its trade show cards
+- TAM AI, customers: include Advantech and Digiwin. In a [customer story published by Growise](https://growise.io/en/customers/), one search gave Advantech 142 valid email addresses
 - TAM AI, production traces: removed one step that took 70% of lookup time without adding results
 - TAM AI, map of possible buyers: 42 s in the first version, 31 s with five parallel model calls and a lighter site crawl, 24 s with an enforced answer format (one seller, median of three runs per version). The faster map costs more to make and finds three times as many kinds of buyers
 - TAM AI, chat questions that filter a table: runs that found every matching row went from 3 of 8, to 3 of 6 with a prompt rule, to 22 of 22 with a reminder next to the table (one recorded request replayed)
-- TAM AI, single-shot agents: 42% less run time and 27% lower cost, while correct runs rose from 16 to 18 of 18 (six test cases, three runs each)
+- TAM AI, single-shot agents: 42% less run time (about 63 s to 36 s per run on average) and 27% lower cost, while correct runs rose from 16 to 18 of 18 (six test cases, three runs each)
 - TAM AI, long chats: prompt 49% smaller (89,024 to 45,223 tokens), with 21 of 21 eval checks passing before and after
 - TAM AI, stored company search, the step before the AI agent picks the final list: recall from 0.82 to 0.98 on 12 labeled searches, while sending the agent a third fewer results (180 to 118)
 - TAM AI, requests to change a map of possible buyers: 38 of 41 labeled requests understood correctly (93%), in English, Traditional and Simplified Chinese, Japanese and Korean
@@ -58,7 +58,7 @@ Except for the customer stories, figures are Habi's own measurements from evals,
 
 - AI Engineer, Airconcur, maker of Growise, Taipei, remote, Nov 2023 to present: TAM AI, AI Workflow, Scraper AI and RAG modules; earlier, applied AI services for enterprise customers including Advantech
 - Full Stack Developer / Software Engineer, PT Mandiri International Technology, South Jakarta, May 2023 to May 2024: built an IoT platform's Django backend alone (workers, scheduler, message queue, file storage, HTTP and MQTT device messaging), plus a mobile-friendly Next.js web app
-- Full Stack and Backend Developer (Healthcare AI), Institut Teknologi Sepuluh Nopember (ITS), freelance, two projects: web app and backend for ultrasound vein segmentation (Aug to Oct 2022), and token-based login for the iBrain2U platform (Feb to Mar 2023)
+- Full Stack and Backend Developer (Healthcare AI), Institut Teknologi Sepuluh Nopember (ITS), freelance, two projects: web app and backend for ultrasound vein segmentation (Aug to Oct 2022), and the backend of the iBrain2U medical imaging platform, with token-based login and an AI model that loads once at startup instead of on every request (Feb to Mar 2023)
 - Full Stack Web Developer, LnData Inc., Surabaya, Apr 2022 to Apr 2023: main developer of the Apache Airflow pipelines for social-media data; also built React and Django features
 - Bachelor of Engineering (Sarjana Teknik, S.T.) in Computer Engineering, Institut Teknologi Sepuluh Nopember (ITS), 2017 to 2021
 
