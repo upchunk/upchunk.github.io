@@ -128,7 +128,7 @@ button{font:inherit;color:inherit}
 .btn.small .i{width:16px;height:16px}
 
 /* One grid for the whole page: headings left, content right */
-.split,.chapter,.result{display:grid;grid-template-columns:var(--cols);column-gap:var(--gap);align-items:start}
+.split,.chapter{display:grid;grid-template-columns:var(--cols);column-gap:var(--gap);align-items:start}
 
 /* Hero */
 .hero{padding-top:clamp(20px,4vh,48px)}
@@ -146,16 +146,19 @@ h1+.lead{margin-top:clamp(20px,3vh,28px)}
 .hero+.section{padding-top:64px}
 h2{font-size:clamp(1.9rem,1.3rem + 2vw,3rem);line-height:1.05;font-weight:680;letter-spacing:-.034em;text-wrap:balance}
 
-/* Before and after, drawn to scale */
+/* One bar per version, drawn to scale */
 .note{color:var(--mut);max-width:42em}
 .results{margin:28px 0}
-.result{align-items:center;padding:24px 0;border-top:1px solid var(--rule)}
-.result dt{grid-row:span 2;font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:-.016em;text-wrap:balance}
+.result{padding:28px 0;border-top:1px solid var(--rule)}
+.result dt{font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:-.016em;text-wrap:balance}
 .result small{display:block;margin-top:6px;letter-spacing:0;font-size:.9375rem;font-weight:400;color:var(--mut)}
-.result dd{grid-column:2;display:grid;grid-template-columns:6.6em minmax(0,1fr);align-items:center;color:var(--mut)}
-.result dd::after{content:"";height:12px;width:calc(var(--w)*100%);background:var(--before)}
-.result .after{color:var(--ink);font-weight:650}
-.result .after::after{background:var(--green);transform-origin:left}
+.bars li{display:grid;grid-template-columns:6.6em minmax(0,1fr);row-gap:6px;color:var(--mut)}
+.bars li+li{margin-top:16px}
+.bars li::after{content:"";grid-column:2;height:12px;width:calc(var(--w)*100%);background:var(--before)}
+.result .now{color:var(--ink)}
+.bars b{font-weight:400}
+.result .now b{font-weight:650}
+.result .now::after{background:var(--green);transform-origin:left}
 
 /* Work */
 .chapter{grid-template-rows:auto 1fr}
@@ -168,6 +171,8 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
 .meta{color:var(--mut);margin-top:8px}
 .meta b{color:var(--ink);font-weight:550}
 .chapter>div+div,.chapter>details{grid-column:2}
+.chapter>.demo,.chapter>.demo~details{grid-column:1/-1}
+.chapter>.demo{margin-bottom:12px}
 summary{width:fit-content;margin-top:12px;padding:8px 0;color:var(--mut);cursor:pointer;transition:color .2s}
 summary:hover{color:var(--ink)}
 .chapter p+p{margin-top:14px}
@@ -216,6 +221,11 @@ summary:hover{color:var(--ink)}
 .leads tbody th{font-weight:600}
 .leads small{display:block;font-size:.9375rem;font-weight:400;color:var(--mut)}
 .leads .out{color:var(--mut)}
+.chart-title{margin:28px 0 14px;color:var(--mut)}
+.demo .bars li::after{background:var(--green)}
+.leads+.leads{margin-top:28px}
+.leads code{font:inherit;overflow-wrap:anywhere}
+.leads .fix{display:block;margin-top:4px}
 .leads .ok{color:var(--green);font-weight:600}
 .demo [data-s]{transition:opacity .45s var(--ease),visibility .45s}
 .demo [data-wait]{opacity:0;visibility:hidden}
@@ -256,7 +266,9 @@ summary:hover{color:var(--ink)}
 
 /* Contact */
 .contact{padding-bottom:clamp(72px,9vw,120px)}
-.mail-addr{display:block;margin-top:20px;font-size:clamp(1.7rem,.9rem + 3.4vw,3.6rem);line-height:1.1;font-weight:680;letter-spacing:-.036em;overflow-wrap:anywhere;transition:color .2s}
+/* The address is about 12.3 times as wide as its font size, so 7.9% of the column keeps it on one line */
+.contact .split>div{container-type:inline-size}
+.mail-addr{display:block;margin-top:20px;font-size:min(3.6rem,7.9cqi);line-height:1.1;font-weight:680;letter-spacing:-.036em;overflow-wrap:anywhere;transition:color .2s}
 .mail-addr:hover{color:var(--green)}
 .mail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .footer{padding:0 0 40px;color:var(--mut);font-size:.9375rem}
@@ -276,9 +288,8 @@ summary:hover{color:var(--ink)}
   .chapter{row-gap:20px}
   .chapter>div:first-child,.split>h2{position:static}
   .chapter>div:first-child{grid-row:auto}
-  .chapter>div+div,.chapter>details,.result dd{grid-column:1}
-  .result{row-gap:2px}
-  .result dt{grid-row:auto;margin-bottom:8px}
+  .chapter>div+div,.chapter>details{grid-column:1}
+  .result{row-gap:16px}
 }
 @media (max-width:760px){
   .hero-body{grid-template-columns:minmax(0,1fr);row-gap:36px}
@@ -350,7 +361,7 @@ summary:hover{color:var(--ink)}
         </div>
         <aside>
           <picture><source srcset="avatar.webp" type="image/webp" /><img src="avatar.jpg" alt="Photo of Habibul Rahman Qalbi" width="400" height="400" /></picture>
-          <p class="open-to">Open to full-time or contract roles, remote (UTC+7) or with relocation and visa sponsorship. <a class="link" href="#work-with-me">Locations, notice period and freelance work</a></p>
+          <p class="open-to">Open to full-time, contract and freelance work: remote (UTC+7), hybrid or on-site in Indonesia, or relocation with visa sponsorship. <a class="link" href="#work-with-me">Countries, notice period and how to start a project</a></p>
         </aside>
       </div>
     </section>
@@ -360,14 +371,28 @@ summary:hover{color:var(--ink)}
       <div class="wrap">
         <div class="split">
           <h2>Results</h2>
-          <p class="note">Gray is before my changes, and green is after.</p>
+          <p class="note">I built these services from the ground up and keep improving them. Each bar is one version, and green is the newest.</p>
         </div>
         <dl class="results">
-          <div class="result"><dt>AI agents take 42% less time and cost 27% less, with more correct answers.<small>TAM AI, 18 test runs: all 18 correct, up from 16</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>19 min</span></dd><dd class="after" style="--w:0.583;--from:1.715"><span><span class="vh">After: </span>11 min</span></dd></div>
-          <div class="result"><dt>Search finds 98% of the right companies in our own data, up from 82%.<small>TAM AI, 12 labeled searches</small></dt><dd style="--w:0.82"><span><span class="vh">Before: </span>82%</span></dd><dd class="after" style="--w:0.98;--from:0.837"><span><span class="vh">After: </span>98%</span></dd></div>
-          <div class="result"><dt>A chart is ready in 5 seconds or less, down from 47.<small>AI Workflow, one 3.5 MB dataset</small></dt><dd style="--w:1"><span><span class="vh">Before: </span>47 s</span></dd><dd class="after" style="--w:0.106;--from:9.4"><span><span class="vh">After: </span>3–5 s</span></dd></div>
+          <div class="result split"><dt>A map of possible buyers is ready in 24 seconds, down from 42 in the first version.<small>TAM AI, one seller, median of three runs per version</small></dt><dd><ol class="bars">
+            <li style="--w:1"><b>42 s</b> <span>One model call wrote the whole map.</span></li>
+            <li style="--w:0.738"><b>31 s</b> <span>Five calls write its parts at the same time, and the service reads fewer pages first.</span></li>
+            <li class="now" style="--w:0.571;--from:1.292"><b>24 s</b> <span>The model has to follow the answer format, so no part is written twice.</span></li>
+          </ol></dd></div>
+          <div class="result split"><dt>Search over stored companies finds 98% of the right ones, up from 82%.<small>TAM AI, 12 labeled searches</small></dt><dd><ol class="bars">
+            <li style="--w:0.82"><b>82%</b> <span>A reranker chose which companies to keep.</span></li>
+            <li class="now" style="--w:0.98;--from:0.837"><b>98%</b> <span>A model answers yes or no for each company, and only clear misses are dropped. The agent gets a third fewer results to check.</span></li>
+          </ol></dd></div>
+          <div class="result split"><dt>Agents that do a single job take 42% less time and cost 27% less.<small>TAM AI, six test cases run three times each. All 18 runs were correct, up from 16</small></dt><dd><ol class="bars">
+            <li style="--w:1"><b>19 min</b> <span>Agents could load full pages with every web search.</span></li>
+            <li class="now" style="--w:0.583;--from:1.715"><b>11 min</b> <span>A search returns short results, and an agent opens a page only when it needs one.</span></li>
+          </ol></dd></div>
+          <div class="result split"><dt>A chart is ready in 5 seconds or less, down from 47.<small>AI Workflow, one 3.5 MB dataset</small></dt><dd><ol class="bars">
+            <li style="--w:1"><b>47 s</b> <span>The model read the data and wrote the numbers itself.</span></li>
+            <li class="now" style="--w:0.106;--from:9.434"><b>3–5 s</b> <span>The model picks the chart, and code computes the numbers from every row.</span></li>
+          </ol></dd></div>
         </dl>
-        <p class="note">These numbers come from tests, so results in production can differ. The 18 runs are six test cases for agents that do a single job, three times each, checked against the expected result.</p>
+        <p class="note">These numbers come from tests, so results in production can differ. The faster map costs more to make, and it finds three times as many kinds of buyers.</p>
       </div>
     </section>
 
@@ -382,12 +407,12 @@ summary:hover{color:var(--ink)}
               <div class="split">
                 <div>
                   <h3>TAM AI</h3>
-                  <p class="meta"><b>Main engineer of the AI service</b><br />Growise, since September 2025</p>
+                  <p class="meta"><b>Main engineer of the AI service, 99% of commits</b><br />Growise, since September 2025</p>
                 </div>
                 <div>
                   <p class="intro">Export sales teams describe who they want to sell to. Agents then look for the companies, the people who make the decision there, and their email addresses.</p>
-                  <p>I designed the AI service. It has one chat agent and separate agents for discovery, enrichment, monitoring and email. LLMs do the reasoning, a decision model screens the results, and embedding search with a reranker covers the companies we already have.</p>
-                  <p class="built">Built with Python, FastAPI, LlamaIndex, Pydantic AI and MongoDB. TAM AI is part of the <a class="link" href="https://growise.io/en/" target="_blank" rel="noopener">Growise</a> product suite.</p>
+                  <p>I designed the AI service. It has one chat agent and separate agents for discovery, enrichment, monitoring and email. LLMs do the reasoning, a separate model answers yes or no to screen the results, and embedding search with a reranker covers the companies we already have.</p>
+                  <p class="built">Built with Python, FastAPI, LlamaIndex, Pydantic AI and MongoDB. I also work on its React frontend: a chat reply now carries on after a page reload or a lost connection. TAM AI is part of <a class="link" href="https://growise.io/en/" target="_blank" rel="noopener">Growise</a>, the product suite of my employer, Airconcur.</p>
                   <p>Customers include Advantech and Digiwin. In Growise's own <a class="link" href="https://growise.io/en/customers/" target="_blank" rel="noopener">customer stories</a>, one search gave Advantech 142 valid email addresses, and Polaris signed three new customers after Growise filled in missing details from its trade show cards.</p>
                 </div>
               </div>
@@ -440,18 +465,16 @@ summary:hover{color:var(--ink)}
                 <h4>Data and search</h4>
                 <ul class="did">
                   <li>The same company or person can come from several providers. The service recognizes them and stores each one once.</li>
-                  <li>Search over the companies we already have now finds more of the right ones, and hands the agent a third fewer results to check. The agent then picks the final list.</li>
-                  <li>Users can ask to change a map of possible buyers. In a test in five languages, the AI now understands 38 of 41 requests, up from 10.</li>
+                  <li>One recorded chat request kept missing rows in a table. A rule in the prompt fixed only 3 of 6 replays. Repeating the rule next to the table fixed all 22.</li>
+                  <li>Users can ask to change a map of possible buyers. In a test in five languages, the AI understood 38 of 41 requests.</li>
                   <li>Saving a batch of new companies is four times faster in a benchmark with a simulated database delay.</li>
                 </ul>
               </div>
               <div>
                 <h4>Reliability</h4>
                 <ul class="did">
-                  <li>The service has 5,200+ automated tests, and every agent run is traced together with its cost.</li>
                   <li>Text from websites and data providers is cleaned against prompt injection before an agent reads it.</li>
                   <li>I fixed how long chats clear their memory, so large tool results no longer push out what the user asked earlier.</li>
-                  <li>I also help with the React frontend. A chat reply now carries on after a page reload or a lost connection.</li>
                 </ul>
               </div>
             </div>
@@ -468,13 +491,49 @@ summary:hover{color:var(--ink)}
               <p class="intro">Business teams turn repeated work into a workflow they can run again. An agent puts it together from ready-made actions, and people can chat with the results, chart them or have them fact-checked.</p>
               <p class="built">Built with Python, FastAPI, Pydantic AI, WebSockets, MongoDB and Polars.</p>
             </div>
+            <div class="demo">
+              <p class="ask">“Find robot vacuums under $500 and chart their ratings.”</p>
+              <div class="split">
+                <div>
+                  <ol class="steps">
+                    <li><button type="button">Find the actions this request needs</button></li>
+                    <li><button type="button">Link them into a workflow and save it</button></li>
+                    <li><button type="button">Run every step in order</button></li>
+                    <li><button type="button">AI picks the chart, code computes it</button></li>
+                    <li><button type="button">Answer questions about the result</button></li>
+                  </ol>
+                  <button class="btn ghost small play" type="button" hidden>Pause</button>
+                </div>
+                <div>
+                  <table class="leads">
+                    <caption class="vh">The workflow the agent builds, and what each step returns</caption>
+                    <thead><tr><th scope="col">Action</th><th scope="col">Works on</th><th scope="col">Result</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row" data-s="1">Search the internet</th><td data-s="2">The request</td><td data-s="3" class="ok">6 pages</td></tr>
+                      <tr><th scope="row" data-s="1">Extract data from text</th><td data-s="2">The pages</td><td data-s="3" class="ok">4 products</td></tr>
+                      <tr><th scope="row" data-s="1">Make a chart</th><td data-s="2">The products</td><td data-s="4" class="ok">1 chart</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="chart-title" data-s="4">Rating out of 5</p>
+                  <ol class="bars" data-s="4">
+                    <li style="--w:0.94"><b>4.7</b> <span>Dustwell R2, $449</span></li>
+                    <li style="--w:0.88"><b>4.4</b> <span>Cleanloop 4, $379</span></li>
+                    <li style="--w:0.82"><b>4.1</b> <span>Tidypad Mini, $299</span></li>
+                    <li style="--w:0.72"><b>3.6</b> <span>Sweeplet One, $189</span></li>
+                  </ol>
+                  <p class="sum" data-s="5">“Is the best one still $449?” The agent looks it up online and answers: yes, the shop shows the same price today.</p>
+                  <p class="note">A simplified example. The products and numbers are made up. A saved workflow can run again at any time.</p>
+                </div>
+              </div>
+            </div>
             <details class="fold" open>
             <summary>More about AI Workflow</summary>
             <div class="case-body" id="cs-workflow">
               <div>
                 <h4>Data and charts</h4>
                 <ul class="did">
-                  <li>To draw a chart, the model only picks the chart type, and code computes the numbers from every row. On a 3.5 MB dataset, that cut the time from 47 s to 3–5 s, and the prompt from about 38,000 tokens to 6,000.</li>
+                  <li>Letting code compute the chart also cut the prompt from about 38,000 tokens to 6,000 on that 3.5 MB dataset. Next I taught it to read long text. It found all 12 monthly figures in 300,000 characters, where the version before found only part of them.</li>
+                  <li>The first chat about results only searched for matching text. Now counts, totals and rankings are computed over every record, and they matched the database on a real run.</li>
                   <li>Searching a large spreadsheet takes 13 ms, down from about 0.8 s, and needs an eighth of the memory.</li>
                   <li>I wrote a parser for messy tables and JSON inside text, and ran it on 336,000 real outputs without an error.</li>
                 </ul>
@@ -489,6 +548,76 @@ summary:hover{color:var(--ink)}
                 <ul class="did">
                   <li>Usage is metered at its real cost, including cached tokens, images and failed runs.</li>
                   <li>The service has 1,300+ automated tests.</li>
+                </ul>
+              </div>
+            </div>
+            </details>
+          </article>
+
+          <article class="chapter" id="cs-scraper">
+            <div>
+              <h3>Scraper AI</h3>
+              <p class="meta"><b>Main developer</b><br />Growise, since September 2025</p>
+            </div>
+            <div>
+              <p class="intro">A tool that lets people who do not code extract data from websites, and gives AI agents clean text to work with.</p>
+              <p class="built">Built with Python, FastAPI, Pydantic AI and Playwright.</p>
+            </div>
+            <div class="demo">
+              <p class="ask">“Get the name, price, processor and memory of every laptop in this shop.”</p>
+              <div class="split">
+                <div>
+                  <ol class="steps">
+                    <li><button type="button">Clean the page and list the fields</button></li>
+                    <li><button type="button">AI writes a selector for each field</button></li>
+                    <li><button type="button">Test every selector on the page</button></li>
+                    <li><button type="button">AI repairs the ones that find nothing</button></li>
+                    <li><button type="button">Plain code reads every page</button></li>
+                  </ol>
+                  <button class="btn ghost small play" type="button" hidden>Pause</button>
+                </div>
+                <div>
+                  <table class="leads">
+                    <caption class="vh">The selector for each field, and its test</caption>
+                    <thead><tr><th scope="col">Field</th><th scope="col">Selector</th><th scope="col">Test</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row" data-s="1">Name</th><td data-s="2"><code>.card h2</code></td><td data-s="3" class="ok">24 found</td></tr>
+                      <tr><th scope="row" data-s="1">Price</th><td data-s="2"><code>.card .price</code></td><td data-s="3" class="ok">24 found</td></tr>
+                      <tr><th scope="row" data-s="1">Processor</th><td data-s="2"><code>.spec-cpu</code><span class="fix" data-s="4"><code>.specs li:nth-child(1)</code></span></td><td data-s="3">0 found<span class="fix ok" data-s="4">24 found</span></td></tr>
+                      <tr><th scope="row" data-s="1">Memory</th><td data-s="2"><code>.specs li:nth-child(2)</code></td><td data-s="3" class="ok">24 found</td></tr>
+                    </tbody>
+                  </table>
+                  <table class="leads" data-s="5">
+                    <caption class="vh">The first rows that come back</caption>
+                    <thead><tr><th scope="col">Name</th><th scope="col">Price</th><th scope="col">Processor</th><th scope="col">Memory</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Nimbus 14</th><td>$899</td><td>8-core</td><td>16 GB</td></tr>
+                      <tr><th scope="row">Kestrel 15</th><td>$1,149</td><td>10-core</td><td>32 GB</td></tr>
+                      <tr><th scope="row">Pebble 13</th><td>$649</td><td>6-core</td><td>8 GB</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="sum" data-s="5">Three pages give 72 laptops, and no AI has to read them.</p>
+                  <p class="note">A selector tells the code where a field sits on the page. This is a simplified example, and the shop is made up. When a site changes later, the AI can write new selectors.</p>
+                </div>
+              </div>
+            </div>
+            <details class="fold" open>
+            <summary>More about Scraper AI</summary>
+            <div class="case-body">
+              <div>
+                <h4>How the AI part got better</h4>
+                <ul class="did">
+                  <li>To repair a selector, I first used an agent that could call the model many times. I replaced it with one direct call that sees the test results, and cut the retries from ten to three.</li>
+                  <li>Later I put the fields the user asked for first. Code now tests each selector, and the AI gets one round to repair the ones that find nothing.</li>
+                  <li>A stuck AI call could hold a request for about ten minutes. Now it stops after three.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>My part</h4>
+                <ul class="did">
+                  <li>I started the service and wrote most of its code.</li>
+                  <li>People can give feedback on a result, and the AI refines its selectors.</li>
+                  <li>I connected it to our agent workflows.</li>
                 </ul>
               </div>
             </div>
@@ -534,6 +663,8 @@ summary:hover{color:var(--ink)}
                 <h4>What I built</h4>
                 <ul class="did">
                   <li>Each product can choose its own LLM and embedding model.</li>
+                  <li>The chat behind these products grew in steps: from a plain question-and-answer engine to fully async, and then to an agent that can search the web.</li>
+                  <li>Chats first loaded their whole history. I limited it to the latest messages, and later sized it to what each model can read.</li>
                   <li>A second version adds a reranker and new embeddings, and removes duplicates from the stored data.</li>
                 </ul>
               </div>
@@ -558,30 +689,6 @@ summary:hover{color:var(--ink)}
                   <li>I added content moderation, protection against prompt injection, and a step that removes personal data.</li>
                   <li>The services read PDF, Word and PowerPoint files, and searched images with a vision service and an LLM that ranked the results.</li>
                 </ul>
-              </div>
-            </div>
-            </details>
-          </article>
-
-          <article class="brief" id="cs-scraper">
-            <div>
-              <h3>Scraper AI</h3>
-              <p class="meta"><b>Main developer</b><br />Growise, 2025&nbsp;–&nbsp;present</p>
-            </div>
-            <div>
-              <p class="intro">A tool that lets people who do not code extract data from websites, and gives AI agents clean text to work with.</p>
-              <p class="built">Built with Python and Playwright.</p>
-            </div>
-            <details>
-              <summary>More about this project</summary>
-            <div class="case-body">
-              <div>
-                <h4>How it works</h4>
-                <p>It takes a URL, crawls the pages with browser automation, parses the HTML and PDFs, and gives back text or fields that an agent can read or a person can export.</p>
-              </div>
-              <div>
-                <h4>My part</h4>
-                <p>An LLM works out how to read each page, and refines this when the user gives feedback. I also connected it to our agent workflows.</p>
               </div>
             </div>
             </details>
@@ -699,8 +806,8 @@ summary:hover{color:var(--ink)}
             <div>
               <h3>AI Engineer</h3>
               <p class="org">Airconcur, maker of Growise, Taipei, Taiwan, remote</p>
-              <p>I joined as a freelance AI Module Developer and was hired full-time in May 2024.</p>
-              <p>I build <a class="link" href="#tam">TAM AI</a>, <a class="link" href="#workflow">AI Workflow</a>, <a class="link" href="#cs-rag">RAG modules</a> and <a class="link" href="#cs-scraper">Scraper AI</a>. Earlier, I also built <a class="link" href="#cs-applied">AI services</a> for enterprise customers.</p>
+              <p>I joined as a freelance AI Module Developer and was hired full-time after six months, in May 2024. Since 2023 I have started six services here, from the first chatbot to TAM AI, and more than 700 of my pull requests have been merged.</p>
+              <p>Today I build <a class="link" href="#tam">TAM AI</a>, <a class="link" href="#workflow">AI Workflow</a>, <a class="link" href="#cs-rag">RAG modules</a> and <a class="link" href="#cs-scraper">Scraper AI</a>. Earlier, I also built <a class="link" href="#cs-applied">AI services</a> for enterprise customers.</p>
             </div>
           </li>
           <li>
@@ -747,9 +854,10 @@ summary:hover{color:var(--ink)}
         <div>
         <table class="tbl rows">
           <tbody>
-            <tr><th scope="row">AI agents and LLMs</th><td>Tool calling, structured outputs, context engineering, prompt caching, RAG, chunking, reranking, and evaluation of LLMs and agents. I use LlamaIndex, Pydantic AI, LangChain, OpenAI, Azure OpenAI, Anthropic, Google Gemini and Voyage AI, and Claude helps me with coding and evaluation every day.</td></tr>
+            <tr><th scope="row">AI agents and LLMs</th><td>Tool calling, structured outputs, context engineering, prompt caching, RAG, chunking, reranking, and evaluation of LLMs and agents. I use LlamaIndex, Pydantic AI, LangChain, OpenAI, Azure OpenAI, Anthropic, Google Gemini and Voyage AI.</td></tr>
             <tr><th scope="row">Data</th><td>Data pipelines, entity resolution, de-duplication and web scraping, with Apache Airflow, MongoDB, PostgreSQL, Redis, Pinecone, ChromaDB, Polars and Playwright.</td></tr>
             <tr><th scope="row">Backend</th><td>REST and WebSocket APIs, async Python, queues, background jobs and auth, with FastAPI, Django, Celery and RabbitMQ.</td></tr>
+            <tr><th scope="row">Security</th><td>Prompt-injection defense, keeping each customer's data apart, rate limits, and checking web addresses before a service opens them.</td></tr>
             <tr><th scope="row">Cloud and operations</th><td>Docker, CI/CD and virtual machines on AWS, GCP and OCI. GitHub Actions, OpenTelemetry and Logfire.</td></tr>
             <tr><th scope="row">Frontend</th><td>React, Next.js, JavaScript, TypeScript, Redux Toolkit, Tailwind CSS, Material UI and Three.js.</td></tr>
             <tr><th scope="row">Machine learning and devices</th><td>TensorFlow and computer vision, PyTorch from university and ITS projects, C++, MQTT, ESP32 and Arduino.</td></tr>
@@ -758,12 +866,13 @@ summary:hover{color:var(--ink)}
         <div class="pair">
           <div>
             <h3>System design and testing</h3>
-            <p>I designed the TAM AI service and how its agents split the work. I test prompt changes against the current version before they ship.</p>
+            <p>I designed the TAM AI service and how its agents split the work. It has 5,200+ automated tests, and every agent run is traced together with its cost. I test prompt changes against the current version before they ship.</p>
+            <p>I also replay hundreds of recorded searches offline, so I can test a change without paying for new ones. And I measure ideas before I build them. In one round I checked nine ideas for speed and cost, and dropped all nine because the numbers did not hold up.</p>
             <p>I have also built systems without AI, such as the IoT backend at <a class="link" href="#cs-iot">PT Mandiri</a> and the data pipelines at <a class="link" href="#cs-lndata">LnData</a>.</p>
           </div>
           <div>
             <h3>Working with a team</h3>
-            <p>I'm the only AI engineer in a team of seven, with full stack, backend, frontend and QA engineers, a PM and the CEO. I check my changes with automated tests and evals, and then our QA engineer runs integration tests.</p>
+            <p>I'm the only AI engineer in a team of seven, with full stack, backend, frontend and QA engineers, a PM and the CEO. I use Claude for coding and evaluation every day. I check my changes with automated tests and evals, and then our QA engineer runs integration tests.</p>
             <p>I write task tickets for teammates. I also documented the whole TAM AI API so other teams can build on it, and wrote the test plan for a production release.</p>
             <p>I also take cost figures to the company owner, and we agree on what to cut.</p>
           </div>
@@ -813,6 +922,6 @@ summary:hover{color:var(--ink)}
     <div class="wrap"><p>© <span id="year">2026</span> Habibul Rahman Qalbi, Surabaya, Indonesia</p></div>
   </footer>
 
-  <script src="main.js?v=20261231c" defer></script>
+  <script src="main.js?v=20261231d" defer></script>
 </body>
 </html>

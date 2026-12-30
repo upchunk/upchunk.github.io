@@ -11,18 +11,21 @@
 
 **Measured results**
 
-Except for the customer stories, figures are Habi's own measurements from evals, benchmarks and production traces. The scope of each one is stated.
+Except for the customer stories, figures are Habi's own measurements from evals, benchmarks and production traces. The scope of each one is stated. Habi built TAM AI and AI Workflow from the ground up, so earlier numbers are Habi's own earlier versions.
 
 - TAM AI, customers: include Advantech and Digiwin. In [customer stories published by Growise](https://growise.io/en/customers/), one search gave Advantech 142 valid email addresses, and Polaris signed three new customers after Growise filled in missing details from its trade show cards
 - TAM AI, production traces: removed one step that took 70% of lookup time without adding results
+- TAM AI, map of possible buyers: 42 s in the first version, 31 s with five parallel model calls and a lighter site crawl, 24 s with an enforced answer format (one seller, median of three runs per version). The faster map costs more to make and finds three times as many kinds of buyers
+- TAM AI, chat questions that filter a table: runs that found every matching row went from 3 of 8, to 3 of 6 with a prompt rule, to 22 of 22 with a reminder next to the table (one recorded request replayed)
 - TAM AI, single-shot agents: 42% less run time and 27% lower cost, while correct runs rose from 16 to 18 of 18 (six test cases, three runs each)
 - TAM AI, long chats: prompt 49% smaller (89,024 to 45,223 tokens), with 21 of 21 eval checks passing before and after
 - TAM AI, stored company search, the step before the AI agent picks the final list: recall from 0.82 to 0.98 on 12 labeled searches, while sending the agent a third fewer results (180 to 118)
-- TAM AI, requests to change a map of possible buyers: 38 of 41 labeled requests understood correctly (93%), up from 10, in English, Traditional and Simplified Chinese, Japanese and Korean
+- TAM AI, requests to change a map of possible buyers: 38 of 41 labeled requests understood correctly (93%), in English, Traditional and Simplified Chinese, Japanese and Korean
 - TAM AI, paid data calls: 182 to 151 across 18 eval runs
 - TAM AI, saving 25 new companies: 4.05 s to 0.91 s, in a benchmark with a simulated database delay
 - TAM AI, prompt caching: about 90% of production chat prompt tokens served from cache in a two-week sample
 - AI Workflow, charts: about 38k to 6k prompt tokens and 47 s to 3-5 s, on one 3.5 MB dataset
+- AI Workflow, charts from long text: all 12 monthly figures found in 300,000 characters, where the version before found only part of them
 - AI Workflow, spreadsheet search: memory from 655 MB to 82 MB and search time from about 0.8 s to 13 ms, at 20,000 chunks
 - RAG modules, answers across several languages: from more than 90 s to 30-45 s, recorded in May 2024
 - RAG modules, one search over several sources: about 30% faster with half the tokens, recorded in June 2024
@@ -37,13 +40,15 @@ Except for the customer stories, figures are Habi's own measurements from evals,
 - Data engineering: entity resolution, de-duplication, web scraping (Playwright), Apache Airflow, SQL, PostgreSQL, MongoDB, Redis
 - System design: AI agent architecture, data pipelines, API design, message queues
 - Teamwork and communication: task planning, requirement gathering, technical writing, stakeholder communication
+- Security: prompt-injection defense, tenant isolation, rate limiting, SSRF protection
 - Cloud and DevOps: AWS, GCP, OCI, Docker, virtual machines, CI/CD, GitHub Actions, OpenTelemetry, Logfire
 - Frontend and ML: React, Next.js, JavaScript, TypeScript, Redux Toolkit, Tailwind CSS, Material UI, Three.js, TensorFlow, PyTorch (university and ITS projects), computer vision
 
 **System design and teamwork**
 
 - TAM AI: designed the AI service as one chat agent plus separate agents for discovery, enrichment, monitoring and email; wrote 99% of its commits. Company and person records from several data providers are matched and stored once
-- Evaluation: prompt changes are compared with the current version on an eval suite before they ship
+- Evaluation: prompt changes are compared with the current version on an eval suite before they ship. Hundreds of recorded searches can be replayed offline, without paying for new ones. In one round, nine ideas for speed and cost were measured and all nine dropped
+- Services started at Airconcur: six since 2023 (chatbot, transcription, data indexing, AI Workflow, Scraper AI, TAM AI), with 700+ merged pull requests
 - Team: only AI engineer in a team of seven (full stack, backend, frontend, QA, PM, CEO); changes are checked with automated tests and evals, then with integration tests by the QA engineer
 - Frontend work in 2026: TAM AI chat replies continue after a page reload or a lost connection (React)
 - Coordination: wrote 90+ task tickets for teammates in 2026

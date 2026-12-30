@@ -10,7 +10,7 @@ Plain HTML, CSS and vanilla JavaScript. No build step. Cloudflare Workers serves
 
 ```
 index.html        # content + inlined CSS (light/dark theme, layout)
-main.js           # theme toggle, menu, copy email, video, agent demo
+main.js           # theme toggle, menu, copy email, video, project demos
 og.png            # social preview image (LinkedIn, WhatsApp, X)
 fonts/            # self-hosted Schibsted Grotesk (OFL)
 wrangler.jsonc, .assetsignore  # Cloudflare settings, and files kept off the site
