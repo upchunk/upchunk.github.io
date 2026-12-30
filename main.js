@@ -55,7 +55,7 @@
         if (!entry.isIntersecting) return;
         io.disconnect();
         if (step === 1 && !timer) start();
-      }, { threshold: 1 }).observe(demo.querySelector('.steps'));
+      }, { threshold: 1 }).observe(play);
     }
   });
 
