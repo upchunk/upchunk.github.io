@@ -82,7 +82,7 @@ strong{font-weight:700}
     <h4 class="proj"><b>TAM AI</b> (September 2025 - Present) | Python, FastAPI, LlamaIndex, Pydantic AI, MongoDB</h4>
     <ul>
       <li>Main engineer of the AI service (99% of commits): a chat agent plus four agents for discovery, enrichment, monitoring and email, with 5,200+ automated tests. Tests prompt changes against the current version, and replays hundreds of recorded searches offline to avoid paying for new ones.</li>
-      <li>Cut the time to map possible buyers from 42 to 24 seconds over three versions (one seller, median of three runs). The faster map costs more to make, and finds three times as many kinds of buyers.</li>
+      <li>Cut the time to map a seller's possible buyers from 42 to 24 seconds over three versions (one seller, median of three runs). The faster map costs more to make, and finds three times as many kinds of buyers.</li>
       <li>Cut paid data calls by 17% across 18 test runs by making agents read stored records first.</li>
       <li>Cut prompt length in long chats by 49%, with every test check still passing.</li>
       <li>Built entity resolution that merges company and person records from several data providers, and made saving them 4 times faster in a benchmark with a simulated database delay.</li>
@@ -137,7 +137,7 @@ strong{font-weight:700}
 
   <h2>Open Source Projects</h2>
   <ul>
-    <li><strong>LlamaIndex</strong> (2024 - 2026): fixed agents that kept running after a tool had given the final answer (<a href="https://github.com/run-llama/llama_index/pull/19413">#19413</a>) and OpenAI requests that failed on empty messages (<a href="https://github.com/run-llama/llama_index/pull/17556">#17556</a>); replaced a discontinued dependency (<a href="https://github.com/run-llama/llama_index/pull/18387">#18387</a>).</li>
+    <li><strong>LlamaIndex</strong> (2024 - 2026): fixed agents that kept running after a tool had given the final answer (<a href="https://github.com/run-llama/llama_index/pull/19413">#19413</a>) and OpenAI requests that failed on empty messages (<a href="https://github.com/run-llama/llama_index/pull/17556">#17556</a>); added retries and timeouts to the Perplexity integration (<a href="https://github.com/run-llama/llama_index/pull/19022">#19022</a>).</li>
     <li><strong><a href="https://pypi.org/project/word-counter-upchunk/">word-counter-upchunk</a></strong>: published a Python package on PyPI to replace a discontinued one.</li>
   </ul>
 
