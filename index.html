@@ -225,16 +225,29 @@ summary:hover{color:var(--ink)}
 .leads tbody th{font-weight:600}
 .leads small{display:block;font-size:.9375rem;font-weight:400;color:var(--mut)}
 .leads .out{color:var(--mut)}
-.chart-title{margin:28px 0 14px;color:var(--mut)}
 .demo .bars li::after{background:var(--green)}
 .leads+.leads{margin-top:28px}
 .leads code{font:inherit;overflow-wrap:anywhere}
 .leads .fix{display:block;margin-top:4px}
-.leads .ok{color:var(--green);font-weight:600}
+.ok{color:var(--green);font-weight:600}
 .demo [data-s]{transition:opacity .45s var(--ease),visibility .45s}
 .demo [data-wait]{opacity:0;visibility:hidden}
 @media print{.demo [data-wait]{opacity:1;visibility:visible}}
 .sum{margin-top:18px;font-weight:600}
+
+/* AI Workflow: connected blocks, each with its result. A row on wide screens, a column on phones */
+.flow{--gap:28px;display:grid;grid-template-columns:4fr 5fr 6fr 6fr 5fr;gap:var(--gap);margin:28px 0;line-height:1.4}
+.flow>li{position:relative}
+.flow>li:not(:last-child)::before{content:"";position:absolute;top:23px;left:0;width:calc(100% + var(--gap));height:1px;background:var(--before)}
+.flow button{position:relative;padding:11px 14px;border:1px solid var(--before);border-radius:8px;background:var(--bg);font-weight:600;transition:color .2s,border-color .2s}
+.flow [aria-current]{border-color:var(--green);font-weight:600}
+.flow button::after{display:none}
+.flow>li:last-child button{border-style:dashed}
+.flow button span{display:block;margin-top:8px;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;font-size:.9375rem;font-weight:400}
+.flow p{margin-top:12px}
+.flow .bars{margin-top:12px}
+.flow .bars li{grid-template-columns:2em minmax(0,1fr)}
+.flow .bars li+li{margin-top:10px}
 .demo .note{margin-top:6px;font-size:.9375rem}
 
 /* Tables */
@@ -294,6 +307,9 @@ summary:hover{color:var(--ink)}
   .chapter>div:first-child{grid-row:auto}
   .chapter>div+div,.chapter>details{grid-column:1}
   .result{row-gap:16px}
+  .flow{grid-template-columns:minmax(0,1fr);max-width:26em}
+  .flow>li:not(:last-child)::before{top:0;left:20px;width:1px;height:calc(100% + var(--gap))}
+  .flow>li>:not(button){margin-left:40px}
 }
 @media (max-width:760px){
   .hero-body{grid-template-columns:minmax(0,1fr);row-gap:36px}
@@ -497,38 +513,38 @@ summary:hover{color:var(--ink)}
             </div>
             <div class="demo">
               <p class="ask">“Find robot vacuums under $500 and chart their ratings.”</p>
-              <div class="split">
-                <div>
-                  <ol class="steps">
-                    <li><button type="button">Find the actions this request needs</button></li>
-                    <li><button type="button">Link them into a workflow and save it</button></li>
-                    <li><button type="button">Run every step in order</button></li>
-                    <li><button type="button">AI picks the chart, code computes it</button></li>
-                    <li><button type="button">Answer questions about the result</button></li>
-                  </ol>
-                  <button class="btn ghost small play" type="button" hidden>Pause</button>
-                </div>
-                <div>
-                  <table class="leads">
-                    <caption class="vh">The workflow the agent builds, and what each step returns</caption>
-                    <thead><tr><th scope="col">Action</th><th scope="col">Works on</th><th scope="col">Result</th></tr></thead>
-                    <tbody>
-                      <tr><th scope="row" data-s="1">Search the internet</th><td data-s="2">The request</td><td data-s="3" class="ok">6&nbsp;pages</td></tr>
-                      <tr><th scope="row" data-s="1">Extract data from text</th><td data-s="2">The pages</td><td data-s="3" class="ok">4&nbsp;products</td></tr>
-                      <tr><th scope="row" data-s="1">Make a chart</th><td data-s="2">The products</td><td data-s="4" class="ok">1&nbsp;chart</td></tr>
-                    </tbody>
-                  </table>
-                  <p class="chart-title" data-s="4">Rating out of 5</p>
+              <p class="note">From this sentence, an agent picks the blocks and connects them. People can change any block before they run it.</p>
+              <button class="btn ghost small play" type="button" hidden>Pause</button>
+              <ol class="steps flow">
+                <li>
+                  <button type="button">Input</button>
+                  <p data-s="1">Price limit: $500</p>
+                </li>
+                <li>
+                  <button type="button">Search in Internet</button>
+                  <p data-s="2" class="ok">6&nbsp;results</p>
+                </li>
+                <li>
+                  <button type="button">Loop Through Data <span>Scrape Webpage</span> <span>Extract Data from Text</span></button>
+                  <p data-s="3">Both steps run for each result.</p>
+                  <p data-s="3" class="ok">4&nbsp;products</p>
+                </li>
+                <li>
+                  <button type="button">Generate Chart</button>
+                  <p data-s="4">Rating out of 5</p>
                   <ol class="bars" data-s="4">
                     <li style="--w:0.94"><b>4.7</b> <span>Dustwell R2, $449</span></li>
                     <li style="--w:0.88"><b>4.4</b> <span>Cleanloop 4, $379</span></li>
                     <li style="--w:0.82"><b>4.1</b> <span>Tidypad Mini, $299</span></li>
                     <li style="--w:0.72"><b>3.6</b> <span>Sweeplet One, $189</span></li>
                   </ol>
-                  <p class="sum" data-s="5">“Is the best one still $449?” The agent looks it up online and answers: yes, the shop shows the same price today.</p>
-                  <p class="note">A simplified example. The products and numbers are made up. A saved workflow can run again at any time.</p>
-                </div>
-              </div>
+                </li>
+                <li>
+                  <button type="button">Schedule</button>
+                  <p data-s="5">Every Monday the same blocks run again and make a new chart.</p>
+                </li>
+              </ol>
+              <p class="note">A simplified example. The products and numbers are made up.</p>
             </div>
             <details class="fold" open>
             <summary>More about AI Workflow</summary>
@@ -926,6 +942,6 @@ summary:hover{color:var(--ink)}
     <div class="wrap"><p>© <span id="year">2026</span> Habibul Rahman Qalbi, Surabaya, Indonesia</p></div>
   </footer>
 
-  <script src="main.js?v=20261231d" defer></script>
+  <script src="main.js?v=20261231e" defer></script>
 </body>
 </html>
