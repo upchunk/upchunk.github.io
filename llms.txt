@@ -56,7 +56,7 @@ Except for the customer story, figures are Habi's own measurements from evals, b
 
 **Experience**
 
-- AI Engineer, Airconcur, maker of Growise, Taipei, remote, Nov 2023 to present: TAM AI, AI Workflow, Scraper AI and RAG modules; earlier, applied AI services for enterprise customers including Advantech
+- AI Engineer, Airconcur, maker of Growise, Taipei, remote, full-time since May 2024, after freelance work as AI Module Developer from Nov 2023: TAM AI, AI Workflow, Scraper AI and RAG modules; earlier, applied AI services for enterprise customers including Advantech
 - Full Stack Developer / Software Engineer, PT Mandiri International Technology, South Jakarta, May 2023 to May 2024: built an IoT platform's Django backend alone (workers, scheduler, message queue, file storage, HTTP and MQTT device messaging), plus a mobile-friendly Next.js web app
 - Full Stack and Backend Developer (Healthcare AI), Institut Teknologi Sepuluh Nopember (ITS), freelance, two projects: web app and backend for ultrasound vein segmentation (Aug to Oct 2022), and the backend of the iBrain2U medical imaging platform, with token-based login and an AI model that loads once at startup instead of on every request (Feb to Mar 2023)
 - Full Stack Web Developer, LnData Inc., Surabaya, Apr 2022 to Apr 2023: main developer of the Apache Airflow pipelines for social-media data; also built React and Django features
