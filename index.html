@@ -195,7 +195,7 @@ summary:hover{color:var(--ink)}
 /* Smaller projects, two to a row */
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));column-gap:var(--gap)}
 .brief{padding:36px 0;border-top:1px solid var(--rule)}
-.brief .intro{margin-top:16px}
+.brief .intro,.brief .did{margin-top:16px}
 
 /* TAM AI is the main project, so it gets the full width and its own ground */
 .band{--bg:#f0f2f5;--rule:#d5d9df;padding:clamp(48px,6vw,88px) 0;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
@@ -768,10 +768,16 @@ summary:hover{color:var(--ink)}
           <article class="brief" id="cs-lndata">
             <div>
               <h3>Social Media Data Platforms</h3>
-              <p class="meta"><b>Main developer of the data pipelines</b><br />LnData, 2022&nbsp;–&nbsp;2023</p>
+              <p class="meta"><b>Full-stack and data pipeline developer</b><br />LnData, 2022&nbsp;–&nbsp;2023</p>
             </div>
             <div>
-              <p class="intro">Three products that collect and analyze social-media data. I built most of the pipelines that collect posts and analyze their language. I also built React and Django features for the other two products, and made a data-visualization tool faster and easier to use.</p>
+              <p class="intro">Three products that collect and analyze social-media data, built with multinational teams.</p>
+              <ul class="did">
+                <li><b>CrawlerHub, full stack.</b> I started the Django API and wrote 834 of its 1,073 commits, and built the React web app with a teammate. Users schedule crawls, get the results through the API and track the credits they use.</li>
+                <li><b>IMP6, backend and Airflow pipelines.</b> I wrote 219 of the 245 pipeline commits, and all of their tests. The pipelines collect posts from Facebook, Instagram, Twitter and YouTube, analyze their language and calculate engagement.</li>
+                <li><b>Social Risk, backend.</b> I wrote 35 of the 36 commits for its Celery workers. They run scheduled crawls in parallel, and email reports and alerts about high-risk posts.</li>
+                <li><b>Data-visualization tool.</b> I made it faster and easier to use.</li>
+              </ul>
               <p class="built">Built with React, Django, Celery, Apache Airflow, Redis and SQL.</p>
             </div>
           </article>
@@ -839,19 +845,20 @@ summary:hover{color:var(--ink)}
             </div>
           </li>
           <li>
-            <p class="when">Aug 2022 – Mar 2023</p>
-            <div>
-              <h3>Full Stack &amp; Backend Developer (Healthcare AI)</h3>
-              <p class="org">Institut Teknologi Sepuluh Nopember (ITS), Surabaya, freelance</p>
-              <p>Two separate projects. From August to October 2022, I worked on <a class="link" href="#cs-3dvt">ultrasound vein segmentation</a> with a research team. In February and March 2023, I worked on iBrain2U, a medical imaging platform. I replaced its old login system with token-based login (JWT), and made the server load its AI model once at startup instead of on every request.</p>
-            </div>
-          </li>
-          <li>
             <p class="when">Apr 2022 – Apr 2023</p>
             <div>
               <h3>Full Stack Web Developer</h3>
               <p class="org">LnData Inc., Surabaya</p>
-              <p>I worked in multinational teams on <a class="link" href="#cs-lndata">social-media data products</a>, and managed the deployment servers.</p>
+              <p>I worked in multinational teams on <a class="link" href="#cs-lndata">three social-media data products</a>: CrawlerHub, IMP6 and Social Risk. I also managed the deployment servers.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">Aug 2022 – Mar 2023</p>
+            <div>
+              <h3>Full Stack &amp; Backend Developer (Healthcare AI)</h3>
+              <p class="org">Institut Teknologi Sepuluh Nopember (ITS), Surabaya, freelance</p>
+              <p>From August to October 2022, I worked on <a class="link" href="#cs-3dvt">ultrasound vein segmentation</a> with a research team.</p>
+              <p>In February and March 2023, I worked on iBrain2U, a medical imaging platform. I replaced its old login system with token-based login (JWT), and made the server load its AI model once at startup instead of on every request.</p>
             </div>
           </li>
           <li>
