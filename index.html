@@ -172,6 +172,8 @@ h3{font-size:1.375rem;line-height:1.25;font-weight:650;letter-spacing:-.016em}
 .meta b{color:var(--ink);font-weight:550}
 .chapter>div+div,.chapter>details{grid-column:2}
 .chapter>.demo,.chapter>.demo~details{grid-column:1/-1}
+/* The demo spans both columns, so a pinned title would slide over it */
+.chapter:has(>.demo)>div:first-child{position:static}
 .chapter>.demo{margin-bottom:12px}
 summary{width:fit-content;margin-top:12px;padding:8px 0;color:var(--mut);cursor:pointer;transition:color .2s}
 summary:hover{color:var(--ink)}
