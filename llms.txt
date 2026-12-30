@@ -16,7 +16,7 @@ Except for the customer story, figures are Habi's own measurements from evals, b
 - **TAM AI**
   - Customers: include Advantech and Digiwin. In a [customer story published by Growise](https://growise.io/en/customers/), one search gave Advantech 142 valid email addresses
   - Production traces: removed one step that took 70% of lookup time without adding results
-  - Map of possible buyers: 42 s in the first version, 31 s with five parallel model calls and a lighter site crawl, 24 s with an enforced answer format (one seller, median of three runs per version). The faster map costs more to make and finds three times as many kinds of buyers
+  - Map of the kinds of companies that could buy from a seller: 42 s in the first version, 31 s with five parallel model calls and a lighter site crawl, 24 s with an enforced answer format (one seller, median of three runs per version). The faster map costs more to make and finds three times as many kinds of buyers
   - Chat questions that filter a table: runs that found every matching row went from 3 of 8, to 3 of 6 with a prompt rule, to 22 of 22 with a reminder next to the table (one recorded request replayed)
   - Single-shot agents: 42% less run time (about 63 s to 36 s per run on average) and 27% lower cost, while correct runs rose from 16 to 18 of 18 (six test cases, three runs each)
   - Long chats: prompt 49% smaller (89,024 to 45,223 tokens), with 21 of 21 eval checks passing before and after
@@ -63,14 +63,14 @@ Except for the customer story, figures are Habi's own measurements from evals, b
   - Builds TAM AI, AI Workflow, Scraper AI and RAG modules
   - Earlier: applied AI services for enterprise customers, including Advantech
   - Before that: freelance AI Module Developer for the same company, Nov 2023 to May 2024
-- **Full Stack Developer / Software Engineer, PT Mandiri International Technology**, South Jakarta, full-time, May 2023 to May 2024
+- **Full Stack Developer, PT Mandiri International Technology**, South Jakarta, full-time, May 2023 to May 2024
   - Built an IoT platform's Django backend alone: workers, scheduler, message queue, file storage, HTTP and MQTT device messaging
   - Built its mobile-friendly Next.js web app
 - **Full Stack Web Developer, LnData Inc.**, Surabaya, full-time, Apr 2022 to Apr 2023
   - CrawlerHub, full stack: started the Django API and was its main developer (834 of 1,073 commits); built the React web app with a teammate
   - IMP6, backend and Apache Airflow: main developer of the pipelines (219 of 245 commits) that collect posts from four social networks, analyze their language and calculate engagement
   - Social Risk, backend: main developer of the Celery workers (35 of 36 commits) for parallel crawls, email reports and alerts
-- **Full Stack and Backend Developer (Healthcare AI), Institut Teknologi Sepuluh Nopember (ITS)**, freelance, Aug 2022 to Mar 2023
+- **Full Stack and Backend Developer (Healthcare AI), Institut Teknologi Sepuluh Nopember (ITS)**, freelance, Aug to Oct 2022 and Feb to Mar 2023
   - 3DVT: web app and backend for ultrasound vein segmentation (Aug to Oct 2022)
   - iBrain2U, a medical imaging platform: token-based login, and an AI model that loads once at startup instead of on every request (Feb to Mar 2023)
 - **Bachelor of Engineering (Sarjana Teknik, S.T.) in Computer Engineering**, Institut Teknologi Sepuluh Nopember (ITS), 2017 to 2021

@@ -119,7 +119,7 @@ button{font:inherit;color:inherit}
 .menu-btn{display:none}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 24px;border-radius:8px;font:600 1.0625rem/1.2 var(--sans);cursor:pointer;border:1px solid transparent;transition:background .2s,border-color .2s,color .2s,scale .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 24px;border-radius:8px;font:600 1.0625rem/1.2 var(--sans);text-align:center;cursor:pointer;border:1px solid transparent;transition:background .2s,border-color .2s,color .2s,scale .15s}
 .btn[hidden]{display:none}
 .btn:active{scale:.97}
 .btn.primary{background:var(--ink);color:var(--bg)}
@@ -140,6 +140,7 @@ h1{font-size:clamp(2.6rem,1.4rem + 3.5vw,4.6rem);line-height:1;font-weight:680;l
 .lead+.lead{margin-top:14px}
 h1+.lead{margin-top:clamp(20px,3vh,28px)}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:26px}
+.cta-links{display:flex;flex-wrap:wrap;gap:12px 20px}
 .hero aside img{width:100%;height:auto;border-radius:8px}
 .open-to{margin-top:16px;color:var(--mut);font-size:.9375rem;line-height:1.5}
 
@@ -372,16 +373,18 @@ summary:hover{color:var(--ink)}
           <p class="lead">I'm Habi, an AI and Python backend engineer in Surabaya, Indonesia, with <span class="nb"><span class="yrs">4</span>+ years</span> of experience. I designed and built the AI service behind TAM AI, which finds buyers for exporters such as Advantech.</p>
           <p class="lead">I'm the only AI engineer in a team of seven, and 10 of my pull requests are merged into <a class="link" href="#open-source">LlamaIndex</a>, a widely used framework for LLM apps.</p>
           <div class="cta">
-            <a class="btn primary" href="mailto:hello@habibulrahman.com?subject=Interview%20request%20for%20Habi">Email me about a role</a>
+            <a class="btn primary" href="mailto:hello@habibulrahman.com?subject=Role%20or%20project%20for%20Habi">Email me about a role or project</a>
             <a class="btn ghost" href="#projects">See my work</a>
+            <div class="cta-links">
             <a class="link" href="Habibul_Rahman_Qalbi_CV.pdf" download>Download CV</a>
             <a class="link" href="https://www.linkedin.com/in/upchunk" target="_blank" rel="noopener">LinkedIn</a>
             <a class="link" href="https://github.com/upchunk" target="_blank" rel="noopener">GitHub</a>
+            </div>
           </div>
         </div>
         <aside>
           <picture><source srcset="avatar.webp" type="image/webp" /><img src="avatar.jpg" alt="Photo of Habibul Rahman Qalbi" width="400" height="400" /></picture>
-          <p class="open-to">Open to full-time, contract and freelance work: remote (UTC+7), hybrid or on-site in Indonesia, or relocation with visa sponsorship. <a class="link" href="#work-with-me">Countries, notice period and how to start a project</a></p>
+          <p class="open-to">I'm open to full-time, contract and freelance work, and to joining a founder as a technical partner. I can work remotely (UTC+7), hybrid or on-site in Indonesia, or relocate with visa sponsorship. <a class="link" href="#work-with-me">Countries, notice period and how to start a project</a></p>
         </aside>
       </div>
     </section>
@@ -391,17 +394,17 @@ summary:hover{color:var(--ink)}
       <div class="wrap">
         <div class="split">
           <h2>Results</h2>
-          <p class="note">I built these services from the ground up and keep improving them. Each bar is one version, and green is the newest.</p>
+          <p class="note">I built these services from the ground up and keep improving them. I measure ideas before I build them: in one round I checked nine ideas for speed and cost, and dropped all nine because the numbers did not hold up. Each bar is one version, and green is the newest.</p>
         </div>
         <dl class="results">
-          <div class="result split"><dt>A map of possible buyers is ready in 24&nbsp;seconds, down from 42 in the first version.<small>TAM AI, one seller, median of three runs per version</small></dt><dd><ol class="bars">
-            <li style="--w:1"><b>42&nbsp;s</b> <span>One model call wrote the whole map.</span></li>
-            <li style="--w:0.738"><b>31&nbsp;s</b> <span>Five calls write its parts at the same time, and the service reads fewer pages first.</span></li>
-            <li class="now" style="--w:0.571;--from:1.292"><b>24&nbsp;s</b> <span>The model has to follow the answer format, so no part is written twice.</span></li>
+          <div class="result split"><dt>A map of the kinds of companies that could buy from a seller is ready in 24&nbsp;seconds, down from 42 in the first version.<small>TAM AI, one seller, median of three runs per version</small></dt><dd><ol class="bars">
+            <li style="--w:1"><b>42&nbsp;s</b> <span>One AI call wrote the whole map.</span></li>
+            <li style="--w:0.738"><b>31&nbsp;s</b> <span>Five calls write its parts at the same time, and the service reads fewer pages of the seller's website first.</span></li>
+            <li class="now" style="--w:0.571;--from:1.292"><b>24&nbsp;s</b> <span>The AI has to follow the answer format, so no part is written twice.</span></li>
           </ol></dd></div>
           <div class="result split"><dt>In 12 test searches over stored companies, 98% of the right ones are found, up from 82%.<small>TAM AI, searches with labeled answers</small></dt><dd><ol class="bars">
-            <li style="--w:0.82"><b>82%</b> <span>A reranker chose which companies to keep.</span></li>
-            <li class="now" style="--w:0.98;--from:0.837"><b>98%</b> <span>A model answers yes or no for each company, and only clear misses are dropped. The agent gets a third fewer results to check.</span></li>
+            <li style="--w:0.82"><b>82%</b> <span>A ranking model scored each company, and only the best scores were kept.</span></li>
+            <li class="now" style="--w:0.98;--from:0.837"><b>98%</b> <span>A model answers one question about each company, whether it fits the request, and only clear misses are dropped. The agent gets a third fewer results to check.</span></li>
           </ol></dd></div>
           <div class="result split"><dt>Agents that do a single job take 42% less time and cost 27% less.<small>TAM AI, average time per run, from six test cases run three times each. All 18&nbsp;runs were correct, up from 16</small></dt><dd><ol class="bars">
             <li style="--w:1"><b>63&nbsp;s</b> <span>Agents could load full pages with every web search.</span></li>
@@ -486,7 +489,7 @@ summary:hover{color:var(--ink)}
                 <ul class="did">
                   <li>The same company or person can come from several providers. The service recognizes them and stores each one once.</li>
                   <li>One recorded chat request kept missing rows in a table. A rule in the prompt fixed only 3&nbsp;of&nbsp;6 replays. Repeating the rule next to the table fixed all 22.</li>
-                  <li>Users can ask to change a map of possible buyers. In a test in five languages, the AI understood 38&nbsp;of&nbsp;41&nbsp;requests.</li>
+                  <li>Users can ask to change a map of possible buyers. In a test in English, Traditional and Simplified Chinese, Japanese and Korean, the AI understood 38&nbsp;of&nbsp;41&nbsp;requests.</li>
                   <li>Saving a batch of new companies is four times faster in a benchmark with a simulated database delay.</li>
                 </ul>
               </div>
@@ -656,7 +659,7 @@ summary:hover{color:var(--ink)}
                 <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/17556" target="_blank" rel="noopener">#17556</a></th><td>Fixed OpenAI requests that failed on empty messages</td></tr>
                 <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama-agents/pull/200" target="_blank" rel="noopener">agents #200</a></th><td>Fixed an error when an agent task had already been removed</td></tr>
                 <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/18387" target="_blank" rel="noopener">#18387</a></th><td>Replaced a discontinued code-parsing dependency</td></tr>
-                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/17587" target="_blank" rel="noopener">#17587</a></th><td>Replaced the old Pinecone client with the current package</td></tr>
+                <tr><th scope="row"><a class="link" href="https://github.com/run-llama/llama_index/pull/19022" target="_blank" rel="noopener">#19022</a></th><td>Added retries and timeouts to the Perplexity integration</td></tr>
               </table>
               <p class="built">I also publish <a class="link" href="https://pypi.org/project/word-counter-upchunk/" target="_blank" rel="noopener">word-counter-upchunk</a> on PyPI, a replacement for a discontinued package.</p>
             </div>
@@ -839,7 +842,7 @@ summary:hover{color:var(--ink)}
           <li>
             <p class="when">May 2023 – May 2024</p>
             <div>
-              <h3>Full Stack Developer / Software Engineer</h3>
+              <h3>Full Stack Developer</h3>
               <p class="org">PT Mandiri International Technology, South Jakarta</p>
               <p>I gathered requirements with the project director, then built and deployed the <a class="link" href="#cs-iot">IoT platform and site monitoring</a>.</p>
             </div>
@@ -853,7 +856,7 @@ summary:hover{color:var(--ink)}
             </div>
           </li>
           <li>
-            <p class="when">Aug 2022 – Mar 2023</p>
+            <p class="when">Aug – Oct 2022, Feb – Mar 2023</p>
             <div>
               <h3>Full Stack &amp; Backend Developer (Healthcare AI)</h3>
               <p class="org">Institut Teknologi Sepuluh Nopember (ITS), Surabaya, freelance</p>
@@ -894,7 +897,7 @@ summary:hover{color:var(--ink)}
           <div>
             <h3>System design and testing</h3>
             <p>I designed the TAM AI service and how its agents split the work. It has 5,200+ automated tests, and every agent run is traced together with its cost. I test prompt changes against the current version before they ship.</p>
-            <p>I also replay hundreds of recorded searches offline, so I can test a change without paying for new ones. And I measure ideas before I build them. In one round I checked nine ideas for speed and cost, and dropped all nine because the numbers did not hold up.</p>
+            <p>I also replay hundreds of recorded searches offline, so I can test a change without paying for new ones.</p>
             <p>I have also built systems without AI, such as the IoT backend at <a class="link" href="#cs-iot">PT Mandiri</a> and the data pipelines at <a class="link" href="#cs-lndata">LnData</a>.</p>
           </div>
           <div>
