@@ -83,7 +83,9 @@
 *{margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scrollbar-color:var(--before) var(--bg)}
 body{font:400 1.0625rem/1.6 var(--sans);background:var(--bg);color:var(--ink);overflow-x:hidden}
-p,li{text-wrap:pretty}
+p,li,td{text-wrap:pretty}
+th,.steps button{text-wrap:balance}
+.nb{white-space:nowrap}
 ::selection{background:var(--green);color:var(--green-ink)}
 a{color:inherit;text-decoration:none}
 ul,ol{list-style:none}
@@ -351,7 +353,7 @@ summary:hover{color:var(--ink)}
       <div class="wrap hero-body">
         <div>
           <h1>I build AI agents and the backends behind them.</h1>
-          <p class="lead">I'm Habi, an AI and Python backend engineer in Surabaya, Indonesia, with <span class="yrs">4</span>+ years of experience. I designed and built the AI service behind TAM AI, which finds buyers for exporters such as Advantech.</p>
+          <p class="lead">I'm Habi, an AI and Python backend engineer in Surabaya, Indonesia, with <span class="nb"><span class="yrs">4</span>+ years</span> of experience. I designed and built the AI service behind TAM AI, which finds buyers for exporters such as Advantech.</p>
           <p class="lead">I'm the only AI engineer in a team of seven, and 10 of my pull requests are merged into <a class="link" href="#open-source">LlamaIndex</a>, a widely used framework for LLM apps.</p>
           <div class="cta">
             <a class="btn primary" href="mailto:hello@habibulrahman.com?subject=Interview%20request%20for%20Habi">Email me about a role</a>
@@ -376,22 +378,22 @@ summary:hover{color:var(--ink)}
           <p class="note">I built these services from the ground up and keep improving them. Each bar is one version, and green is the newest.</p>
         </div>
         <dl class="results">
-          <div class="result split"><dt>A map of possible buyers is ready in 24 seconds, down from 42 in the first version.<small>TAM AI, one seller, median of three runs per version</small></dt><dd><ol class="bars">
-            <li style="--w:1"><b>42 s</b> <span>One model call wrote the whole map.</span></li>
-            <li style="--w:0.738"><b>31 s</b> <span>Five calls write its parts at the same time, and the service reads fewer pages first.</span></li>
-            <li class="now" style="--w:0.571;--from:1.292"><b>24 s</b> <span>The model has to follow the answer format, so no part is written twice.</span></li>
+          <div class="result split"><dt>A map of possible buyers is ready in 24&nbsp;seconds, down from 42 in the first version.<small>TAM AI, one seller, median of three runs per version</small></dt><dd><ol class="bars">
+            <li style="--w:1"><b>42&nbsp;s</b> <span>One model call wrote the whole map.</span></li>
+            <li style="--w:0.738"><b>31&nbsp;s</b> <span>Five calls write its parts at the same time, and the service reads fewer pages first.</span></li>
+            <li class="now" style="--w:0.571;--from:1.292"><b>24&nbsp;s</b> <span>The model has to follow the answer format, so no part is written twice.</span></li>
           </ol></dd></div>
           <div class="result split"><dt>Search over stored companies finds 98% of the right ones, up from 82%.<small>TAM AI, 12 labeled searches</small></dt><dd><ol class="bars">
             <li style="--w:0.82"><b>82%</b> <span>A reranker chose which companies to keep.</span></li>
             <li class="now" style="--w:0.98;--from:0.837"><b>98%</b> <span>A model answers yes or no for each company, and only clear misses are dropped. The agent gets a third fewer results to check.</span></li>
           </ol></dd></div>
-          <div class="result split"><dt>Agents that do a single job take 42% less time and cost 27% less.<small>TAM AI, six test cases run three times each. All 18 runs were correct, up from 16</small></dt><dd><ol class="bars">
-            <li style="--w:1"><b>19 min</b> <span>Agents could load full pages with every web search.</span></li>
-            <li class="now" style="--w:0.583;--from:1.715"><b>11 min</b> <span>A search returns short results, and an agent opens a page only when it needs one.</span></li>
+          <div class="result split"><dt>Agents that do a single job take 42% less time and cost 27% less.<small>TAM AI, six test cases run three times each. All 18&nbsp;runs were correct, up from 16</small></dt><dd><ol class="bars">
+            <li style="--w:1"><b>19&nbsp;min</b> <span>Agents could load full pages with every web search.</span></li>
+            <li class="now" style="--w:0.583;--from:1.715"><b>11&nbsp;min</b> <span>A search returns short results, and an agent opens a page only when it needs one.</span></li>
           </ol></dd></div>
-          <div class="result split"><dt>A chart is ready in 5 seconds or less, down from 47.<small>AI Workflow, one 3.5 MB dataset</small></dt><dd><ol class="bars">
-            <li style="--w:1"><b>47 s</b> <span>The model read the data and wrote the numbers itself.</span></li>
-            <li class="now" style="--w:0.106;--from:9.434"><b>3–5 s</b> <span>The model picks the chart, and code computes the numbers from every row.</span></li>
+          <div class="result split"><dt>A chart is ready in 5&nbsp;seconds or less, down from 47.<small>AI Workflow, one 3.5&nbsp;MB dataset</small></dt><dd><ol class="bars">
+            <li style="--w:1"><b>47&nbsp;s</b> <span>The model read the data and wrote the numbers itself.</span></li>
+            <li class="now" style="--w:0.106;--from:9.434"><b>3–5&nbsp;s</b> <span>The model picks the chart, and code computes the numbers from every row.</span></li>
           </ol></dd></div>
         </dl>
         <p class="note">These numbers come from tests, so results in production can differ. The faster map costs more to make, and it finds three times as many kinds of buyers.</p>
@@ -467,8 +469,8 @@ summary:hover{color:var(--ink)}
                 <h4>Data and search</h4>
                 <ul class="did">
                   <li>The same company or person can come from several providers. The service recognizes them and stores each one once.</li>
-                  <li>One recorded chat request kept missing rows in a table. A rule in the prompt fixed only 3 of 6 replays. Repeating the rule next to the table fixed all 22.</li>
-                  <li>Users can ask to change a map of possible buyers. In a test in five languages, the AI understood 38 of 41 requests.</li>
+                  <li>One recorded chat request kept missing rows in a table. A rule in the prompt fixed only 3&nbsp;of&nbsp;6 replays. Repeating the rule next to the table fixed all 22.</li>
+                  <li>Users can ask to change a map of possible buyers. In a test in five languages, the AI understood 38&nbsp;of&nbsp;41&nbsp;requests.</li>
                   <li>Saving a batch of new companies is four times faster in a benchmark with a simulated database delay.</li>
                 </ul>
               </div>
@@ -511,9 +513,9 @@ summary:hover{color:var(--ink)}
                     <caption class="vh">The workflow the agent builds, and what each step returns</caption>
                     <thead><tr><th scope="col">Action</th><th scope="col">Works on</th><th scope="col">Result</th></tr></thead>
                     <tbody>
-                      <tr><th scope="row" data-s="1">Search the internet</th><td data-s="2">The request</td><td data-s="3" class="ok">6 pages</td></tr>
-                      <tr><th scope="row" data-s="1">Extract data from text</th><td data-s="2">The pages</td><td data-s="3" class="ok">4 products</td></tr>
-                      <tr><th scope="row" data-s="1">Make a chart</th><td data-s="2">The products</td><td data-s="4" class="ok">1 chart</td></tr>
+                      <tr><th scope="row" data-s="1">Search the internet</th><td data-s="2">The request</td><td data-s="3" class="ok">6&nbsp;pages</td></tr>
+                      <tr><th scope="row" data-s="1">Extract data from text</th><td data-s="2">The pages</td><td data-s="3" class="ok">4&nbsp;products</td></tr>
+                      <tr><th scope="row" data-s="1">Make a chart</th><td data-s="2">The products</td><td data-s="4" class="ok">1&nbsp;chart</td></tr>
                     </tbody>
                   </table>
                   <p class="chart-title" data-s="4">Rating out of 5</p>
@@ -534,9 +536,9 @@ summary:hover{color:var(--ink)}
               <div>
                 <h4>Data and charts</h4>
                 <ul class="did">
-                  <li>Letting code compute the chart also cut the prompt from about 38,000 tokens to 6,000 on that 3.5 MB dataset. Next I taught it to read long text. It found all 12 monthly figures in 300,000 characters, where the version before found only part of them.</li>
+                  <li>Letting code compute the chart also cut the prompt from about 38,000&nbsp;tokens to 6,000 on that 3.5&nbsp;MB dataset. Next I taught it to read long text. It found all 12 monthly figures in 300,000&nbsp;characters, where the version before found only part of them.</li>
                   <li>The first chat about results only searched for matching text. Now counts, totals and rankings are computed over every record, and they matched the database on a real run.</li>
-                  <li>Searching a large spreadsheet takes 13 ms, down from about 0.8 s, and needs an eighth of the memory.</li>
+                  <li>Searching a large spreadsheet takes 13&nbsp;ms, down from about 0.8&nbsp;s, and needs an eighth of the memory.</li>
                   <li>I wrote a parser for messy tables and JSON inside text, and ran it on 336,000 real outputs without an error.</li>
                 </ul>
               </div>
@@ -651,7 +653,7 @@ summary:hover{color:var(--ink)}
               <p class="meta"><b>AI engineer</b><br />Growise, 2023&nbsp;–&nbsp;present</p>
             </div>
             <div>
-              <p class="intro">Reusable modules that let AI products answer questions from customer data, with each user's data kept apart. In 2024 I cut answers that need sources in several languages from over 90 seconds to 30–45 seconds.</p>
+              <p class="intro">Reusable modules that let AI products answer questions from customer data, with each user's data kept apart. In 2024 I cut answers that need sources in several languages from over 90&nbsp;seconds to <span class="nb">30–45 seconds</span>.</p>
               <p class="built">Built with Python, LlamaIndex, LangChain, ChromaDB, MongoDB and Docker.</p>
             </div>
             <details>
@@ -680,7 +682,7 @@ summary:hover{color:var(--ink)}
               <p class="meta"><b>AI engineer</b><br />Growise, past work, started in 2023</p>
             </div>
             <div>
-              <p class="intro">Document generation, assistants, transcription and image search for enterprise customers including Advantech. After a 2024 rework, the document writer finished 15 to 20 sections in under 2 minutes.</p>
+              <p class="intro">Document generation, assistants, transcription and image search for enterprise customers including Advantech. After a 2024 rework, the document writer finished 15 to 20&nbsp;sections in under 2&nbsp;minutes.</p>
               <p class="built">Built with Python and FastAPI.</p>
             </div>
             <details>
@@ -715,7 +717,7 @@ summary:hover{color:var(--ink)}
               <div>
                 <h4>What I added</h4>
                 <ul class="did">
-                  <li>When a device sends nothing for 30 minutes, the system marks it offline and opens a ticket.</li>
+                  <li>When a device sends nothing for 30&nbsp;minutes, the system marks it offline and opens a ticket.</li>
                   <li>I added a login step for devices before they can report.</li>
                   <li>I tuned the database queries and load-tested the API.</li>
                 </ul>
@@ -737,7 +739,7 @@ summary:hover{color:var(--ink)}
             <div class="case-body">
               <div>
                 <h4>How it works</h4>
-                <p>The Django API receives ultrasound images, a U-Net model in TensorFlow marks the vein, and the result becomes a GLTF model that people can turn around in a React and Three.js viewer.</p>
+                <p>The Django API receives ultrasound images, a <span class="nb">U-Net</span> model in TensorFlow marks the vein, and the result becomes a GLTF model that people can turn around in a React and Three.js viewer.</p>
               </div>
               <div>
                 <h4>My part</h4>
@@ -760,7 +762,7 @@ summary:hover{color:var(--ink)}
 
           <article class="brief" id="cs-thesis">
             <div>
-              <h3>Handwashing Motion Classification (published paper)</h3>
+              <h3>Handwashing Motion Classification (published&nbsp;paper)</h3>
               <p class="meta"><b>Lead author</b><br />Jurnal Teknik ITS, 2021</p>
             </div>
             <div>
