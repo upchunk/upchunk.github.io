@@ -57,38 +57,38 @@ strong{font-weight:700}
     <li>Raised search recall from <strong>82% to 98%</strong> on 12 labeled searches, with a third fewer results to check.</li>
     <li>Avoided building <strong>nine ideas</strong> that would not have paid off, by measuring their speed and cost first.</li>
     <li>Cut the run time of single-task agents by <strong>42%</strong> and cost by <strong>27%</strong>, with correct runs up from 16 to 18 out of 18 (six test cases, three runs each).</li>
-    <li>Removed a step that took <strong>70% of lookup time</strong> without adding results, found in the production traces.</li>
+    <li>Made spreadsheet search about <strong>60 times faster</strong>, with <strong>87% less memory</strong>.</li>
   </ul>
 
   <h2>Work Experience</h2>
   <section class="job long">
     <div class="job-h"><h3>AI Engineer</h3> <span class="when">| May 2024 - Present</span></div>
     <p class="org"><b>Airconcur</b>, maker of Growise | Taipei, Taiwan | Remote</p>
-    <p class="org">Full-time, after freelancing from November 2023 to May 2024. Started six services; 700+ merged pull requests.</p>
+    <p class="org">Full-time on Growise since May 2024, employed directly by Airconcur since September 2025. Freelance from November 2023 to May 2024. Started six services; 700+ merged pull requests.</p>
     <h4 class="proj"><b>TAM AI</b> (September 2025 - Present) | Python, FastAPI, LlamaIndex, Pydantic AI, MongoDB</h4>
     <ul>
-      <li>Main engineer of the AI service (99% of commits): a chat agent plus four agents for discovery, enrichment, monitoring and email, with 5,200+ automated tests. Tests prompt changes against the current version, and replays hundreds of recorded searches offline to avoid paying for new ones.</li>
+      <li>Main engineer of the AI service (99% of commits): a chat agent that works with specialized agents, with 5,200+ automated tests. Tests prompt changes against the current version, and replays hundreds of recorded searches offline to avoid paying for new ones.</li>
       <li>Work as the only AI engineer in a team of seven. Wrote 90+ task tickets for teammates in 2026, the full API reference, and the test plan for a production release. Agreed on cost trade-offs with the company owner.</li>
-      <li>Cut the time to map a seller's possible buyers from 42 to 24 seconds over three versions (one seller, median of three runs). The faster map costs more to make, and finds three times as many kinds of buyers.</li>
-      <li>Cut paid data calls by 17% across 18 test runs by making agents read stored records first.</li>
+      <li>Cut the time to map a seller's possible buyers by 43%, while finding three times as many kinds of buyers (one seller, median of three runs).</li>
+      <li>Cut paid data calls by 17% across 18 test runs.</li>
       <li>Cut prompt length in long chats by 49%, with every test check still passing.</li>
       <li>Built entity resolution that merges company and person records from several data providers, and made saving them 4 times faster in a benchmark with a simulated database delay.</li>
       <li>Improved the TAM AI React frontend: chat replies now continue after a page reload or a lost connection.</li>
     </ul>
     <h4 class="proj"><b>AI Workflow</b>, no-code automation at Growise (January 2025 - Present) | Python, FastAPI, Pydantic AI, Polars</h4>
     <ul>
-      <li>Cut chart creation from 47 to 3-5 seconds, and its prompt from about 38,000 to 6,000 tokens (3.5 MB dataset).</li>
-      <li>Made spreadsheet search about 60 times faster and cut its memory use from 655 to 82 MB (20,000 chunks).</li>
+      <li>Made chart creation about 10 times faster, with an 84% shorter prompt (tested on one large dataset).</li>
+      <li>Made spreadsheet search about 60 times faster and cut its memory use by 87%.</li>
       <li>Integrated models from five AI companies, with usage metering.</li>
     </ul>
     <h4 class="proj"><b>Scraper AI</b>, no-code web data extraction (September 2025 - Present) | Python, FastAPI, Pydantic AI</h4>
     <ul>
-      <li>Main developer. An LLM writes a selector for each field, code tests it on the page, and the LLM repairs failures.</li>
+      <li>Main developer. People extract data from websites without code, and AI builds and repairs the scraper.</li>
     </ul>
     <h4 class="proj"><b>RAG modules and earlier AI services</b> (November 2023 - Present) | Python, FastAPI, LlamaIndex, LangChain</h4>
     <ul>
-      <li>Cut multilingual answer time from over 90 seconds to 30-45 seconds by running searches in parallel.</li>
-      <li>Halved the time and tokens needed to write long documents by changing how the writer looks up knowledge.</li>
+      <li>Cut multilingual answer time by more than half.</li>
+      <li>Halved the time and tokens needed to write long documents.</li>
       <li>Delivered document, assistant, transcription and image-search services for enterprises, including Advantech, with content moderation and removal of personal data.</li>
     </ul>
   </section>
@@ -106,9 +106,9 @@ strong{font-weight:700}
     <div class="job-h"><h3>Full Stack Web Developer</h3> <span class="when">| April 2022 - April 2023</span></div>
     <p class="org"><b>LnData Inc.</b> | Full-time | Surabaya, Indonesia</p>
     <ul>
-      <li><b>CrawlerHub (full stack):</b> started the Django API and was its main developer (834 of 1,073 commits), and built the React web app with a teammate. Added scheduled crawls, usage credits, JWT login and automated tests.</li>
-      <li><b>IMP6 (backend and Airflow):</b> main developer of the pipelines that collect posts from Facebook, Instagram, Twitter and YouTube, analyze their language and calculate engagement (219 of 245 commits).</li>
-      <li><b>Social Risk (backend):</b> main developer of the Celery workers that run crawls in parallel and email alerts about high-risk posts (35 of 36 commits).</li>
+      <li><b>CrawlerHub (full stack):</b> started the Django API and was its main developer, and built the React web app with a teammate. Added scheduled crawls, usage credits, JWT login and automated tests.</li>
+      <li><b>IMP6 (backend and Airflow):</b> main developer of the pipelines that collect posts from Facebook, Instagram, Twitter and YouTube, analyze their language and calculate engagement.</li>
+      <li><b>Social Risk (backend):</b> main developer of the Celery workers that run crawls in parallel and email alerts about high-risk posts.</li>
       <li>Made a data-visualization tool faster and easier to use. Managed the servers. Worked in multinational teams.</li>
     </ul>
   </section>
