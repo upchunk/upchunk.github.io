@@ -10,6 +10,7 @@ Plain HTML, CSS and vanilla JavaScript. No build step. Cloudflare Workers serves
 
 ```
 index.html        # content + inlined CSS (light/dark theme, layout)
+freelance.html    # freelance packages, served at /freelance; its styles are copied from index.html
 main.js           # theme toggle, menu, copy email, video, project demos
 og.png            # social preview image (LinkedIn, WhatsApp, X)
 favicon.png       # site icon; PNG because Google Search does not support SVG icons

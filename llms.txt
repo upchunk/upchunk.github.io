@@ -78,6 +78,7 @@ Except for the customer story, figures are Habi's own measurements from evals, b
 ## Links
 
 - [Portfolio](https://habibulrahman.com/): projects and results
+- [Freelance packages](https://habibulrahman.com/freelance): three packages and custom projects, with a quote by email
 - [CV (PDF)](https://habibulrahman.com/Habibul_Rahman_Qalbi_CV.pdf): two pages
 - [LinkedIn](https://www.linkedin.com/in/upchunk): professional profile
 - [GitHub](https://github.com/upchunk): code and contributions
