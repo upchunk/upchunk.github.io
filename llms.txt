@@ -3,7 +3,7 @@
 > AI Engineer and Python Backend Engineer in Surabaya, Indonesia (UTC+7), with 4+ years of experience. Builds AI agents, RAG services and data pipelines. Main engineer of the AI service behind TAM AI, a go-to-market platform that finds B2B buyers, in the Growise product suite of Airconcur (Taipei, remote).
 
 - Goes by: Habi; GitHub and LinkedIn username `upchunk`
-- Looking for: full-time or contract roles as AI Engineer, Backend Engineer or Full Stack Developer; freelance projects (side work is allowed by the current employer); co-building AI products
+- Looking for: full-time or contract roles as AI Engineer, Backend Engineer or Full Stack Developer; freelance projects outside working hours; co-building AI products
 - Work mode: remote worldwide (UTC+7, flexible hours); hybrid or on-site in Indonesia; open to relocate to Germany, the United Arab Emirates, New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the United States, with visa sponsorship
 - Notice period: one month
 - Languages: English (used every day at work, including meetings with the CEO and PM), Indonesian
@@ -11,28 +11,25 @@
 
 **Measured results**
 
-Except for the customer story, figures are Habi's own measurements from evals, benchmarks and production traces. The scope of each one is stated. Habi built TAM AI and AI Workflow from the ground up, so earlier numbers are Habi's own earlier versions.
+Except for the customer story, figures are Habi's own measurements from evals and benchmarks. The scope of each one is stated. Habi built TAM AI and AI Workflow from the ground up, so earlier numbers are Habi's own earlier versions.
 
 - **TAM AI**
   - Customers: include Advantech and Digiwin. In a [customer story published by Growise](https://growise.io/en/customers/), one search gave Advantech 142 valid email addresses
-  - Production traces: removed one step that took 70% of lookup time without adding results
-  - Map of the kinds of companies that could buy from a seller: 42 s in the first version, 31 s with five parallel model calls and a lighter site crawl, 24 s with an enforced answer format (one seller, median of three runs per version). The faster map costs more to make and finds three times as many kinds of buyers
-  - Chat questions that filter a table: runs that found every matching row went from 3 of 8, to 3 of 6 with a prompt rule, to 22 of 22 with a reminder next to the table (one recorded request replayed)
-  - Single-shot agents: 42% less run time (about 63 s to 36 s per run on average) and 27% lower cost, while correct runs rose from 16 to 18 of 18 (six test cases, three runs each)
-  - Long chats: prompt 49% smaller (89,024 to 45,223 tokens), with 21 of 21 eval checks passing before and after
-  - Stored company search, the step before the AI agent picks the final list: recall from 0.82 to 0.98 on 12 labeled searches, while sending the agent a third fewer results (180 to 118)
-  - Requests to change a map of possible buyers: 38 of 41 labeled requests understood correctly (93%), in English, Traditional and Simplified Chinese, Japanese and Korean
-  - Paid data calls: 182 to 151 across 18 eval runs
-  - Saving 25 new companies: 4.05 s to 0.91 s, in a benchmark with a simulated database delay
-  - Prompt caching: about 90% of production chat prompt tokens served from cache in a two-week sample
+  - Map of the kinds of companies that could buy from a seller: 43% less time than the first version, and three times as many kinds of buyers (one seller, median of three runs per version)
+  - Single-shot agents: 42% less run time and 27% lower cost, while correct runs rose from 16 to 18 of 18 (six test cases, three runs each)
+  - Long chats: prompt 49% smaller, with every eval check still passing
+  - Search over stored companies: recall from 82% to 98% on 12 labeled searches, with a third fewer results to check
+  - Requests are tested in English, Traditional and Simplified Chinese, Japanese and Korean
+  - Paid data calls: 17% fewer across 18 eval runs
+  - Saving new companies: 4 times faster, in a benchmark with a simulated database delay
 - **AI Workflow**
-  - Charts: about 38k to 6k prompt tokens and 47 s to 3-5 s, on one 3.5 MB dataset
-  - Charts from long text: all 12 monthly figures found in 300,000 characters, where the version before found only part of them
-  - Spreadsheet search: memory from 655 MB to 82 MB and search time from about 0.8 s to 13 ms, at 20,000 chunks
+  - Charts: about 10 times faster with an 84% shorter prompt, on one large dataset
+  - Charts from long text: all 12 monthly figures found in a test on 300,000 characters
+  - Spreadsheet search: about 60 times faster with 87% less memory
 - **RAG modules**
-  - Answers across several languages: from more than 90 s to 30-45 s, recorded in May 2024
+  - Answers across several languages: less than half the time, recorded in May 2024
   - One search over several sources: about 30% faster with half the tokens, recorded in June 2024
-- Document writer: half the time and half the tokens, with 15 to 20 sections in under 2 minutes, recorded in August 2024
+- Document writer: half the time and half the tokens, recorded in August 2024
 - Open source: 10 merged pull requests in LlamaIndex repositories (9 in llama_index, 1 in llama-agents)
 
 **Skills**
@@ -49,7 +46,7 @@ Except for the customer story, figures are Habi's own measurements from evals, b
 
 **System design and teamwork**
 
-- TAM AI: designed the AI service as one chat agent plus separate agents for discovery, enrichment, monitoring and email; wrote 99% of its commits. Company and person records from several data providers are matched and stored once
+- TAM AI: designed the AI service as a chat agent that works with specialized agents; wrote 99% of its commits. Company and person records from several data providers are matched and stored once
 - Evaluation: prompt changes are compared with the current version on an eval suite before they ship. Hundreds of recorded searches can be replayed offline, without paying for new ones. In one round, nine ideas for speed and cost were measured and all nine dropped
 - Services started at Airconcur: six since 2023 (chatbot, transcription, data indexing, AI Workflow, Scraper AI, TAM AI), with 700+ merged pull requests
 - Team: only AI engineer in a team of seven (full stack, backend, frontend, QA, PM, CEO); changes are checked with automated tests and evals, then with integration tests by the QA engineer
@@ -59,7 +56,7 @@ Except for the customer story, figures are Habi's own measurements from evals, b
 
 **Experience**
 
-- **AI Engineer, Airconcur** (maker of Growise), Taipei, remote, full-time, May 2024 to present
+- **AI Engineer, Airconcur** (maker of Growise), Taipei, remote, full-time on Growise since May 2024, employed directly by Airconcur since September 2025
   - Builds TAM AI, AI Workflow, Scraper AI and RAG modules
   - Earlier: applied AI services for enterprise customers, including Advantech
   - Before that: freelance AI Module Developer for the same company, Nov 2023 to May 2024
@@ -67,12 +64,13 @@ Except for the customer story, figures are Habi's own measurements from evals, b
   - Built an IoT platform's Django backend alone: workers, scheduler, message queue, file storage, HTTP and MQTT device messaging
   - Built its mobile-friendly Next.js web app
 - **Full Stack Web Developer, LnData Inc.**, Surabaya, full-time, Apr 2022 to Apr 2023
-  - CrawlerHub, full stack: started the Django API and was its main developer (834 of 1,073 commits); built the React web app with a teammate
-  - IMP6, backend and Apache Airflow: main developer of the pipelines (219 of 245 commits) that collect posts from four social networks, analyze their language and calculate engagement
-  - Social Risk, backend: main developer of the Celery workers (35 of 36 commits) for parallel crawls, email reports and alerts
+  - CrawlerHub, full stack: started the Django API and was its main developer; built the React web app with a teammate
+  - IMP6, backend and Apache Airflow: main developer of the pipelines that collect posts from four social networks, analyze their language and calculate engagement
+  - Social Risk, backend: main developer of the Celery workers for parallel crawls, email reports and alerts
 - **Full Stack and Backend Developer (Healthcare AI), Institut Teknologi Sepuluh Nopember (ITS)**, freelance, Aug to Oct 2022 and Feb to Mar 2023
   - 3DVT: web app and backend for ultrasound vein segmentation (Aug to Oct 2022)
   - iBrain2U, a medical imaging platform: token-based login, and an AI model that loads once at startup instead of on every request (Feb to Mar 2023)
+- **AI Foundations and Applied AI Foundations courses**, OpenAI Academy, online, Jan 2027: passed both course assessments, which each require a score of 80% or higher (certificates: [AI Foundations](https://oaiacademy.credential.net/e3aff6d9-eeeb-4d72-a24d-f75a12aacba6), [Applied AI Foundations](https://oaiacademy.credential.net/b500c4a2-fda6-4e3a-af1c-5efa079c2419))
 - **Bachelor of Engineering (Sarjana Teknik, S.T.) in Computer Engineering**, Institut Teknologi Sepuluh Nopember (ITS), 2017 to 2021
 
 ## Links

@@ -397,25 +397,24 @@ summary:hover{color:var(--ink)}
           <p class="note">I built these services from the ground up and keep improving them. I measure ideas before I build them: in one round I checked nine ideas for speed and cost, and dropped all nine because the numbers did not hold up. Each bar is one version, and green is the newest.</p>
         </div>
         <dl class="results">
-          <div class="result split"><dt>A map of the kinds of companies that could buy from a seller is ready in 24&nbsp;seconds, down from 42 in the first version.<small>TAM AI, one seller, median of three runs per version</small></dt><dd><ol class="bars">
-            <li style="--w:1"><b>42&nbsp;s</b> <span>One AI call wrote the whole map.</span></li>
-            <li style="--w:0.738"><b>31&nbsp;s</b> <span>Five calls write its parts at the same time, and the service reads fewer pages of the seller's website first.</span></li>
-            <li class="now" style="--w:0.571;--from:1.292"><b>24&nbsp;s</b> <span>The AI has to follow the answer format, so no part is written twice.</span></li>
+          <div class="result split"><dt>A map of the kinds of companies that could buy from a seller is ready in 43% less time than in the first version, and finds three times as many kinds of buyers.<small>TAM AI, one seller, median of three runs per version</small></dt><dd><ol class="bars">
+            <li style="--w:1"><b>Before</b> <span>First version</span></li>
+            <li class="now" style="--w:0.571;--from:1.751"><b>−43%</b> <span>Newest version</span></li>
           </ol></dd></div>
           <div class="result split"><dt>In 12 test searches over stored companies, 98% of the right ones are found, up from 82%.<small>TAM AI, searches with labeled answers</small></dt><dd><ol class="bars">
-            <li style="--w:0.82"><b>82%</b> <span>A ranking model scored each company, and only the best scores were kept.</span></li>
-            <li class="now" style="--w:0.98;--from:0.837"><b>98%</b> <span>A model answers one question about each company, whether it fits the request, and only clear misses are dropped. The agent gets a third fewer results to check.</span></li>
+            <li style="--w:0.82"><b>82%</b> <span>Earlier version</span></li>
+            <li class="now" style="--w:0.98;--from:0.837"><b>98%</b> <span>Newest version, with a third fewer results to check</span></li>
           </ol></dd></div>
           <div class="result split"><dt>Agents that do a single job take 42% less time and cost 27% less.<small>TAM AI, average time per run, from six test cases run three times each. All 18&nbsp;runs were correct, up from 16</small></dt><dd><ol class="bars">
-            <li style="--w:1"><b>63&nbsp;s</b> <span>Agents could load full pages with every web search.</span></li>
-            <li class="now" style="--w:0.583;--from:1.715"><b>36&nbsp;s</b> <span>A search returns short results, and an agent opens a page only when it needs one.</span></li>
+            <li style="--w:1"><b>Before</b> <span>Earlier version</span></li>
+            <li class="now" style="--w:0.583;--from:1.715"><b>−42%</b> <span>Newest version</span></li>
           </ol></dd></div>
-          <div class="result split"><dt>A chart is ready in 5&nbsp;seconds or less, down from 47.<small>AI Workflow, one 3.5&nbsp;MB dataset</small></dt><dd><ol class="bars">
-            <li style="--w:1"><b>47&nbsp;s</b> <span>The model read the data and wrote the numbers itself.</span></li>
-            <li class="now" style="--w:0.106;--from:9.434"><b>3–5&nbsp;s</b> <span>The model picks the chart, and code computes the numbers from every row.</span></li>
+          <div class="result split"><dt>Charts are ready about 10 times faster.<small>AI Workflow, tested on one large dataset</small></dt><dd><ol class="bars">
+            <li style="--w:1"><b>Before</b> <span>Earlier version</span></li>
+            <li class="now" style="--w:0.106;--from:9.434"><b>10×</b> <span>Newest version</span></li>
           </ol></dd></div>
         </dl>
-        <p class="note">These numbers come from tests, so results in production can differ. The faster map costs more to make, and it finds three times as many kinds of buyers.</p>
+        <p class="note">These numbers come from tests, so results in production can differ.</p>
       </div>
     </section>
 
@@ -434,7 +433,7 @@ summary:hover{color:var(--ink)}
                 </div>
                 <div>
                   <p class="intro">Export sales teams describe who they want to sell to. Agents then look for the companies, the people who make the decision there, and their email addresses.</p>
-                  <p>I designed the AI service. It has one chat agent and separate agents for discovery, enrichment, monitoring and email. LLMs do the reasoning, a separate model answers yes or no to screen the results, and embedding search with a reranker covers the companies we already have.</p>
+                  <p>I designed the AI service. A chat agent works with specialized agents, and the service combines LLM reasoning, search and automatic checks.</p>
                   <p class="built">Built with Python, FastAPI, LlamaIndex, Pydantic AI and MongoDB. I also work on its React frontend: a chat reply now carries on after a page reload or a lost connection. TAM AI is part of <a class="link" href="https://growise.io/en/" target="_blank" rel="noopener">Growise</a>, the product suite of my employer, Airconcur.</p>
                   <p>Customers include Advantech and Digiwin. In one of Growise's own <a class="link" href="https://growise.io/en/customers/" target="_blank" rel="noopener">customer stories</a>, a single search gave Advantech 142 valid email addresses.</p>
                 </div>
@@ -479,17 +478,16 @@ summary:hover{color:var(--ink)}
               <div>
                 <h4>Cost and speed</h4>
                 <ul class="did">
-                  <li>Agents read the data we already have before they pay a provider. This cut paid calls by 17% in nine test cases, each run on two AI models.</li>
-                  <li>In long chats the prompt is half as long as before, and every test check still passes. About 90% of chat prompt tokens in production come from cache, so they cost less.</li>
-                  <li>Production traces showed me one step that took 70% of lookup time without adding results, so I removed it.</li>
+                  <li>Agents make 17% fewer paid data calls, in nine test cases, each run on two AI models.</li>
+                  <li>In long chats the prompt is half as long as before, and every test check still passes.</li>
+                  <li>I use production traces to find slow steps and remove the ones that add nothing.</li>
                 </ul>
               </div>
               <div>
                 <h4>Data and search</h4>
                 <ul class="did">
                   <li>The same company or person can come from several providers. The service recognizes them and stores each one once.</li>
-                  <li>One recorded chat request kept missing rows in a table. A rule in the prompt fixed only 3&nbsp;of&nbsp;6 replays. Repeating the rule next to the table fixed all 22.</li>
-                  <li>Users can ask to change a map of possible buyers. In a test in English, Traditional and Simplified Chinese, Japanese and Korean, the AI understood 38&nbsp;of&nbsp;41&nbsp;requests.</li>
+                  <li>I test requests in English, Traditional and Simplified Chinese, Japanese and Korean.</li>
                   <li>Saving a batch of new companies is four times faster in a benchmark with a simulated database delay.</li>
                 </ul>
               </div>
@@ -497,7 +495,7 @@ summary:hover{color:var(--ink)}
                 <h4>Reliability</h4>
                 <ul class="did">
                   <li>Text from websites and data providers is cleaned against prompt injection before an agent reads it.</li>
-                  <li>I fixed how long chats clear their memory, so large tool results no longer push out what the user asked earlier.</li>
+                  <li>Long chats keep what the user asked earlier.</li>
                 </ul>
               </div>
             </div>
@@ -555,21 +553,21 @@ summary:hover{color:var(--ink)}
               <div>
                 <h4>Data and charts</h4>
                 <ul class="did">
-                  <li>Letting code compute the chart also cut the prompt from about 38,000&nbsp;tokens to 6,000 on that 3.5&nbsp;MB dataset. Next I taught it to read long text. It found all 12 monthly figures in 300,000&nbsp;characters, where the version before found only part of them.</li>
-                  <li>The first chat about results only searched for matching text. Now counts, totals and rankings are computed over every record, and they matched the database on a real run.</li>
-                  <li>Searching a large spreadsheet takes 13&nbsp;ms, down from about 0.8&nbsp;s, and needs an eighth of the memory.</li>
-                  <li>I wrote a parser for messy tables and JSON inside text, and ran it on 336,000 real outputs without an error.</li>
+                  <li>The prompt for a chart is also 84% shorter. In a test on a text of 300,000&nbsp;characters, it found all 12 monthly figures.</li>
+                  <li>When people ask about their results, counts, totals and rankings are computed over every record.</li>
+                  <li>Searching a large spreadsheet is about 60 times faster and needs 87% less memory.</li>
+                  <li>I wrote a parser for messy tables and JSON inside text, and ran it on hundreds of thousands of outputs without an error.</li>
                 </ul>
               </div>
               <div>
                 <h4>Agents and models</h4>
                 <ul class="did">
                   <li>It runs on models from several AI companies, or on the customer's own API key. Requests are routed to balance quality, speed and cost.</li>
-                  <li>I moved the agents to Pydantic AI, which cut the main module to a third of its size.</li>
+                  <li>I moved the agents to Pydantic AI, which made the code much smaller.</li>
                 </ul>
                 <h4>Reliability</h4>
                 <ul class="did">
-                  <li>Usage is metered at its real cost, including cached tokens, images and failed runs.</li>
+                  <li>Usage is metered at its real cost.</li>
                   <li>The service has 1,300+ automated tests.</li>
                 </ul>
               </div>
@@ -630,9 +628,9 @@ summary:hover{color:var(--ink)}
               <div>
                 <h4>How the AI part got better</h4>
                 <ul class="did">
-                  <li>To repair a selector, I first used an agent that could call the model many times. I replaced it with one direct call that sees the test results, and cut the retries from ten to three.</li>
-                  <li>Later I put the fields the user asked for first. Code now tests each selector, and the AI gets one round to repair the ones that find nothing.</li>
-                  <li>A stuck AI call could hold a request for about ten minutes. Now it stops after three.</li>
+                  <li>I simplified how it repairs a selector, with 70% fewer retries.</li>
+                  <li>Each selector is tested on the page before it is used.</li>
+                  <li>I added time limits, so a stuck AI call cannot hold up a request for long.</li>
                 </ul>
               </div>
               <div>
@@ -672,7 +670,7 @@ summary:hover{color:var(--ink)}
               <p class="meta"><b>AI engineer</b><br />Growise, 2023&nbsp;–&nbsp;present</p>
             </div>
             <div>
-              <p class="intro">Reusable modules that let AI products answer questions from customer data, with each user's data kept apart. In 2024 I cut answers that need sources in several languages from over 90&nbsp;seconds to <span class="nb">30–45 seconds</span>.</p>
+              <p class="intro">Reusable modules that let AI products answer questions from customer data, with each user's data kept apart. In 2024 I cut the time for answers that need sources in several languages by more than half.</p>
               <p class="built">Built with Python, LlamaIndex, LangChain, ChromaDB, MongoDB and Docker.</p>
             </div>
             <details>
@@ -680,7 +678,7 @@ summary:hover{color:var(--ink)}
             <div class="case-body">
               <div>
                 <h4>What made it faster</h4>
-                <p>The first version waited for one search to finish before it started the next. I made them run at the same time. Then I merged documents, scraped pages and transcripts into one search with a single LLM call, which made those queries about 30% faster with half the tokens.</p>
+                <p>I made searches run at the same time. Merging several sources into one search then made those queries about 30% faster with half the tokens.</p>
               </div>
               <div>
                 <h4>What I built</h4>
@@ -701,7 +699,7 @@ summary:hover{color:var(--ink)}
               <p class="meta"><b>AI engineer</b><br />Growise, past work, started in 2023</p>
             </div>
             <div>
-              <p class="intro">Document generation, assistants, transcription and image search for enterprise customers including Advantech. After a 2024 rework, the document writer finished 15 to 20&nbsp;sections in under 2&nbsp;minutes.</p>
+              <p class="intro">Document generation, assistants, transcription and image search for enterprise customers including Advantech. After a 2024 rework, the document writer needed half the time and half the tokens.</p>
               <p class="built">Built with Python and FastAPI.</p>
             </div>
             <details>
@@ -776,9 +774,9 @@ summary:hover{color:var(--ink)}
             <div>
               <p class="intro">Three products that collect and analyze social-media data, built with multinational teams.</p>
               <ul class="did">
-                <li><b>CrawlerHub, full stack.</b> I started the Django API and wrote 834 of its 1,073 commits, and built the React web app with a teammate. Users schedule crawls, get the results through the API and track the credits they use.</li>
-                <li><b>IMP6, backend and Airflow pipelines.</b> I wrote 219 of the 245 pipeline commits, and all of their tests. The pipelines collect posts from Facebook, Instagram, Twitter and YouTube, analyze their language and calculate engagement.</li>
-                <li><b>Social Risk, backend.</b> I wrote 35 of the 36 commits for its Celery workers. They run scheduled crawls in parallel, and email reports and alerts about high-risk posts.</li>
+                <li><b>CrawlerHub, full stack.</b> I started the Django API, was its main developer, and built the React web app with a teammate. Users schedule crawls, get the results through the API and track the credits they use.</li>
+                <li><b>IMP6, backend and Airflow pipelines.</b> I was the main developer of the pipelines, and wrote all of their tests. The pipelines collect posts from Facebook, Instagram, Twitter and YouTube, analyze their language and calculate engagement.</li>
+                <li><b>Social Risk, backend.</b> I was the main developer of its Celery workers. They run scheduled crawls in parallel, and email reports and alerts about high-risk posts.</li>
                 <li><b>Data-visualization tool.</b> I made it faster and easier to use.</li>
               </ul>
               <p class="built">Built with React, Django, Celery, Apache Airflow, Redis and SQL.</p>
@@ -835,7 +833,7 @@ summary:hover{color:var(--ink)}
             <div>
               <h3>AI Engineer</h3>
               <p class="org">Airconcur, maker of Growise, Taipei, Taiwan, remote</p>
-              <p>I was hired full-time in May 2024, after six months as a freelance AI Module Developer (from November 2023). Since 2023 I have started six services here, from the first chatbot to TAM AI, and more than 700 of my pull requests have been merged.</p>
+              <p>I have worked full-time on Growise since May 2024, employed directly by Airconcur since September 2025. Before that, I spent six months as a freelance AI Module Developer (from November 2023). Since 2023 I have started six services here, from the first chatbot to TAM AI, and more than 700 of my pull requests have been merged.</p>
               <p>Today I build <a class="link" href="#tam">TAM AI</a>, <a class="link" href="#workflow">AI Workflow</a>, <a class="link" href="#cs-rag">RAG modules</a> and <a class="link" href="#cs-scraper">Scraper AI</a>. Earlier, I also built <a class="link" href="#cs-applied">AI services</a> for enterprise customers.</p>
             </div>
           </li>
@@ -862,6 +860,14 @@ summary:hover{color:var(--ink)}
               <p class="org">Institut Teknologi Sepuluh Nopember (ITS), Surabaya, freelance</p>
               <p>From August to October 2022, I worked on <a class="link" href="#cs-3dvt">ultrasound vein segmentation</a> with a research team.</p>
               <p>In February and March 2023, I worked on iBrain2U, a medical imaging platform. I replaced its old login system with token-based login (JWT), and made the server load its AI model once at startup instead of on every request.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">Jan 2027</p>
+            <div>
+              <h3>AI Foundations and Applied AI Foundations courses</h3>
+              <p class="org">OpenAI Academy, online</p>
+              <p>I passed both course assessments, which each require a score of 80% or higher. See the certificates for <a class="link" href="https://oaiacademy.credential.net/e3aff6d9-eeeb-4d72-a24d-f75a12aacba6" target="_blank" rel="noopener">AI Foundations</a> and <a class="link" href="https://oaiacademy.credential.net/b500c4a2-fda6-4e3a-af1c-5efa079c2419" target="_blank" rel="noopener">Applied AI Foundations</a>.</p>
             </div>
           </li>
           <li>
@@ -921,7 +927,7 @@ summary:hover{color:var(--ink)}
             <tr><th scope="row">Full-time or contract</th><td>AI engineer, backend engineer or full stack developer. In Indonesia I can also work hybrid or on-site.<br /><a class="link" href="mailto:hello@habibulrahman.com?subject=Job%20opportunity%20for%20Habi" data-goatcounter-click="email-role">Email me about a role</a></td></tr>
             <tr><th scope="row">Location and visa</th><td>Remote with flexible hours (UTC+7), or relocation to Germany, the UAE, New Zealand, Australia, Singapore, Malaysia, Taiwan, Japan or the US. I need visa sponsorship to relocate.</td></tr>
             <tr><th scope="row">Notice and languages</th><td>My notice period is one month. I speak Indonesian, and I work in English every day, including meetings with my CEO and PM.</td></tr>
-            <tr><th scope="row">Freelance projects</th><td>Backend APIs, web apps and AI tools, such as research agents, chatbots over your documents, data extraction from websites and PDFs, or automated reports. My employer allows side projects. To start, tell me the problem, the data or systems involved, and your deadline.<br /><a class="link" href="/freelance">See freelance packages</a></td></tr>
+            <tr><th scope="row">Freelance projects</th><td>Backend APIs, web apps and AI tools, such as research agents, chatbots over your documents, data extraction from websites and PDFs, or automated reports. I take on side projects outside my working hours. To start, tell me the problem, the data or systems involved, and your deadline.<br /><a class="link" href="/freelance">See freelance packages</a></td></tr>
             <tr><th scope="row">Building something together</th><td>I'm open to joining a founder as a technical partner, or helping with a community or open-source project.<br /><a class="link" href="mailto:hello@habibulrahman.com?subject=Let's%20build%20together" data-goatcounter-click="email-idea">Email me about an idea</a></td></tr>
           </tbody>
         </table>
@@ -938,7 +944,7 @@ summary:hover{color:var(--ink)}
           <a class="mail-addr" href="mailto:hello@habibulrahman.com" data-goatcounter-click="email-address">hello@habibulrahman.com</a>
           <div class="mail-actions">
             <button class="btn primary small copy-email" type="button" data-email="hello@habibulrahman.com" data-goatcounter-click="email-copy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> <span>Copy email</span></button>
-            <a class="btn ghost small" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@habibulrahman.com" target="_blank" rel="noopener">Open in Gmail <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
+            <a class="btn ghost small" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@habibulrahman.com" target="_blank" rel="noopener" data-goatcounter-click="email-gmail">Open in Gmail <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
             <a class="btn ghost small" href="https://www.linkedin.com/in/upchunk" target="_blank" rel="noopener">LinkedIn</a>
             <a class="btn ghost small" href="https://github.com/upchunk" target="_blank" rel="noopener">GitHub</a>
           </div>
