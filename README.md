@@ -20,6 +20,7 @@ robots.txt, sitemap.xml  # search engine indexing
 llms.txt          # plain-text profile for AI assistants; keep its facts in step with index.html and cv.html
 1ef2b5ebecb7cdd5c963114688a5147e.txt  # IndexNow key
 avatar.jpg/.webp  # profile photo
+badges/           # OpenAI Academy course badges shown in Experience
 thesis-demo.jpg   # preview image of the thesis video
 Habibul_Rahman_Qalbi_CV.pdf  # public CV (no phone number), printed from cv.html
 cv.html           # CV source: single column, A4, ATS-friendly text layer
