@@ -277,6 +277,10 @@ summary:hover{color:var(--ink)}
 .xp h3{margin-top:2px}
 .xp .org{margin-top:2px}
 .xp .org~p{color:var(--mut);margin-top:10px;max-width:42em}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:clamp(14px,3vw,28px);max-width:488px;margin-top:20px}
+.badges a{display:block;text-align:center;font-size:.9375rem;line-height:1.5}
+.badges img{width:100%;height:auto;margin-bottom:12px}
+.badges a:hover .link{color:var(--green)}
 
 /* System design, teamwork */
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:40px;margin-top:48px}
@@ -867,7 +871,12 @@ summary:hover{color:var(--ink)}
             <div>
               <h3>Apply AI at Work pathway</h3>
               <p class="org">OpenAI Academy, online</p>
-              <p>I passed all three courses in this <a class="link" href="https://oaiacademy.credential.net/9328d542-aba4-48f2-a32e-b614dd4827f4" target="_blank" rel="noopener">pathway</a>: <a class="link" href="https://oaiacademy.credential.net/e3aff6d9-eeeb-4d72-a24d-f75a12aacba6" target="_blank" rel="noopener">AI Foundations</a>, <a class="link" href="https://oaiacademy.credential.net/b500c4a2-fda6-4e3a-af1c-5efa079c2419" target="_blank" rel="noopener">Applied AI Foundations</a> and <a class="link" href="https://oaiacademy.credential.net/2bbdda19-40a8-44d1-824a-f93cf43007a7" target="_blank" rel="noopener">Agents and Workflows</a>. Each course assessment requires a score of 80% or higher, and the links open the certificates.</p>
+              <p>I passed all three courses, and each assessment requires a score of 80% or higher. See the <a class="link" href="https://oaiacademy.credential.net/9328d542-aba4-48f2-a32e-b614dd4827f4" target="_blank" rel="noopener">pathway certificate</a>, or open a badge for that course's certificate.</p>
+              <ul class="badges">
+                <li><a href="https://oaiacademy.credential.net/e3aff6d9-eeeb-4d72-a24d-f75a12aacba6" target="_blank" rel="noopener"><img src="badges/ai-foundations.webp" alt="" loading="lazy" width="288" height="288" /><span class="link">AI Foundations</span></a></li>
+                <li><a href="https://oaiacademy.credential.net/b500c4a2-fda6-4e3a-af1c-5efa079c2419" target="_blank" rel="noopener"><img src="badges/applied-ai-foundations.webp" alt="" loading="lazy" width="288" height="288" /><span class="link">Applied AI Foundations</span></a></li>
+                <li><a href="https://oaiacademy.credential.net/2bbdda19-40a8-44d1-824a-f93cf43007a7" target="_blank" rel="noopener"><img src="badges/agents-and-workflows.webp" alt="" loading="lazy" width="288" height="288" /><span class="link">Agents and Workflows</span></a></li>
+              </ul>
             </div>
           </li>
           <li>
