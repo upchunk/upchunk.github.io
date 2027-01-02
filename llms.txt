@@ -70,7 +70,7 @@ Except for the customer story, figures are Habi's own measurements from evals an
 - **Full Stack and Backend Developer (Healthcare AI), Institut Teknologi Sepuluh Nopember (ITS)**, freelance, Aug to Oct 2022 and Feb to Mar 2023
   - 3DVT: web app and backend for ultrasound vein segmentation (Aug to Oct 2022)
   - iBrain2U, a medical imaging platform: token-based login, and an AI model that loads once at startup instead of on every request (Feb to Mar 2023)
-- **AI Foundations and Applied AI Foundations courses**, OpenAI Academy, online, Jan 2027: passed both course assessments, which each require a score of 80% or higher (certificates: [AI Foundations](https://oaiacademy.credential.net/e3aff6d9-eeeb-4d72-a24d-f75a12aacba6), [Applied AI Foundations](https://oaiacademy.credential.net/b500c4a2-fda6-4e3a-af1c-5efa079c2419))
+- **AI courses**, OpenAI Academy, online, Jan 2027: passed the assessments for [AI Foundations](https://oaiacademy.credential.net/e3aff6d9-eeeb-4d72-a24d-f75a12aacba6), [Applied AI Foundations](https://oaiacademy.credential.net/b500c4a2-fda6-4e3a-af1c-5efa079c2419) and [Agents and Workflows](https://oaiacademy.credential.net/2bbdda19-40a8-44d1-824a-f93cf43007a7). Each one requires a score of 80% or higher, and the links open the certificates
 - **Bachelor of Engineering (Sarjana Teknik, S.T.) in Computer Engineering**, Institut Teknologi Sepuluh Nopember (ITS), 2017 to 2021
 
 ## Links
